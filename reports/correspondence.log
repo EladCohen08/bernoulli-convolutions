@@ -1,0 +1,54 @@
+Reading.densityTests {β l : ℝ} {α : Type} [Fintype α] [MeasurableSpace α] (p : Measure α) (d : α → ℝ)
+  [MeasurableSingletonClass α] [IsProbabilityMeasure p] (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β)
+  (hg : Reading.gap β) :
+  Tendsto (fun n => Reading.information p d l n / ↑n) atTop (𝓝 (Reading.shannonRate p d l)) ∧
+    Tendsto (fun n => -log (Reading.coincidence p d l n) / ↑n) atTop (𝓝 (Reading.squareRate p d l)) ∧
+      (Reading.infiniteLaw p d l ≪ volume ↔ log β < Reading.shannonRate p d l) ∧
+        (Reading.infiniteLaw p d l ⟂ₘ volume ↔ Reading.shannonRate p d l ≤ log β) ∧
+          (Reading.infiniteLaw p d l ≪ volume ∧
+              MemLp (fun x => ((Reading.infiniteLaw p d l).rnDeriv volume x).toReal) 2 volume ↔
+            log β < Reading.squareRate p d l)
+'Reading.densityTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reading.twoCounts :
+  have b := √((1 + √5) / 2);
+  0 < log b ∧
+    log b < log (2 / b) ∧
+      ∀ᵐ (x : ℝ) ∂volume.restrict (Set.Icc 0 (1 / (b - 1))),
+        Tendsto (fun n => log ↑(#(Reading.positions b n x)) / ↑n) atTop (𝓝 (log b)) ∧
+          Tendsto (fun n => log ↑(#(Reading.active b n x)) / ↑n) atTop (𝓝 (log (2 / b)))
+'Reading.twoCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reading.multiplicity {β : ℝ} (hb : 1 < β) (hu : β < 2) (ha : IsAlgebraic ℚ β) (hg : Reading.gap β) :
+  ∃ h₀ h₁ η γ,
+    Tendsto (fun n => log ↑(#(Reading.allPositions β n)) / ↑n) atTop (𝓝 h₀) ∧
+      Tendsto (fun n => Reading.fairInformation β n / ↑n) atTop (𝓝 h₁) ∧
+        η = h₀ - log β ∧
+          0 < η ∧
+            η ≤ γ ∧
+              γ ≤ log (2 / β) ∧
+                (γ = log (2 / β) ↔ log β ≤ h₁) ∧
+                  (η < γ ↔ ∃ n u v, u ≠ v ∧ Reading.binaryValue β n u = Reading.binaryValue β n v) ∧
+                    ∀ᵐ (x : ℝ) ∂volume.restrict (Set.Icc 0 (1 / (β - 1))),
+                      Tendsto (fun n => log ↑(#(Reading.positions β n x)) / ↑n) atTop (𝓝 η) ∧
+                        Tendsto (fun n => log ↑(#(Reading.active β n x)) / ↑n) atTop (𝓝 γ)
+'Reading.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reading.limitExists {α : Type} [Fintype α] (A : Astra.Many.Alphabet α) (r : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+  Tendsto (Reading.pressuresAt A.p A.d r t) atTop (𝓝 (Reading.F A.p A.d r t))
+'Reading.limitExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reading.weighted {β l : ℝ} {α : Type} [Fintype α] (A : Astra.Many.Alphabet α) [MeasurableSpace α]
+  [MeasurableSingletonClass α] (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hg : Reading.gap β)
+  (hh : log β < Reading.F A.p A.d l 0) :
+  0 < volume (Reading.K A.d l) ∧
+    ∀ᵐ (x : ℝ) ∂volume.restrict (Reading.K A.d l),
+      (∀ (q : ℝ),
+          0 ≤ q →
+            Tendsto
+              (fun n =>
+                log
+                    (∑ v ∈ image (Reading.partialValue A.d l) (Reading.extendible A.d l n x),
+                      Reading.totalAt A.p A.d l n v ^ q) /
+                  ↑n)
+              atTop (𝓝 (Reading.G A.p A.d l (log β) q))) ∧
+        ∀ (q : ℝ),
+          Tendsto (fun n => log (∑ w ∈ Reading.extendible A.d l n x, (∏ i, A.p (w i)) ^ q) / ↑n) atTop
+            (𝓝 (log (∑ i, A.p i ^ q) + Reading.G (Reading.tilted A.p q) A.d l (log β) 1))
+'Reading.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]

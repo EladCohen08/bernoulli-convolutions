@@ -1,0 +1,20 @@
+Title
+Local dimension and entropy of random series with dependent digits
+
+Abstract
+Consider a random series with finite real digit set, stationary digits and a fixed real contraction ratio $\lambda$. The information per digit of the exact partial sum converges almost surely and in $L^1$ to an invariant random variable $h$. We prove that the local dimension of the law at the sampled point equals $\min\{1,h/\log(1/|\lambda|)\}$ almost surely. The formula applies also to nonergodic sources. For orders above one we give a separate dimension formula under a one-sided probability bound for adjacent block sums. This second result requires no stationarity. Both results allow exact overlaps and either sign of the contraction.
+
+MSC 2020
+28A80, 37A35; 28A78
+
+Keywords
+Stationary processes, local dimension, entropy rates, dependent random series
+
+Comments
+8 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.DS
+
+Possible cross-lists for author review
+math.PR

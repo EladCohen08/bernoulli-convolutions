@@ -1,0 +1,1117 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ent}{\operatorname H}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cost}{\operatorname{KL}}
+\newcommand{\law}{\operatorname{law}}
+
+\title[Exact sums and R\'enyi dimensions]{Exact sums and R\'enyi dimensions\\ of homogeneous self-similar measures}
+\date{18 December 2026}
+\subjclass[2020]{Primary 28A80; Secondary 28A78, 37A35}
+\keywords{R\'enyi dimension, self-similar measures, exact overlaps, entropy rates}
+\hypersetup{pdftitle={Exact sums and R\'enyi dimensions of homogeneous self-similar measures}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+For a self-similar measure on the line with a common real
+contraction ratio $\lambda$, we determine all its R\'enyi dimensions
+from the entropy rates of its exact finite sums. At order zero
+and at every order $q\ge1$, including infinity, the dimension is
+the smaller of one and the entropy rate at that order divided by
+$\log(1/|\lambda|)$. For $0<q<1$ an infimum over orders between
+$q$ and one is needed. No separation condition is imposed, and
+$\lambda$ may have either sign. We also prove a finite approximation
+bound uniform in the order and a power bound for deviations of
+the local dimension.
+\end{abstract}
+\maketitle
+
+\section{Exact sums and metric dimensions}\label{s:intro}
+Distinct finite sums can be closer than the scale of the tail.
+For a common contraction, we show that the entropy rates computed
+using only exact equalities determine all nonnegative orders of the
+dimension spectrum.
+
+Let $0<|\lambda|<1$. Let $D_j$ be independent copies of a finitely
+supported real random variable. Write
+\[
+          X_n=\sum_{j=0}^{n-1}\lambda^jD_j,\qquad
+          X=\sum_{j\ge0}\lambda^jD_j,\qquad
+          \mu=\law(X),\qquad \chi=\log|\lambda|^{-1}.
+\]
+If $P_n=\law(X_n)$, write $P_n(v)$ for the probability of the value
+$v$. We combine the masses of all strings giving the same sum.
+
+For a finite distribution $P$ define
+\[
+ \Ent_q(P)=\frac{\log\sum_{v:P(v)>0}P(v)^q}{1-q}
+       \quad (0\le q<\infty,\ q\ne1).
+\]
+Use Shannon entropy $\Ent_1(P)=-\sum_{v:P(v)>0}P(v)\log P(v)$ and
+$\Ent_\infty(P)=-\log\max_v P(v)$. Put
+$h_{q,n}=\Ent_q(P_n)/n$ for $n\ge1$ and $h_q=\inf_{n\ge1}h_{q,n}$.
+In particular $h_0$ measures the growth of the number of distinct sums. We use natural logarithms.
+
+Write $B(x,r)$ for the closed ball. When the limits exist, define
+\begin{align*}
+ D_q(\mu)&=\lim_{r\downarrow0}
+ \frac{\log\int\mu(B(x,r))^{q-1}\,\dd\mu(x)}{(q-1)\log r}
+              &&(0\le q<\infty,\ q\ne1),\\
+ D_1(\mu)&=\lim_{r\downarrow0}
+       \frac{\int\log\mu(B(x,r))\,\dd\mu(x)}{\log r},&
+ D_\infty(\mu)&=\lim_{r\downarrow0}
+       \frac{\log\sup_x\mu(B(x,r))}{\log r}.
+\end{align*}
+
+\begin{main}[Dimension formula]\label{t:main}
+All the limits $h_{q,n}\to h_q$ and $D_q(\mu)$ exist. For
+$0\le q\le\infty$ one has
+\begin{equation}\label{e:transform}
+       D_q(\mu)=(\T_\chi h)_q
+       :=\inf_{0\le u\le1}\left(1-u+u\frac{h_{s(q,u)}}{\chi}\right),
+       \qquad \frac1{s(q,u)}=1-u+\frac u q .
+\end{equation}
+At $u=0$ set $s(q,0)=1$, so the term is $1$. For $u>0$ use $s(0,u)=0$ and
+$s(\infty,u)=1/(1-u)$, including $s(\infty,1)=\infty$. In particular
+\begin{equation}\label{e:cap}
+       D_q(\mu)=\min\{1,h_q/\chi\}
+                    \quad(q=0\ \text{or}\ 1\le q\le\infty).
+\end{equation}
+\end{main}
+
+For $q\ge1$, $s(q,u)\le q$, so monotonicity of entropy gives
+\eqref{e:cap}. For $0<q<1$ an equivalent formula is
+\begin{equation}\label{e:low}
+ (1-q)\chi D_q(\mu)
+ =\inf_{q\le t\le1}
+       \left\{\left(1-\frac qt\right)\chi+\frac qt F(t)\right\},
+ \qquad F(t)=(1-t)h_t .
+\end{equation}
+The change of variable is $u=q(1-t)/(t(1-q))$. This formula can be
+strictly smaller than either endpoint. For example, for digits $0,1$
+with probabilities $1/65,64/65$ and $\lambda=5/6$, at $q=1/2$ the
+answer is strictly below one even though $h_{1/2}>\chi$.
+We return to this example in Section~\ref{s:consequences}.
+
+\begin{main}[Finite approximation]\label{t:finite}
+For some $C\ge0$ and integer $s\ge0$, simultaneously for every $n\ge1$
+and $0\le q\le\infty$,
+\begin{align*}
+        0&\le h_{q,n}-h_q\le(C+s\log n)/n,\\
+        0&\le (\T_\chi h_{\cdot,n})_q-D_q(\mu)
+                                      \le (C+s\log n)/(n\chi).
+\end{align*}
+\end{main}
+The constants depend on the system. The statement presupposes exact
+knowledge of the equalities among finite sums. It gives no algorithm
+for deciding equalities between arbitrary real inputs.
+
+\begin{main}[Concentration]\label{t:conc}
+Put $d=\min(1,h_1/\chi)$. For every $\eps>0$ there is $c>0$
+such that for all sufficiently small $r>0$,
+\[
+ \mu\left\{x:\left|\frac{\log\mu(B(x,r))}{\log r}-d\right|
+                   \ge\eps\right\}\le r^c .
+\]
+In particular $\mu$ is exact dimensional of dimension $d$.
+\end{main}
+
+\subsection{Context and scope}
+Feng and Hu \cite{FH} established exact dimensionality in much greater
+generality. The entropy-rate formula at the Shannon order is known
+for finite self-similar systems on the line, including unequal ratios
+and exact overlaps, by the OpenAI manuscript \cite{OA} and by Kittle
+and Kogler \cite{KK}. The latter's use of information loss under
+addition motivates the argument with repeated samples in
+Section~\ref{s:hidden}. For the dimension of self-similar measures in
+Euclidean space, Hu \cite[Theorem~1.2]{Hu} uses entropy rates of
+maps on quotients. We restrict to a \emph{common} ratio on the line.
+The main issue here is control of sums of powers, where a family of
+words of exponentially small probability may govern the answer.
+
+Under exponential separation Shmerkin \cite[Theorem 6.2]{Sh} obtained
+the formula for $q>1$ with the one-step entropy, along with uniform
+ball estimates. Barral and Feng \cite[Theorem 1.2]{BF} determined
+the spectrum on $[0,1]$ for dimensionally regular systems. In the
+absence of exact overlaps their hypothesis follows on the line from
+the Shannon formula for all positive weights. The intermediate-order
+branch of \eqref{e:low} already occurs there. Here the inputs are
+the exact rates with collisions and we require no separation
+hypothesis, even along a subsequence.
+
+\subsection{Outline}
+At the natural scale $|\lambda|^n$ we compare two sums of $q$th powers,
+one for exact values, the other for grid cells. A difference in their
+exponents forces many potential changes of position at finer scales.
+The times of those changes could be extraordinarily late. We control
+their union after shifting many blocks, without bounding the smallest
+spacing. Where the union is large a convolution estimate gives a
+strict gain. Where it is small, exact values have low multiplicity in
+most cells after restricting to the relevant words. Both estimates
+contradict the definition of the coarse exponent. This proves the upper
+orders. We then change block probabilities and use finite entropy duality
+for the lower orders.
+
+\section{The cost of joining two exact sums}\label{s:lists}
+
+Work with a label set $\cA$ of size $m$ and discard labels of probability
+zero. Distinct labels may have the same digit. Write $\cV_n=\supp P_n$
+and let $p_*=\min_{i\in\cA}p_i>0$. An affine change of digits gives
+an affine change of $X$ and preserves all finite equivalence classes.
+A constant digit is immediate, so we use nonconstant digit sets below.
+
+\begin{lemma}\label{l:list}
+There are $C\ge0$ and $s\in\N\cup\{0\}$ such that for every $k\ge1$,
+$n\ge0$ and $z\in\R$,
+\[
+  \#\{v\in\cV_k:z-v\in\lambda^k\cV_n\}\le e^C k^s=:L_k.
+\]
+\end{lemma}
+\begin{proof}
+Take coordinates of the digits in a basis of their span over
+$\Q(\lambda)$. If $\lambda$ is algebraic, multiply all coordinates
+by a common integer making them integral in that number field.
+Relative to one possible $v_0$, each coordinate of $\lambda^{-k}(v-v_0)$
+has two expressions. One uses powers $\lambda^{-k},\ldots,\lambda^{-1}$
+and the other $\lambda^0,\ldots,\lambda^{n-1}$, both with coefficients
+in a fixed finite set of algebraic integers. At finite places take the
+expression involving nonexpanding powers to obtain integrality. At
+the archimedean places take the contracting powers when possible, and
+the expression of length $k$ when the modulus is one. All conjugates
+are $O(k)$. A lattice count for the ring of integers proves the claim.
+
+If $\lambda$ is transcendental, clear the denominators of the finitely
+many rational functions in each coordinate. The digits now have
+polynomial coordinates of bounded degree $a$. Equality of the two
+expressions is an identity of Laurent polynomials. Only powers from
+$0$ to $a-1$ can occur on both sides, and the coefficients of these
+powers belong to a fixed finite set, since at most $a+1$ terms enter.
+Thus $L_k$ can even be taken constant.
+\end{proof}
+
+The identity $X_{k+n}=X_k+\lambda^k X'_n$ uses independent sums.
+Merging probabilities cannot increase R\'enyi entropy, and merging
+at most $L_k$ entries costs at most $\log L_k$, by the power mean
+inequality, conditional entropy and the maximum bound at the respective
+orders. Hence
+\[
+ \Ent_q(P_k)+\Ent_q(P_n)-\log L_k\le\Ent_q(P_{k+n})
+                  \le\Ent_q(P_k)+\Ent_q(P_n).
+\]
+Subadditivity and iteration give the first half of
+Theorem~\ref{t:finite}. Consequently $h_q$ is continuous on the
+compactified order interval $[0,\infty]$, and nonincreasing. Moreover
+$F(q)=(1-q)h_q$ on $[0,\infty)$ is convex, nonincreasing and
+$|\log p_*|$-Lipschitz. These properties hold for the approximating
+functions $n^{-1}\log\sum_vP_n(v)^q$ by the lower bound $p_*^n$
+on positive masses. The transform in \eqref{e:transform} is monotone
+and $1/\chi$-Lipschitz in the uniform norm. This proves the remaining
+estimate of Theorem~\ref{t:finite} once Theorem~\ref{t:main} holds.
+
+It suffices to prove the dimension formulas for positive $\lambda$.
+Indeed for negative $\lambda$ group letters in pairs with digit
+$D_{2j}+\lambda D_{2j+1}$ and ratio $\lambda^2$. Both $h$ and $\chi$
+double, while the law remains the same.
+
+\section{Grids and a convolution estimate}\label{s:grids}
+Until the end of Section~\ref{s:balls} take $\lambda=\beta^{-1}$, $\beta>1$,
+and scale the digits so $0\le X_n,X\le1/512$. Write
+\[
+  f_n(j)=\Prob(\lfloor\beta^n X_n\rfloor=j),\quad
+  E_n=\sum_{j\in\Z}f_n(j)^q,\quad A_n=\sum_{v\in\cV_n}P_n(v)^q
+\]
+for a fixed $1<q<\infty$. We use the same grid for subprobabilities
+on words, retaining their original weights.
+
+\begin{lemma}\label{l:grid}
+For independent distributions of two successive blocks of lengths
+$k,n$, each of total mass at most one, their concatenation has grid
+$q$-sum at most $C_q$ times the product of the two grid $q$-sums.
+Consequently $a=\lim_n-n^{-1}\log E_n$ exists, and
+\begin{equation}\label{e:ceiling}
+            0\le a\le (q-1)\min(\chi,h_q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition the first block according to $u=\lfloor\beta^k X_k\rfloor$.
+Within a row $u$ the final integer index differs by at most one from
+$\lfloor\beta^n\beta^k X_k\rfloor+\lfloor\beta^n X_n'\rfloor$.
+The row's $\ell^q$ norm is therefore bounded by twice its mass
+times the second block norm, using the triangle inequality over
+translations. The rows occupy intervals of length at most $3\beta^n$
+with starting points separated on the scale $\beta^n$, so only
+boundedly many rows meet a cell. Taking the $q$th power and summing
+gives the assertion. Subadditivity of $\log(C_q E_n)$ gives the limit.
+There are $O(\beta^n)$ cells and $E_n\ge A_n$, giving \eqref{e:ceiling}.
+\end{proof}
+
+We shall need the following estimate, in which the number of terms in a
+block can be restricted to multiples of a fixed integer. The convolution
+is on $\Z$.
+
+\begin{proposition}[Convolution at the natural scale]\label{p:flatten}
+If $a<(q-1)\chi$, then for each $\delta>0$ there exist $c>0$ and
+$L\in\N$, $L\ge1$, such that for all sufficiently large multiples $n$
+of $L$ and every probability $V$ supported on the integers
+$|j|\le\beta^n/2$ with $\max_j V(j)\le e^{-\delta n}$,
+\[
+                      \|f_n*V\|_q^q\le E_n e^{-cn}.
+\]
+\end{proposition}
+
+The proof occupies this section. Write $q'=q/(q-1)$ and
+$\theta=\min(1/q,1/q')$. Define $\sigma(j)=f_n(j)^q/E_n$ and
+$H=\sqrt{\sigma}$. A nonnegative dual test $g$ with
+$\|g\|_{q'}=1$ satisfies
+\[
+  \frac{\langle f_n*V,g\rangle}{\|f_n\|_q}
+       \le \left(\sum_j H(j)\E\,g(j+U)^{q'/2}\right)^{2\theta},
+       \qquad U\sim V .
+\]
+Indeed apply H\"older with weights $2\theta,1/q-\theta,1/q'-\theta$
+to the geometric mean and the two normalized powers. The square of
+the inner expression is bounded by
+$\E\sum_j H(j)H(j+U-U')$ by Cauchy--Schwarz, where $U'$ is an independent
+copy. Squaring the latter upper bound and applying Cauchy--Schwarz
+again replaces $U-U'$ by a sum of two independent such differences.
+For any fixed power of two $M$ it therefore suffices to prove exponential
+smallness of
+\begin{equation}\label{e:aff}
+ \E\sum_j H(j)H(j+T)
+ \le \sum_v\sqrt{\sigma(v)\Prob(I+T=v)},\quad
+ T=\sum_{i=1}^M (U_i-U_i'),\quad \law(I)=\sigma .
+\end{equation}
+All variables on the right are independent before forming the indicated
+sums. The inequality follows by Cauchy--Schwarz at each $v$.
+We choose $M$ below.
+
+\subsection{Where a dispersed summand has variance}\label{s:variance}
+Choose $J\ge1$ large depending on $\beta,\delta$ and set $R=\beta^J$.
+We will take $L=J\ell$, $n=Lk$, $B=R^\ell$, with $\ell$ large and
+fixed before $k\to\infty$. The variable
+$Y=(U-U')/\beta^n$ is supported on $[-1,1]$, with atoms of mass at
+most $e^{-\delta n}$. Let $\cF_i$ be generated by its dyadic cell of
+width $2^{-\lceil i\log_2 R\rceil}$. These partitions are nested. Write
+$Y_i=\E(Y\mid\cF_i)$ and
+\[
+ v_i=\E\big[R^{2i}(Y_{i+1}-Y_i)^2\mid\cF_i\big]\le1 .
+\]
+There are $\kappa,c_0>0$, independent of $\ell$ and $k$, such that
+\begin{equation}\label{e:var}
+   \Prob\left(\sum_{i<\ell k}v_i<\kappa\ell k\right)\le e^{-c_0 n}
+\end{equation}
+for large $k$. Here is a counting proof. In a parent cell there are
+at most $4R$ children. If $v_i<R^{-4}$, conditional mass at most
+$R^{-2}$ lies in children whose means differ from the parent mean
+by more than $R^{-i-1}$. Only a bounded number of the remaining
+children can meet this interval, since their lengths are at least
+$R^{-i-1}/2$. Thus the sum of square roots of conditional probabilities
+is at most an absolute constant $C_0$ by Cauchy--Schwarz. At the
+other parents the sum is at most $(4R)^{1/2}$. For depth $N=\ell k$,
+write $h(C)$ for the number of visits to the latter parents along
+the path to $C$. Iteration gives
+\[
+   \sum_C \Prob(C)^{1/2}(4R)^{-h(C)/2}\le 2 C_0^N .
+\]
+The terminal cell mass is at most $2e^{-\delta JN}$ by the lattice
+spacing. The probability that $h(C)\le\alpha N$ is thus at most
+$2\sqrt2\, e^{-\delta JN/2} C_0^N(4R)^{\alpha N/2}$.
+Choose $J$ first and then $\alpha>0$ small. This gives \eqref{e:var}
+with $\kappa=\alpha R^{-4}$.
+
+Choose a power of two $t\in[2B,4B]$ and set $M=t^2$. Apply
+\eqref{e:var} to each of the $M$ independent copies of $Y$. The union
+of the exceptional events still has exponentially small probability.
+For an offset $o\in\{0,\ldots,\ell-1\}$ set
+\[
+        i_j=o+\ell(j+1),\qquad b_j=Jo+Lj,\qquad 0\le j\le k-1 .
+\]
+For $0\le j\le k-2$ consider the step from $i_j$ to $i_{j+1}$.
+Condition on $I$ and all cells at time $i_j$. The sum
+\[
+  W_j=\frac{R^{i_j}}{t}\sum_{h=1}^M
+                  (Y_{i_{j+1}}^{(h)}-Y_{i_j}^{(h)})
+\]
+has independent centred summands bounded by $1/t$. Its conditional
+variance $V_j$ is at most one and at least the average of the
+$v_{i_j}^{(h)}$ by the tower property. Summing over offsets omits at
+most $2\ell$ of the original short steps. Thus, except on an
+exponentially small event, some offset has at least $\gamma k$ steps
+with $V_j\ge\nu$, where $\nu,\gamma>0$ can be chosen in terms of
+$\kappa$ alone. Call these steps good. Their status is decided before
+the new cells are revealed.
+
+\subsection{A local estimate for the next step}
+Let $P(x)=(1+x^2)^{-1}$ and $D=B/t\in[1/4,1/2]$. For any integer $u$
+let $\mathcal C(u)=\{v\in\Z:\lfloor v/B\rfloor=u\}$. If $W$ is a sum
+of independent centered variables bounded individually by $1/B$ with
+total variance at most one, then
+\begin{align}
+ \sum_{v\in\mathcal C(u)}\E P(B(z+W)-Dv)&\le C P(z-Du),\label{e:allchildren}\\
+ \E P(B(z+W)-Dv)&\le C_\nu B^{-1}P(z-Du)
+                 \quad(v\in\mathcal C(u),\ \Var W\ge\nu).
+                 \label{e:fewchildren}
+\end{align}
+We assume $B$ sufficiently large in terms of $\nu$ in the second bound.
+For \eqref{e:allchildren}, the sum over the entire lattice is uniformly
+bounded. If $x=|z-Du|>4$, the event $|W|\ge x/2$ has probability
+at most $4/x^2$ and on its complement each of the $O(B)$ terms is
+$O((Bx)^{-2})$.
+
+For \eqref{e:fewchildren}, first note that for any such sum $S$ of
+variance at least $\nu/3$,
+\[
+             \sup_y\Prob(|S-y|\le B^{-1})\le C_\nu/B.
+\]
+Indeed the characteristic function has modulus at most
+$\exp(-c\,\Var(S)\xi^2)$ on $|\xi|\le B/2$ by applying
+$1-\cos z\ge c z^2$ for $|z|\le1$ to independent differences of
+the summands. Majorize the interval indicator by a constant times
+$(\sin(B(S-y)/4)/(B(S-y)/4))^2$. Its triangular Fourier kernel has
+height $O(1/B)$ and support in $[-B/2,B/2]$, giving the estimate.
+Summing over unit intervals in the scaled coordinate gives
+$\sup_y\E P(BS-y)\le C_\nu/B$. For $x>4$ split $W$ into two independent
+parts of variance at least $\nu/3$ each, possible since each variance is
+at most $B^{-2}$. If one part has modulus at least $x/4$, condition on
+that part and use the uniform estimate on the other, at cost
+$O_\nu(1/(Bx^2))$ by Chebyshev. When both parts are small use the
+pointwise bound $O((Bx)^{-2})$. This proves \eqref{e:fewchildren}.
+
+\subsection{The square-root sum over rows}
+Fix an offset. Define
+\[
+ z_j=\frac{R^{i_j}}t\left(\beta^{-n} I+\sum_{h=1}^M Y_{i_j}^{(h)}\right),
+ \qquad
+ Q_j(u)=\E\left[e^{s g_j}P(z_j-Du)\right],
+\]
+where $g_j$ counts the good steps before $j$ and $s>0$ will be chosen.
+Then $z_{j+1}=B(z_j+W_j)$. Also
+$|z_j-D\beta^{b_j-n}(I+T)|\le t$ by the cell diameter bound. For any
+subset $S\subset\mathcal C(u)$, conditioning as above gives
+\begin{align}
+ \sum_{v\in\mathcal C(u)}Q_{j+1}(v)&\le C e^s Q_j(u),\label{e:flow1}\\
+ \sum_{v\in S}Q_{j+1}(v)&\le (C+C_\nu e^s\#S/B)Q_j(u).
+                                    \label{e:flow2}
+\end{align}
+In the second line use \eqref{e:fewchildren} on good steps and
+\eqref{e:allchildren} on the others.
+
+For $b\ge0$ put $G_b(u)=\Prob(|\beta^b X_b-u|\le4)$. For $B\ge4$,
+\begin{equation}\label{e:local}
+ \sum_{v\in\mathcal C(u)}G_{b+L}(v)\le9G_b(u),\qquad
+ \sum_{v\in\mathcal C(u)}G_{b+L}(v)^q\le C_q E_L G_b(u)^q .
+\end{equation}
+Indeed a contributing prefix must be in the indicated parent
+neighborhood by the small range of the digits and $|u-v/B|\le1$.
+A fixed outcome meets at most nine integers. For the second assertion,
+at fixed prefix the contribution is bounded by the sum of at most a
+fixed number of consecutive translates of $f_L$. Use the triangle
+inequality in $\ell^q$ and average over those prefixes.
+
+Choose $d>0$ so small that $qd<(q-1)\chi-a$, and put $s=dL$.
+Call $v\in\mathcal C(u)$ heavy when
+$G_{b+L}(v)>e^{dL}G_b(u)/B$. There are at most $9Be^{-dL}$
+such children. On the rest the sum of $G_{b+L}(v)^q$ is at most
+$9(e^{dL}/B)^{q-1}G_b(u)^q$. Cauchy--Schwarz on the two classes,
+using \eqref{e:flow2} on the heavy class and \eqref{e:flow1} on the
+rest, bounds
+\[
+ \sum_{v\in\mathcal C(u)}\sqrt{G_{b+L}(v)^q Q_{j+1}(v)}
+ \le C_{q,\nu}
+ \left(\sqrt{E_L}+\exp\left(\tfrac12[qd-(q-1)\chi]L\right)\right)
+ \sqrt{G_b(u)^q Q_j(u)} .
+\]
+Fix $0<\eps<d\gamma/3$ and then choose $\ell$ sufficiently large that
+the factor is at most $\exp((\eps-a)L/2)$. This order of choices is
+permitted because $\gamma,\nu$ were independent of $\ell$.
+
+Sum over $u$ and iterate with $b=b_j$. The initial sum is bounded by
+a constant depending on $L$, as $b_0<L$. The final sum is at most
+$C_L\exp((\eps-a)L(k-1)/2)$. For an integer $v$ put
+$u=\lfloor\beta^{b_{k-1}-n}v\rfloor$. Then
+$f_n(v)\le G_{b_{k-1}}(u)$ and this map has multiplicity at most
+$B+1$. On the event $I+T=v$, the terminal potential at $u$ is at
+least $(1+(t+1)^2)^{-1}$. On paths with $g_{k-1}\ge\gamma k$ the
+weight is at least $e^{s\gamma k}$. Hence the contribution of such
+paths for this offset to the right of \eqref{e:aff} is bounded by
+\[
+ C_L E_n^{-1/2} e^{-s\gamma k/2}\exp((\eps-a)L(k-1)/2)
+                  =\exp\{(\eps-d\gamma)n/2+o(n)\}.
+\]
+Sum over the fixed number of offsets, using subadditivity of the square
+root. The remaining paths contribute at most the square root of their
+probability by Cauchy--Schwarz. This proves
+Proposition~\ref{p:flatten}.
+
+\begin{corollary}\label{c:sub}
+With the hypotheses of Proposition~\ref{p:flatten} the estimate holds
+with a possibly smaller $c$ for any subprobability with atom bound
+$e^{-2\delta n}$ on the same interval.
+\end{corollary}
+\begin{proof}
+For total mass below $e^{-\delta n}$ use the triangle inequality.
+Otherwise normalize and apply the proposition.
+\end{proof}
+
+\section{Information below the natural grid}\label{s:hidden}
+
+We now work with one finite sum $X_n$, whose law on values is $P_n$.
+Write $r_j=\beta^{-j}$. At each $j\ge0$ use two half-open grids
+of width $2^{-\lfloor j\log_2\beta\rfloor}$, one with origin zero
+and the other translated by $1/3$. Each family is nested. The two
+sets of endpoints are separated from one another by at least $r_j/3$,
+so any set of diameter at most $r_j/8$ lies inside a cell of at least
+one grid.
+
+Fix $\rho\in(0,1/2)$ and $\xi>0$. A cell of positive mass at time $j$
+is \emph{active at precision $\xi$} if, conditional on that cell under
+$P_n$, every interval of radius $\xi r_j$ has probability at most
+$1-\rho$. Let $A_j(\xi)$ consist of the values for which at least one
+of the two cells is active. All these tests use the original law $P_n$,
+even when we sample their outcomes with different probabilities.
+
+\begin{lemma}[Concentration times]\label{l:activity}
+Given $\delta>0$ one can choose $\rho,\xi,\epsilon_0,C_0>0$ and
+$\kappa>0$ with the following properties for all sufficiently large $n$.
+Each value in $\cV_n$ belongs to at most $C_0 n$ sets $A_j(\xi)$.
+Suppose $n\le M\le(1+\kappa)n$ and $J_0>M$ is so large that intervals
+of length $r_{J_0}$ contain at most one distinct value of $\cV_n$.
+For every law $R$ on $\cV_n$, if
+\begin{equation}\label{e:activity}
+        \sum_{j=M}^{J_0-1} R(A_j(\xi))^2\le\epsilon_0 n ,
+\end{equation}
+then a sample $Z\sim R$ satisfies
+\[
+                   \Ent(Z\mid\lfloor\beta^n Z\rfloor)\le\delta n .
+\]
+Here and throughout the proof $\Ent$ without a subscript denotes
+Shannon entropy.
+\end{lemma}
+
+\begin{proof}
+We include the argument because a bound proportional to $J_0$ would be
+insufficient. For any precision $b>0$ and each inactive cell select a
+centre whose $b r_j$-neighborhood has conditional probability greater
+than $1-\rho$. We call a value a failure if in either inactive cell
+it lies more than $2b r_j$ from the corresponding centre. Take
+$D_b$ with $2\beta^{-D_b}\le b$. At an active cell the mass ratio
+from level $j$ to $j+D_b$ along the path is at most $1-\rho$.
+At a failure it is at most $\rho$ in the offending grid. On each grid
+the accumulated logarithmic loss along any path is at most
+$n|\log p_*|$, since the terminal atom has probability
+at least $p_*^n$. Summing increments of span $D_b$ counts each
+one-step loss at most $D_b$ times. Thus for every path the respective
+numbers of active times and failures are bounded by
+\begin{equation}\label{e:budgets}
+ K_b n=\frac{2D_b|\log p_*|}{-\log(1-\rho)}n,\qquad
+ E_b n=\frac{2D_b|\log p_*|}{-\log\rho}n.
+\end{equation}
+
+Take $m_0$ independent copies $Z_1,\ldots,Z_{m_0}$ under $R$, writing
+$S$ for their sum. At each digit position one can specify the
+multiset of $m_0$ letters by $m$ counts in $\{0,\ldots,m_0\}$.
+Select one representation of each possible value to see that
+\[
+             \Ent(S)\le mn\log(m_0+1).
+\]
+Choose $m_0$ so this is $<m_0\delta n/3$. We supply the sum $S$ in
+addition to the original grid indices $\lfloor\beta^n Z_i\rfloor$.
+Refine each index to a history determining $Z_i$ to diameter
+$r_M/16$. The additional cost is at most
+$m_0((M-n)\chi+\log 20)$, smaller than $m_0\delta n/3$ for
+$\kappa$ small and $n$ large.
+
+At time $j$ each individual history determines a set of diameter at most
+$r_j/16$. Choose a grid containing that set in one cell, as a function
+of this history alone. Two precisions will be used in the chosen cell,
+$b$ and $\xi\le b$. Take $b$ so small that
+$32m_0\beta b\le1/16$. Denote by $c_i$ the centre at precision $b$
+and by $c_i'$ that at precision $\xi$ for the $i$th history. For active
+cells choose a point of the cell as a placeholder centre. Inactive
+centres may be taken within $b r_j$ of their cell. Set $h=r_{j+1}/16$,
+and let
+\[
+                R_i=(Z_i-c_i)/h,\qquad R_i'=(Z_i-c_i')/h .
+\]
+Record the next symbol $\lfloor R_i+u\rfloor$, with a common deterministic
+$u\in[1/4,3/4]$ chosen for this step. This preserves the diameter
+condition and has a bounded alphabet depending only on $\beta$.
+In an inactive coarse cell without failure, $|R_i|\le1/(16m_0)$.
+
+We bound the entropy of the tuple of new symbols given the sum and
+the histories. Put $a_j=R(A_j(b))$, $p_j=R(A_j(\xi))$, and let
+$e_j,e'_j$ be the probabilities of failure in either grid at the two
+precisions. These are single-coordinate probabilities. By
+\eqref{e:budgets}, their sums are bounded by $K_b n,K_\xi n,E_b n,
+E_\xi n$, respectively. We have $a_j\le p_j$.
+
+\hintheading{No chosen cell is active at precision $b$}
+The event $|\sum_i R_i|\ge1/8$ is known from $S$ and the histories.
+It requires a failure and hence has probability at most $m_0e_j$ on
+this case. Pay the full bounded cost of the tuple there. Otherwise
+predict all symbols to be zero. If there is at most one failure, the
+exceptional residual has modulus at most $1/8+1/16$, so the prediction
+is correct. Independence gives error probability at most $m_0^2e_j^2$.
+For a bounded alphabet with a known predictor, conditional entropy is
+at most the entropy of the error indicator plus the error probability
+times the logarithm of the alphabet size. This is at most a constant
+times the square root of the error probability, also after averaging
+over histories. The total contribution of this case is $O_{m_0,\beta}(e_j)$.
+
+\hintheading{Some chosen cell is active at precision $b$}
+Select the first such coordinate $i$ from the histories. Predict zero
+on the other coordinates and use the observed sum minus their fine
+centres to predict $Z_i$. If each other coordinate is inactive at
+precision $\xi$ and has no failure at either precision, their symbols
+are zero and the prediction for $R_i$ has error at most
+$w=32m_0\beta\xi$. It recovers its symbol unless $R_i+u$ is within $w$
+of an integer. By averaging $u$ over $[1/4,3/4]$ we can make the
+probability of such a boundary event in any coarse active coordinate
+at most $C m_0 w a_j$. The bound for the first case works for every
+such choice of $u$. By independence and a union bound the unconditional
+error probability in the second case is at most
+\[
+              C_{m_0}\big(w a_j+p_j(p_j+e_j+e_j')\big).
+\]
+For any $\zeta>0$, the entropy bound for a bounded alphabet with error
+probability $x$ is at most $\zeta+C_\zeta x$. Applied conditionally
+and then averaged, this bounds the contribution by
+\[
+       \zeta m_0 a_j+C_{\zeta,m_0,\beta}
+                      \big(w a_j+p_j(p_j+e_j+e_j')\big).
+\]
+The factor $a_j$ in the first term is important, since no uniform
+upper bound on the number of scales is assumed.
+
+Summing by the chain rule, using \eqref{e:activity}, Cauchy--Schwarz
+and $e_j^2\le e_j$, the cost per $n$ of all remaining refinements
+is bounded by
+\[
+ C_{m_0,\beta}E_b+\zeta m_0 K_b+
+ C_{\zeta,m_0,\beta}
+ \left(wK_b+\epsilon_0+\sqrt{\epsilon_0}
+                    (\sqrt{E_b}+\sqrt{E_\xi})\right).
+\]
+First choose $\rho$ small to control $E_b$, then $\zeta$ small with
+$K_b$ fixed, then $\xi$ small to control $w$, and finally $\epsilon_0$
+small. The bound is then below $m_0\delta/3$. At time $J_0$ the histories
+determine all values. By independence the initial conditional entropy
+of the tuple was $m_0\Ent(Z\mid\lfloor\beta^n Z\rfloor)$. The three
+costs bound it by $m_0\delta n$. Take $C_0=K_\xi$.
+\end{proof}
+
+\begin{corollary}[Restricting the possible times]\label{c:thin}
+Use the constants of Lemma~\ref{l:activity}. For a finite set $J$ of
+integer times and an integer origin $d$, allow those values $z$ for
+which at most $\epsilon_0 n/2$ indices $M\le j<J_0$ satisfy both
+$z\in A_j(\xi)$ and $d+j\notin J$. Except for at most
+$2C_0\#J/\epsilon_0$ distinct origins, each natural grid cell
+$\lfloor\beta^n z\rfloor$ contains at most $e^{\delta n}$ distinct
+allowed values.
+\end{corollary}
+\begin{proof}
+If more origins violate the conclusion, choose uniformly among a
+finite set of $N>2C_0\#J/\epsilon_0$ of them and then uniformly among
+the allowed values in one offending cell per origin. For the resulting
+law $R$, conditioning also on the origin gives conditional entropy
+strictly greater than $\delta n$. On the other hand
+$p_j=R(A_j(\xi))\le\#J/N+r_j'$ where $\sum_jr_j'\le\epsilon_0 n/2$
+bounds the probability of the unlisted times. Hence
+$\sum_j p_j^2\le(\#J/N)C_0 n+\epsilon_0 n/2$. This contradicts the lemma.
+\end{proof}
+
+\section{Many blocks and the exact exponent}\label{s:blocks}
+To prove the reverse of the upper bound in \eqref{e:ceiling}, suppose
+\[
+                    a<(q-1)\chi,\qquad a<(q-1)h_q .
+\]
+Choose $\delta>0$ small compared with the second gap divided by $q-1$.
+Obtain the constants of Lemma~\ref{l:activity}. Write $M$ for a large
+block length, $r=\lfloor\kappa' M\rfloor$ with a sufficiently small
+fixed $\kappa'>0$, and $n=M-r$, so that $M\le(1+\kappa)n$.
+Take $J_0$ as in the lemma. Set $B=\beta^M$. We will concatenate $2H$
+blocks of length $M$, with $H$ arbitrarily large after $J_0$ has been
+chosen. In particular assume $J_0+r<HM$. This is the only place
+where the time needed to distinguish exact values restricts the
+length of the experiment.
+
+In each of the first $H$ blocks select one subword of length $n$ with
+origin $d=iM+b_i$, $0\le b_i\le r$ and $0\le i<H$. Call a choice
+$(b_i)$ a schedule. To an origin $d$ attach all times $d+j$ for
+$M\le j<J_0$ at which its subword value belongs to $A_j(\xi)$.
+They belong to later blocks. The union of these times for a schedule is
+a subset of $\{0,\ldots,2HM-1\}$.
+
+\subsection{Small unions}\label{s:small}
+First consider words for which every schedule has union size
+$<\zeta HM$, where $\zeta>0$ will be fixed sufficiently small.
+Choose a maximizing schedule and call its union $J$. The times private
+to one selected subword (those contributed by it alone) are disjoint
+over the blocks. Replacing the choice in block $i$ can add outside
+$J$ at most as many times as were private to block $i$, by maximality.
+Consequently at most $2\zeta HM/(\epsilon_0 n)$ blocks have a choice
+with more than $\epsilon_0 n/2$ times outside $J$.
+By Corollary~\ref{c:thin} at most
+$2C_0\zeta HM/(\epsilon_0(r+1))$ blocks have \emph{all} origins
+exceptional. For small enough $\zeta$ it follows that in at least
+$H/2$ blocks some nonexceptional origin gives an allowed value.
+
+For fixed $J$ and such an origin in a given block, bound the grid
+$q$-sum of the restricted block. In a given $M$-cell, fix the $r$
+letters outside the selected subword. Their removal and rescaling
+leave the length-$n$ sum in an interval of length at most $\beta^{-n}$.
+Thus this $M$-cell contains at most $3m^r e^{\delta n}$ different
+allowed full block values. By the power mean inequality, its contribution
+is bounded by $(3m^r e^{\delta n})^{q-1}$ times the sum of $q$th powers
+of the original masses at those values. The total over cells is at most
+\begin{equation}\label{e:saving}
+       (3m^r e^{\delta n})^{q-1} A_M\le e^{-c_1 M}E_M
+\end{equation}
+for some $c_1>0$ and all large $M$. This uses
+$A_M\le e^{-(q-1)h_q M}$ and our choices of $\delta,\kappa'$.
+Taking the union over the at most $r+1$ origins costs a factor at most
+$(r+1)^q$ by the triangle inequality.
+
+Choose the set of at least $H/2$ successful blocks and fix $J$.
+The resulting separate restrictions are on independent blocks.
+Lemma~\ref{l:grid} and \eqref{e:saving} bound the $\ell^q$ norm of
+their terminal histogram by
+\[
+         (C_q E_M)^{2H/q}\exp(-c_1 HM/(4q))
+\]
+for large $M$. There are at most $2^H$ choices of blocks. For any
+$u>0$ the number of sets $J$ is bounded by
+$e^{u\zeta HM}(1+e^{-u})^{2HM}$, by the binomial formula. Choose $u$
+large, then $\zeta$ small, then $M$ large, so that summing these norms
+still leaves a saving $e^{-c_2 HM}$ for some $c_2>0$.
+
+\subsection{Large unions}\label{s:large}
+Now a schedule has union size at least $\zeta HM$. Choose one grid
+accounting for at least half the times. Choose an integer $K$ so large
+that
+\begin{equation}\label{e:space}
+                 \beta^{-K}\le\min(1/4,\xi/8).
+\end{equation}
+Discard the first and last $K$ times of each block and choose one residue class
+of times modulo $K$. In at least $\theta H$ blocks there are at least
+$\theta M$ retained active times for some fixed $\theta>0$. Indeed
+for large $M$ we retain at least $\zeta HM/(4K)$ times in the
+chosen class, each block holding at most $M$ times. One may take
+$\theta=\zeta/(16K)$.
+
+Fix the schedule, grid and residue class, without conditioning the
+sample on success. In block $\ell$, a retained time is counted when at
+least one of the selected earlier subwords is active in this grid at
+the corresponding age $j\in[M,J_0)$. Let $N_\ell$ count such times
+and call a block successful when $N_\ell\ge\theta M$. Success is
+determined by the past. Denote the sum of the first $\ell M$ letters
+by $X_{\ell M}$ and put
+\[
+        U=\beta^{\ell M}X_{\ell M},\qquad Y=BU .
+\]
+The next grid index is $\lfloor Y+B X_M'\rfloor$, with $X_M'$ the
+fresh independent block. Let $W$ be any nonnegative function of the
+success indicators before block $\ell$. For $\omega=-\log(1-\rho)$
+we claim
+\begin{equation}\label{e:resample}
+ \E[W e^{\omega N_\ell}\1_{\{|Y-z|\le1\}}]
+            \le \E[W\1_{\{|Y-z|\le 2B\}}]\qquad (z\in\R).
+\end{equation}
+
+Process the retained times in decreasing order. At time $t$ put
+$R_t=\beta^{(\ell+1)M-t}$. If active, choose the earliest origin
+$d$ witnessing that fact. Condition on everything outside this subword
+and on the grid cell of its value at age $t-d$. There is no conditioning
+on the fresh block. The choice of witness, all indicators at earlier
+times and $W$ are preserved by changing the subword within this cell.
+This follows by nesting, since only one subword per block was selected.
+More explicitly, for each candidate witness its selection event is
+measurable with respect to this conditioning, and the conditional law
+inside the cell is the original length-$n$ law restricted to the cell.
+Changing the subword moves $Y$ by at most $2R_t$. If the current
+radius is at most $\xi R_t$, activity bounds the conditional probability
+of a hit by $1-\rho$. If a hit is possible, the entire conditional
+cell lies in the interval enlarged by $2R_t$. Hence one may remove
+the exponential factor for this time, increasing the radius by
+$2R_t$. At an inactive time this is immediate. At the first step the
+radius is one, and subsequently the required radius bound follows from
+\[
+    1+2\sum_{t'>t}R_{t'}
+       \le R_t\left(\beta^{-K}+
+                       \frac{2\beta^{-K}}{1-\beta^{-K}}\right)
+       \le \xi R_t ,
+\]
+where the sum is over retained time slots. The first retained time is at least
+$\ell M+K$, so the final radius is at most
+$1+2B\beta^{-K}/(1-\beta^{-K})\le 2B$. This proves \eqref{e:resample}.
+
+We explain how this estimate gives a gain with no cost for prescribing
+the successful blocks. Give each successful block a multiplicative
+weight $e^{gM}$ with $g>0$ small, and take $W$ to be the product of
+the previous weights. Put
+$f(u)=\E[W\1_{\{\lfloor U\rfloor=u\}}]$. The next weighted histogram
+has $q$-sum at most
+\begin{equation}\label{e:row}
+                 C_q E_M \sum_u f(u)^q .
+\end{equation}
+To prove this, partition $U$ into intervals of length $1/2$ and let
+$z_0$ be the centre of one such interval. Its enlarged mass is
+$A=\E[W\1_{\{|U-z_0|\le4\}}]$. Skip intervals of zero mass. Divide by $A$.
+On the interval in question the old coordinate
+$\lfloor B(U-z_0)\rfloor$ lies in $[-B/2,B/2]$. Its subprobability
+restricted to successful paths has every atom at most
+$e^{-\omega\theta M}$ by \eqref{e:resample}. Use
+Corollary~\ref{c:sub} with $\delta'=\omega\theta/2$ and take $M$
+along its permitted multiples. Convolving this part with $f_M$ gains
+a factor $e^{-c M}$ in the $q$-sum. This pays for $e^{qgM}$ if
+$qg<c$. The unsuccessful part uses the triangle inequality alone.
+The final integer index differs from the sum of the two indices plus
+$\lfloor Bz_0\rfloor$ by at most two. Thus the row has $q$-sum
+$O_q(A^q E_M)$. The output ranges of the rows have bounded overlap
+because $0\le X'_M\le1/512$. Also $\sum_{\rm rows} A^q
+\le C_q\sum_u f(u)^q$ by bounded overlap of the enlarged intervals.
+This proves \eqref{e:row}.
+
+Iterating, the unweighted terminal histogram restricted to paths with
+at least $\theta H$ successful blocks has norm at most
+$(C_q E_M)^{2H/q}e^{-g\theta HM}$. Sum over at most
+$2K(r+1)^H$ choices of grid, residue and schedule. With $M$ sufficiently
+large this leaves a saving $e^{-c_3 HM}$, $c_3>0$.
+
+\subsection{Conclusion for orders greater than one}
+The two cases cover all words. For some constant $c_4>0$, independent
+of $M,H$, and arbitrarily large permitted $M$ we have for all
+sufficiently large $H$
+\[
+             E_{2HM}^{1/q}\le (C_q E_M)^{2H/q}e^{-c_4 HM}.
+\]
+Taking logarithms and first letting $H\to\infty$ gives
+$a\ge-M^{-1}\log(C_q E_M)+qc_4/2$. Let $M\to\infty$, a contradiction.
+We have proved
+\begin{equation}\label{e:high}
+      \lim_n\frac{-\log E_n}{(q-1)n}=\min\{\chi,h_q\}
+                            \qquad(1<q<\infty).
+\end{equation}
+The order of choices is important. The small-union saving fixes
+$\zeta$ before the convolution saving is chosen. The resolution
+$J_0$ is selected only after $M$ and can grow arbitrarily quickly
+with $M$.
+
+\section{Shannon entropy and the lower orders}\label{s:low}
+
+Let $Y_n=\lfloor\beta^n X_n\rfloor$. Its entropy is bounded above by
+both $\Ent(P_n)$ and $n\chi+O(1)$. By \eqref{e:high}, monotonicity
+and continuity of $h_q$ at $1$, we obtain
+\begin{equation}\label{e:shannon}
+        \lim_n n^{-1}\Ent(Y_n)=\min(\chi,h_1).
+\end{equation}
+This holds equally for the finite alphabet of any fixed block length
+$k$ with arbitrary positive probabilities and ratio $\beta^{-k}$.
+A fixed affine change of scale of equal-width cells only changes the
+entropy by $O(1)$ because each interval meets a bounded number of
+intervals of the other grid.
+
+Fix $0\le q<1$. For a finite random variable $Y$ on a probability
+space with positive weights $P$ define
+$\cost(R\Vert P)=\sum_{x:R(x)>0} R(x)\log(R(x)/P(x))$. We use
+\begin{equation}\label{e:gibbs}
+ \log\sum_{y:P(Y=y)>0} P(Y=y)^q
+ =\max_R\left((1-q)\Ent_R(Y)-q\cost(R\Vert P)\right).
+\end{equation}
+Indeed conditioning on $Y$ can only increase the cost over that of
+the marginal, and equality holds by retaining the original conditional
+probabilities. The resulting maximizer gives mass proportional to
+$P(Y=y)^q$ by nonnegativity of relative entropy. At $q=0$ use the
+uniform law on the image.
+
+For the next estimate $P=P_k$ and $R$ ranges over laws on $\cV_k$.
+Write $C=k\chi$ and
+\[
+ B_k=\max_R\big\{(1-q)\min(C,\Ent(R))-q\cost(R\Vert P_k)\big\}.
+\]
+For $0<q<1$ we claim
+\begin{equation}\label{e:dual}
+ B_k=\min_{q\le t\le1}\left\{(1-q/t)C+
+                         (q/t)\log\sum_v P_k(v)^t\right\}.
+\end{equation}
+For every $R$, split the entropy coefficient $1-q$ into $1-q/t$ and
+$(q/t)(1-t)$. Bound the first term using $C$, the second using
+$\Ent(R)$, and apply \eqref{e:gibbs}. For equality use the law
+$R_t(v)\propto P_k(v)^t$. If $\Ent(P_k)\ge C$ choose $t=1$. If
+$\Ent(R_q)\le C$ choose $t=q$. In the remaining case continuity gives
+$t$ with $\Ent(R_t)=C$, so both bounds are equalities. At $q=0$ we
+have $B_k=\min(C,\log\#\cV_k)$. It follows from
+Theorem~\ref{t:finite}'s discrete bound that $B_k/k$ tends to the right
+side of \eqref{e:low}, or to $\min(\chi,h_0)$ at zero.
+
+Apply \eqref{e:gibbs} to $Y_n$ as a function of $X_n$. Its entropy
+under any new probabilities is bounded by $\Ent_R(X_n)$ and by
+$n\chi+O(1)$. Thus $\log\sum_j f_n(j)^q\le B_n+O(1)$, with sums at
+zero always taken over the positive entries.
+
+For the reverse bound fix $k$ and choose a positive maximizing $R$
+above. In $n=lk+r$ digits use $l$ independent blocks of $k$ digits
+with value law $R$ and their original conditional probabilities, then
+$r<k$ original digits. The cost on the entire word is $l\cost(R\Vert P_k)$
+by independence. The grid entropy under this new law is at least that
+of the $l$-block sum at scale $\beta^{-lk}$ up to an additive constant
+depending only on the system and $k$. Indeed the last $r$ digits move
+the sum by at most $O(\beta^{-lk})$. By \eqref{e:shannon} for the block
+system, and Lemma~\ref{l:list} for its first block and all later blocks,
+this entropy is at least
+\[
+                 l\min(k\chi,\Ent(R)-\log L_k)-o(l).
+\]
+Use the inequality in \eqref{e:gibbs} for this choice of probabilities
+on the word space. After division by $n$ and passage to the lower
+limit, the bound is $(B_k-(1-q)\log L_k)/k$. Let $k\to\infty$.
+This proves the claimed lower-order formula on the grids.
+
+\section{From grids to balls}\label{s:balls}
+For $r=\beta^{-n}$ let $p_j=f_n(j)$ and
+$u_j=\sum_{|i-j|\le4}p_i$. On outcomes with $Y_n=j$ the mass of
+$B(X,2r)$ lies between $p_j$ and $u_j$, by the bound on the tail.
+For $q>1$ this gives
+\[
+ \sum_j p_j^q \le \E\,\mu(B(X,2r))^{q-1}
+            \le\sum_j p_j u_j^{q-1}
+            \le 9^{q-1}\sum_j p_j^q
+\]
+by H\"older and the triangle inequality. For $0<q<1$ the middle
+bounds reverse. The lower comparison follows from
+\[
+ \sum_{p_j>0}p_j^q
+ \le\left(\sum_{p_j>0}p_j u_j^{q-1}\right)^q
+        \left(\sum_j u_j^q\right)^{1-q},
+ \qquad \sum_j u_j^q\le9\sum_j p_j^q .
+\]
+At order $1$ the discrepancy between the averaged logarithms is at
+most $\sum_{p_j>0}p_j\log(u_j/p_j)\le\log9$ by Jensen.
+At order $0$, use $\mu(B(X,2r))\ge p_*^n$. For any $q>0$ the
+inverse-mass integral is bounded below by the order-$q$ moment and
+above by $p_*^{-nq}$ times that moment. Let $q\downarrow0$ and use
+continuity of \eqref{e:transform} there. To see continuity directly,
+in the infimum a sequence $u\to0$ gives the value $1$ in the limit,
+while a subsequence tending to a positive value has $s(q,u)\to0$.
+The two endpoints give the reverse bound.
+
+Finally $\sup_x\mu(B(x,2r))$ lies between $\max_j p_j$ and a fixed
+multiple of it, since a ball meets only boundedly many relevant cells.
+For $q>1$,
+\[
+     (\max_j p_j)^q\le \sum_j p_j^q\le(\max_j p_j)^{q-1}.
+\]
+Use \eqref{e:high} and $q\to\infty$ to obtain the maximum order.
+Monotonicity of ball masses interpolates the limits between successive
+geometric radii.
+
+The same exponents hold for the grid masses of $\mu$ itself.
+Indeed, for $\beta^{-n-1}<s\le\beta^{-n}$ the joint law of
+$\lfloor X/s\rfloor$ and $Y_n$ has at most a bounded number of
+partners for each index in either direction. This follows from
+$|X-X_n|=O(\beta^{-n})$. Each projection of the joint law therefore
+loses at most a bounded amount of R\'enyi entropy at every order,
+including zero and infinity, by the merging estimate in
+Section~\ref{s:lists}. The same argument accommodates the initial
+affine normalization. For a negative ratio use the positive ratio
+of paired digits, as at the end of Section~\ref{s:lists}.
+This proves Theorems~\ref{t:main} and~\ref{t:finite}.
+
+\begin{proof}[Proof of Theorem~\ref{t:conc}]
+The transform tends to $d$ from both sides of $1$ since all intermediate
+orders lie between $1$ and $q$ and $h$ is continuous. Take $q>1$ near
+one with $D_q>d-\eps/2$. On the set where
+$\mu(B(x,r))\ge r^{d-\eps}$ the $(q-1)$st power is at least
+$r^{(d-\eps)(q-1)}$. By Theorem~\ref{t:main} this set has probability
+at most $r^{(q-1)(D_q-d+\eps)+o(1)}$. For
+$\mu(B(x,r))\le r^{d+\eps}$ use $q<1$ near one with $D_q<d+\eps/2$
+and the negative power $q-1$. This gives the other tail with exponent
+$(1-q)(d+\eps-D_q)+o(1)>0$ for small $r$.
+Sum on geometric radii and use Borel--Cantelli and monotonicity.
+\end{proof}
+
+\section{Consequences and limits}\label{s:consequences}
+\subsection{What happens below one}
+For every $0<q<1$,
+\[
+             D_q(\mu)<1\quad\Longleftrightarrow\quad h_1<\chi .
+\]
+Indeed in \eqref{e:transform} an improvement on $1$ is possible precisely
+when some intermediate order strictly below one has $h_s<\chi$.
+Use continuity and monotonicity. At $\lambda=5/6$ a binary collision
+would give an integer polynomial with leading coefficient $\pm1$
+vanishing at $6/5$, which is impossible. The exact rates are therefore
+the single-letter entropies. With the probabilities used in
+Section~\ref{s:intro} one obtains
+\[
+ h_{1/2}=\log(81/65)>\log(6/5)>\log(4913/4225)=h_{2/3}\ge h_1.
+\]
+In particular substituting just $h_q$ into \eqref{e:cap} at $q=1/2$
+gives an incorrect answer.
+
+\subsection{A purely imaginary contraction}
+Let $a,b\in\C$, $b\ne0$, $0<|\rho|<1$ with $\rho$ real, and take
+digits $a+bD_j$ with $D_j$ as in the introduction. The series with
+ratio $i\rho$ is distributed as
+\[
+        \frac{a}{1-i\rho}+b(Y+i\rho Y'),
+\]
+where $Y,Y'$ are independent copies of the real series with ratio
+$-\rho^2$ and digits $D_j$. Its dimensions at every order are twice
+those of $Y$. Indeed in the maximum metric product ball masses factor
+exactly, and fixed changes of distance by bounded factors do not affect
+the limits. The same comparisons and Theorem~\ref{t:conc} give power
+bounds on deviations and exact dimensionality with twice the real
+dimension. This argument requires collinear digits and the specified
+rotation. It gives no classification for general complex ratios.
+
+\subsection{The difference between dimension and density}
+At the critical value $h_q=\chi$ the upper-order formula gives full
+dimension. Existence of an $L^q$ density would require a uniform
+bound on the normalized grid sums, whereas the dimension determines
+only their exponential rate. The companion manuscript \cite{criteria}
+treats this distinction for algebraic contractions, including the
+exact tests at orders one and two.
+
+\section{Formalization in Lean}
+The main declarations are in \lname{Astra.RandomSeries}. They use
+closed balls, all positive real radii tending to zero, and the
+extended nonnegative order interval. Their definitions use only the
+letter law, digit function and ratio.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Result & Declaration or group\\
+\midrule
+Exact and metric limits & \lname{spectrum}, \lname{SpectrumFormula}\\
+Uniform finite-block estimate & \lname{uniform_estimate}\\
+Local dimension and tails & \lname{exact_dimension}, \lname{concentration}\\
+Imaginary axis & \lname{axis_spectrum}, \lname{axis_exact}, \lname{axis_concentration}\\
+Convolution estimate & \lname{Astra.Orders.Slope.young}\\
+Information at fine scales & \lname{Astra.Free.Test.check}\\
+Identification above one & \lname{Astra.Free.exact_rate}\\
+Orders below one & \lname{Astra.Low.exact_rate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof bounds the local averaging kernel by a finite
+independent-sum argument. Section~\ref{s:variance} and the next
+subsection use a counting estimate and the triangular Fourier kernel
+to give a shorter proof of the required bound. The choice of constants
+in the two-grid argument also differs. Both approaches use the original
+conditional cell law when resampling a subword.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#spectrum}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the estimate for information lost on a grid in
+Section~\ref{s:hidden}, the argument with repeated blocks in
+Section~\ref{s:blocks} and the passage to orders below one in
+Section~\ref{s:low}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{BF}
+J.~Barral and D.-J.~Feng, On multifractal formalism for self-similar measures with overlaps, \href{https://doi.org/10.1007/s00209-020-02622-5}{\emph{Math. Z.} \textbf{298} (2021), 359--383}. \arx{2002.02319}.
+
+\bibitem{FH}
+D.-J.~Feng and H.~Hu, Dimension theory of iterated function systems, \href{https://doi.org/10.1002/cpa.20276}{\emph{Comm. Pure Appl. Math.} \textbf{62} (2009), 1435--1500}.
+
+\bibitem{Hu}
+A.~Hu, \href{https://github.com/AxelHu/exact-overlaps}{Exact overlaps and full slices for self-similar sets and measures in Euclidean space}, preprint and Lean formalization, December 2026.
+
+\bibitem{KK}
+S.~Kittle and C.~Kogler, The exact overlaps conjecture for
+self-similar measures on the real line, \arx{2610.10511}.
+
+\bibitem{OA}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+preprint, September 2026.
+
+\bibitem{Sh}
+P.~Shmerkin, On Furstenberg's intersection conjecture,
+self-similar measures, and the $L^q$ norms of convolutions,
+\href{https://doi.org/10.4007/annals.2019.189.2.1}{\emph{Ann. of Math.}
+(2) \textbf{189} (2019), 319--391}.
+
+\bibitem{criteria}
+\emph{Entropy criteria for densities of random series with algebraic contraction}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/criteria.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

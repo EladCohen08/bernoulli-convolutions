@@ -1,0 +1,28 @@
+Comparison against the frozen manuscripts of 18 December 2026.
+Display blocks, theorem-like environments and proof environments.
+criteria      100   19   19
+Labels updated {'sec:inputs': ('1.3', '1.4')}
+fourier        54   33   30
+Labels updated {'sec:lean': ('8', '9'), 'sec:context': ('9', '8')}
+spectrum       56    9    6
+thirds         35   10   10
+prefixes       33   16   14
+geometry       26    7    7
+process        33    5    4
+Total         337   99   90
+Display blocks include bracket displays, equation, align, gather and multline.
+Counts are not disjoint. Some formulas occur inside statements and proofs.
+Compared normalized text, ignoring spacing, optional headings and citation locators.
+In five proofs the wording of citation or supplementary file references changed.
+Checked those substitutions separately. No proof block was added or removed.
+This textual comparison does not verify exposition outside these environments.
+Identical lean inputs or transcripts: 786 files.
+Identical checks inputs or transcripts: 4 files.
+Identical reports inputs or transcripts: 13 files.
+
+GitHub review edition, compared with the immediately preceding preprint copies.
+Ignoring trailing whitespace, 337 display blocks, 100 theorem-like or definition
+environments and 90 proof environments agree. The counts overlap. The proof
+tree (786 files), four Lean reading and export checks and the thirteen formal
+evidence files are byte-identical. This comparison does not check the logic
+of the prose or establish priority.

@@ -1,0 +1,719 @@
+Astra.RandomSeries.absolute_continuity {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) :
+  (Astra.RandomSeries.distribution p d l).AbsolutelyContinuous MeasureTheory.volume ↔
+    Real.log β < Astra.RandomSeries.profile p d l 1
+'Astra.RandomSeries.absolute_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.singularity {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) :
+  (Astra.RandomSeries.distribution p d l).MutuallySingular MeasureTheory.volume ↔
+    Astra.RandomSeries.profile p d l 1 ≤ Real.log β
+'Astra.RandomSeries.singularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.square_integrability {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) :
+  Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) 2 ↔ Real.log β < Astra.RandomSeries.profile p d l 2
+'Astra.RandomSeries.square_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.beyond_two {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) :
+  (∃ r, 2 < r ∧ Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) r) ↔
+    Real.log β < Astra.RandomSeries.profile p d l 2
+'Astra.RandomSeries.beyond_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Overlap.classification {a : ℝ} (ha : 1 < a) (ha' : a < 2) (halg : IsAlgebraic ℚ a) (hs : ¬Astra.IsSalem a) {p : ℝ}
+  (hp : 0 < p) (hq : p < 1) :
+  ((Astra.Overlap.distribution a⁻¹ p hp hq).AbsolutelyContinuous MeasureTheory.volume ↔
+      Real.log a < Astra.Overlap.h a⁻¹ p) ∧
+    ((Astra.Overlap.distribution a⁻¹ p hp hq).MutuallySingular MeasureTheory.volume ↔
+      Astra.Overlap.h a⁻¹ p ≤ Real.log a)
+'Astra.Overlap.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.improve {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  {q : ℝ} (hq : 1 ≤ q) (hf : Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) q) :
+  ∃ r, q < r ∧ Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) r
+'Astra.RandomSeries.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.moment_necessary {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) {q : ℝ} (hq : 1 < q)
+  (h : Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) q) :
+  Real.log β < Astra.RandomSeries.profile p d l (ENNReal.ofReal q)
+'Astra.RandomSeries.moment_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Regularity.higher_of_entropy {q : ℝ} {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (A : Astra.Many.Alphabet α) {β : ℝ} (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hd : ¬Astra.IsSalem β) (hq : 2 ≤ q) (hg : 2 * (q - 1) * Real.log β < q * Astra.Renyi.h A β⁻¹ 2) :
+  Astra.Renyi.HasDensityIn (Astra.Many.law A β⁻¹) q
+'Astra.Regularity.higher_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Regularity.continuous_of_entropy {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (A : Astra.Many.Alphabet α) {β : ℝ} (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hg : 2 * Real.log β < Astra.Renyi.h A β⁻¹ 2) :
+  Astra.Regularity.RapidFourier (Astra.Many.law A β⁻¹) ∧ Astra.Regularity.RapidDensity (Astra.Many.law A β⁻¹)
+'Astra.Regularity.continuous_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Renyi.HasDensityIn : MeasureTheory.Measure ℝ → ℝ → Prop :=
+fun μ q =>
+  μ.AbsolutelyContinuous MeasureTheory.volume ∧
+    MeasureTheory.MemLp (Astra.Renyi.density μ) (ENNReal.ofReal q) MeasureTheory.volume
+Astra.Spacing.entropy_drop {α : Type} [Fintype α] {A : Astra.Many.Alphabet α} {β ρ : ℝ} {F : Polynomial ℤ}
+  (hg : Astra.Spacing.Gap A β ρ) (hr : 0 < ρ) (hβ : Astra.Fourier.AlgBase β F) : Astra.Many.rate A β⁻¹ < Real.log β
+'Astra.Spacing.entropy_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Spacing.close_apart {α : Type} [Fintype α] {β δ : ℝ} {A : Astra.Many.Alphabet α}
+  (h : ∀ (ρ : ℝ), 0 < ρ → ¬Astra.Spacing.Gap A β ρ) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hi : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hd : 0 < δ) :
+  ∃ m,
+    0 < m ∧ ∃ x y, |β ^ m * (Astra.Many.val A m β⁻¹ x - Astra.Many.val A m β⁻¹ y)| < δ ∧ Astra.Spacing.Apart A β⁻¹ x y
+'Astra.Spacing.close_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Square.square_and_log {α : Type} [Fintype α] (A : Astra.Many.Alphabet α) {β : ℝ} [MeasurableSpace α]
+  [MeasurableSingletonClass α] (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β)
+  (hg : Real.log β < Astra.Renyi.h A β⁻¹ 2) :
+  Astra.Renyi.HasDensityIn (Astra.Many.law A β⁻¹) 2 ∧ Astra.Square.LogEnergy (Astra.Many.law A β⁻¹)
+'Astra.Square.square_and_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Regularity.fourier_moments {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {s : ℝ}
+  (A : Astra.Many.Alphabet α) {β : ℝ} (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hd : ¬Astra.IsSalem β) (hs : 0 < s) (hs' : s ≤ 2) (hg : 2 * Real.log β < s * Astra.Renyi.h A β⁻¹ 2) (v : ℝ) :
+  MeasureTheory.Integrable
+    (fun t => (1 + Real.log (2 + |t|)) ^ v * ‖MeasureTheory.charFun (Astra.Many.law A β⁻¹) t‖ ^ s) MeasureTheory.volume
+'Astra.Regularity.fourier_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Orders.full_dimension_rough {q : ℝ} (hq : 1 < q) :
+  ∃ p,
+    0 < p ∧
+      p < 1 / 2 ∧
+        Astra.Orders.HasLqDimension (Astra.Density.bernoulliConv (2 / 3) p) q 1 ∧
+          Astra.Renyi.Rough (Astra.Density.bernoulliConv (2 / 3) p) q
+'Astra.Orders.full_dimension_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Orders.square_boundary :
+  Astra.Orders.HasLqDimension (Astra.Density.bernoulliConv (2 / 3) (1 / 2 - √3 / 6)) 2 1 ∧
+    Astra.Renyi.Rough (Astra.Density.bernoulliConv (2 / 3) (1 / 2 - √3 / 6)) 2
+'Astra.Orders.square_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Renyi.binary_141 : Astra.Renyi.Rough (Astra.Density.bernoulliConv (2 / 3) (141 / 1000)) (101 / 100)
+'Astra.Renyi.binary_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Regularity.sixth_two_thirds : Astra.Renyi.HasDensityIn (Astra.Density.bernoulliConv (2 / 3) (1 / 2)) 6
+'Astra.Regularity.sixth_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Regularity.third_three_fifths : Astra.Renyi.HasDensityIn (Astra.Density.bernoulliConv (3 / 5) (1 / 2)) 3
+'Astra.Regularity.third_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Overlap.distribution : ℝ → (p : ℝ) → 0 < p → p < 1 → MeasureTheory.Measure ℝ :=
+fun lam p hp hq =>
+  MeasureTheory.Measure.map (fun ω => ∑' (i : ℕ), lam ^ i * if ω i = true then 1 else 0)
+    (MeasureTheory.Measure.infinitePi fun x => ProbabilityTheory.bernoulliMeasure true false ⟨p, ⋯⟩)
+def Astra.Overlap.h : ℝ → ℝ → ℝ :=
+fun lam p => ⨅ n, Astra.Overlap.H lam p (n + 1) / (↑n + 1)
+Astra.sahlsten {a : ℝ} (ha : 1 < a) (halg : IsAlgebraic ℚ a) (hs : ¬Astra.IsSalem a) :
+  (∀ (A : ℝ),
+      0 < A →
+        Filter.Tendsto (fun t => Real.log |t| ^ A * ‖MeasureTheory.charFun (Astra.signLaw a) (t * Real.pi)‖)
+          (Filter.comap abs Filter.atTop) (nhds 0)) ↔
+    ¬Astra.IsPisot a ∨ a = 2
+'Astra.sahlsten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.non_salem_classification : Astra.NonSalemClassification
+'Astra.non_salem_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.FastDecay : ℝ → Prop :=
+fun a => Astra.RapidLog fun t => ‖MeasureTheory.charFun (Astra.signLaw a) (t * Real.pi)‖
+def Astra.NonSalemClassification : Prop :=
+∀ (p : Polynomial ℤ) (a : ℝ),
+  Irreducible p →
+    0 < p.leadingCoeff → 1 < a → ↑a ∈ p.aroots ℂ → ¬Astra.Boundary p a → (Astra.FastDecay a ↔ ¬Astra.Inside p a ∨ a = 2)
+def Astra.IsPisot : ℝ → Prop :=
+fun a => 1 < a ∧ ∃ P, Irreducible P ∧ ↑a ∈ P.aroots ℂ ∧ Astra.Inside P a
+def Astra.IsSalem : ℝ → Prop :=
+fun a => 1 < a ∧ ∃ P, Irreducible P ∧ ↑a ∈ P.aroots ℂ ∧ Astra.Boundary P a
+Astra.Fourier.AlgBase.many {a : ℝ} {F : Polynomial ℤ} (h : Astra.Fourier.AlgBase a F) : Astra.Fourier.ManyDeviations a F
+'Astra.Fourier.AlgBase.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Fourier.ManyDeviations : ℝ → Polynomial ℤ → Prop :=
+fun a F =>
+  ∀ A > 0,
+    ∃ N₀,
+      ∀ N ≥ N₀, ∀ ξ ∈ Set.Icc 1 a, A * Real.log ↑N ≤ ↑(Astra.Fourier.devSet a ξ (1 / Astra.Fourier.coeffSum F) N).card
+Astra.Sparse.sparse_curve.{u_1} {K : Type u_1} [Field K] [CharZero K] : Astra.Fourier.SparseCurve K
+'Astra.Sparse.sparse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Fourier.SparseCurve.{u_2} : (K : Type u_2) → [Field K] → Prop :=
+fun K [Field K] =>
+  ∀ (b : ℕ),
+    ∃ C₀,
+      1 ≤ C₀ ∧
+        ∀ (R : Astra.Fourier.BiPoly K) (f : Polynomial K) (n e : ℕ),
+          Irreducible R →
+            2 ≤ Polynomial.natDegree R →
+              Polynomial.natDegree R ≤ b →
+                (∀ (i : ℕ), (R.coeff i).natDegree ≤ e) →
+                  Polynomial.X ^ n ∣ Polynomial.eval f R → n ≤ C₀ * (f.support.card + 1) * e
+Astra.pisot_nondecay {p : Polynomial ℤ} {a : ℝ} (ha : 1 < a) (hz : ↑a ∈ p.aroots ℂ) (hi : Astra.Inside p a)
+  (hne : a ≠ 2) : ∃ L, 0 < L ∧ Filter.Tendsto (fun n => Astra.amplitude a (a ^ n)) Filter.atTop (nhds L)
+'Astra.pisot_nondecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.rapid_dyadic : Astra.RapidLog (Astra.amplitude 2)
+'Astra.rapid_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.mahler_gap {p : Polynomial ℤ} {a : ℝ} (ha : 1 < a) (hp : 0 < p.leadingCoeff) (hz : ↑a ∈ p.aroots ℂ)
+  (hi : ¬Astra.Inside p a) (hb : ¬Astra.Boundary p a) : a < (Polynomial.map (Int.castRingHom ℂ) p).mahlerMeasure
+'Astra.mahler_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fourier.fast_of_many {a : ℝ} {F : Polynomial ℤ} (h : Astra.Fourier.AlgBase a F)
+  (har : Astra.Fourier.ManyDeviations a F) : Astra.FastDecay a
+'Astra.Fourier.fast_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fourier.common_factor.{u_1} {K : Type u_1} [Field K] [NumberField K] : Astra.Fourier.FactorGoal K
+'Astra.Fourier.common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fourier.liftGoal.{u_1} {K : Type u_1} [Field K] [NumberField K] : Astra.Fourier.LiftGoal K
+'Astra.Fourier.liftGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fourier.sparseCore_of_goals.{u_1} {K : Type u_1} [Field K] [NumberField K] (a : K)
+  (w : NumberField.InfinitePlace K) (ha1 : 1 < w a) (haM : Real.log (w a) < Astra.Fourier.logM a) (κ : ℝ) (hκ : 0 ≤ κ)
+  (d0 : ℕ) :
+  Astra.Fourier.SparseCurve K →
+    Astra.Fourier.LiftGoal K → Astra.Fourier.FactorGoal K → Astra.Fourier.SparseCore a w κ d0
+'Astra.Fourier.sparseCore_of_goals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.spectrum {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  Astra.RandomSeries.SpectrumFormula p d l
+'Astra.RandomSeries.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.uniform_estimate {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {l : ℝ}
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) (hl : l ≠ 0) (hu : |l| < 1) :
+  ∃ E s, Astra.RandomSeries.SpectrumEstimate p d l E s
+'Astra.RandomSeries.uniform_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.concentration {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  Astra.RandomSeries.Concentrates (Astra.RandomSeries.distribution p d l)
+    (min 1 (Astra.RandomSeries.profile p d l 1 / Real.log |l|⁻¹))
+'Astra.RandomSeries.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.exact_dimension {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  Astra.RandomSeries.ExactDimensional (Astra.RandomSeries.distribution p d l)
+    (min 1 (Astra.RandomSeries.profile p d l 1 / Real.log |l|⁻¹))
+'Astra.RandomSeries.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.RandomSeries.distribution : {α : Type} →
+  [inst : MeasurableSpace α] →
+    (p : MeasureTheory.Measure α) → (α → ℝ) → ℝ → [MeasureTheory.IsProbabilityMeasure p] → MeasureTheory.Measure ℝ :=
+fun {α} [MeasurableSpace α] p d l [MeasureTheory.IsProbabilityMeasure p] =>
+  MeasureTheory.Measure.map (fun ω => ∑' (i : ℕ), l ^ i * d (ω i)) (MeasureTheory.Measure.infinitePi fun x => p)
+def Astra.RandomSeries.profile : {α : Type} →
+  [inst : MeasurableSpace α] → [Fintype α] → MeasureTheory.Measure α → (α → ℝ) → ℝ → ENNReal → ℝ :=
+fun {α} [MeasurableSpace α] [Fintype α] p d l q => ⨅ n, Astra.RandomSeries.entropy p d l q (n + 1) / (↑n + 1)
+def Astra.RandomSeries.harmonic : ENNReal → ℝ → ENNReal :=
+fun q u =>
+  if u = 0 then 1
+  else
+    if q = ⊤ then if u = 1 then ⊤ else ENNReal.ofReal (1 / (1 - u))
+    else ENNReal.ofReal (q.toReal / (q.toReal + (1 - q.toReal) * u))
+def Astra.RandomSeries.transform : (ENNReal → ℝ) → ℝ → ENNReal → ℝ :=
+fun h χ q => ⨅ u, 1 - ↑u + ↑u * (h (Astra.RandomSeries.harmonic q ↑u) / χ)
+def Astra.RandomSeries.SpectrumFormula : {α : Type} →
+  [inst : MeasurableSpace α] →
+    [Fintype α] → (p : MeasureTheory.Measure α) → (α → ℝ) → ℝ → [MeasureTheory.IsProbabilityMeasure p] → Prop :=
+fun {α} [MeasurableSpace α] [Fintype α] p d l [MeasureTheory.IsProbabilityMeasure p] =>
+  ∀ (q : ENNReal),
+    Filter.Tendsto (fun n => Astra.RandomSeries.entropy p d l q n / ↑n) Filter.atTop
+        (nhds (Astra.RandomSeries.profile p d l q)) ∧
+      Astra.RandomSeries.AtOrder (Astra.RandomSeries.distribution p d l) q
+        (Astra.RandomSeries.transform (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹) q)
+def Astra.RandomSeries.AtOrder : {X : Type} →
+  [MetricSpace X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → ENNReal → ℝ → Prop :=
+fun {X} [MetricSpace X] [MeasurableSpace X] μ q s =>
+  if q = ⊤ then Astra.RandomSeries.HasMaxDimension μ s
+  else if q = 1 then Astra.RandomSeries.HasInformationDimension μ s else Astra.RandomSeries.HasDimension μ q.toReal s
+Astra.Orders.Slope.young {α : Type} [Fintype α] {β q δ a : ℝ} {A : Astra.Many.Alphabet α}
+  (h : Astra.Orders.Slope A β q a) (hb : 1 < β) (hq : 1 < q) (hl : a < (q - 1) * Real.log β) (hδ : 0 < δ) :
+  ∃ c L, 0 < c ∧ 0 < L ∧ ∀ᶠ (k : ℕ) in Filter.atTop, Astra.Orders.Young A β q δ c (L * (k + 1))
+'Astra.Orders.Slope.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Free.Test.check {α Γ : Type} [Fintype α] {A : Astra.Many.Alphabet α} {n M J : ℕ} {β δ : ℝ}
+  (S : Astra.Free.Test A β δ) [Fintype Γ] {R : Astra.Square.Law Γ} (hr : R.Full) (f : Γ → Astra.Many.Word α n)
+  (hn : n ≤ M) (hm : M ≤ J) (hJ : Astra.Free.Resolved β (Astra.Orders.block A β n) J)
+  (hgap : Real.log 41 + ↑(M - n) * Real.log β ≤ δ * ↑n)
+  (hs : ∑ j ∈ Finset.Ico M J, (R.pr fun y => S.occ j (f y)) ^ 2 ≤ S.T.ε * ↑n) :
+  R.CI (Astra.Orders.bin A β n ∘ f) (Astra.Orders.block A β n ∘ f) ≤ 3 * δ * ↑n
+'Astra.Free.Test.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Free.exact_rate {α : Type} [Fintype α] {β q : ℝ} (A : Astra.Many.Alphabet α) (hb : 1 < β) (hq : 1 < q) :
+  Filter.Tendsto (fun n => -Real.log (Astra.Orders.coarse A β q n) / ↑n) Filter.atTop
+    (nhds ((q - 1) * min (Real.log β) (Astra.Renyi.h A β⁻¹ q)))
+'Astra.Free.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Low.exact_rate {α : Type} [Fintype α] (A : Astra.Many.Alphabet α) {β q : ℝ} (hb : 1 < β) (hq : 0 ≤ q)
+  (hu : q ≤ 1) :
+  Filter.Tendsto (fun n => Real.log (Astra.Orders.coarse A β q n) / ↑n) Filter.atTop (nhds (Astra.Low.pressure A β q))
+'Astra.Low.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.low_strict {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l q : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  (hq : 0 < q) (hq' : q < 1) :
+  Astra.RandomSeries.transform (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹) (ENNReal.ofReal q) < 1 ↔
+    Astra.RandomSeries.profile p d l 1 < Real.log |l|⁻¹
+'Astra.RandomSeries.low_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.axis_spectrum {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {ρ : ℝ} (a : ℂ) {b : ℂ} (hb : b ≠ 0)
+  (h : ρ ≠ 0) (hu : ρ ^ 2 < 1) : Astra.RandomSeries.AxisFormula p d ρ a b
+'Astra.RandomSeries.axis_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.RandomSeries.AxisFormula : {α : Type} →
+  [inst : MeasurableSpace α] → MeasureTheory.Measure α → [Fintype α] → (α → ℝ) → ℝ → ℂ → ℂ → Prop :=
+fun {α} [MeasurableSpace α] p [Fintype α] d ρ a b =>
+  ∀ (q : ENNReal),
+    Astra.RandomSeries.AtOrder (Astra.RandomSeries.complexLaw p (fun i => a + b * ↑(d i)) (↑ρ * Complex.I)) q
+      (2 * Astra.RandomSeries.transform (Astra.RandomSeries.profile p d (-ρ ^ 2)) (Real.log (ρ ^ 2)⁻¹) q)
+Astra.RandomSeries.axis_exact {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {ρ : ℝ} (a : ℂ) {b : ℂ} (hb : b ≠ 0)
+  (h : ρ ≠ 0) (hu : ρ ^ 2 < 1) :
+  Astra.RandomSeries.ExactDimensional (Astra.RandomSeries.complexLaw p (fun i => a + b * ↑(d i)) (↑ρ * Complex.I))
+    (2 * min 1 (Astra.RandomSeries.profile p d (-ρ ^ 2) 1 / Real.log (ρ ^ 2)⁻¹))
+'Astra.RandomSeries.axis_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.axis_concentration {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {ρ : ℝ} (a : ℂ) {b : ℂ} (hb : b ≠ 0)
+  (h : ρ ≠ 0) (hu : ρ ^ 2 < 1) :
+  Astra.RandomSeries.Concentrates (Astra.RandomSeries.complexLaw p (fun i => a + b * ↑(d i)) (↑ρ * Complex.I))
+    (2 * min 1 (Astra.RandomSeries.profile p d (-ρ ^ 2) 1 / Real.log (ρ ^ 2)⁻¹))
+'Astra.RandomSeries.axis_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.RandomSeries.entropy : {α : Type} →
+  [inst : MeasurableSpace α] → [Fintype α] → MeasureTheory.Measure α → (α → ℝ) → ℝ → ENNReal → ℕ → ℝ :=
+fun {α} [MeasurableSpace α] [Fintype α] p d l q n =>
+  if q = ⊤ then -Real.log (Astra.RandomSeries.largestAtom p d l n)
+  else if q = 1 then Astra.RandomSeries.shannon p d l n else Astra.RandomSeries.blockEntropy p d l q.toReal n
+def Astra.RandomSeries.Concentrates : {X : Type} →
+  [MetricSpace X] → [inst : MeasurableSpace X] → MeasureTheory.Measure X → ℝ → Prop :=
+fun {X} [MetricSpace X] [MeasurableSpace X] μ s =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ c,
+        0 < c ∧
+          ∀ᶠ (r : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            μ.real {x | ε ≤ |Real.log (μ.real (Metric.closedBall x r)) / Real.log r - s|} ≤ r ^ c
+def Astra.RandomSeries.complexLaw : {α : Type} →
+  [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℂ) → ℂ → MeasureTheory.Measure ℂ :=
+fun {α} [MeasurableSpace α] p d z =>
+  MeasureTheory.Measure.map (fun ω => ∑' (i : ℕ), z ^ i * d (ω i)) (MeasureTheory.Measure.infinitePi fun x => p)
+Astra.Translate.two_thirds_power {s p l : ℝ} (hl : |l| = 2 / 3) (hs : 0 < s) (hs' : s ≤ 1)
+  (hp : 96158 / 100000 < s * (4 * p * (1 - p))) : Astra.Translate.Strong l p s
+'Astra.Translate.two_thirds_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Translate.bias_interval {p l : ℝ} (hl : |l| = 2 / 3) (hp : |p - 1 / 2| ≤ 49 / 500) :
+  Astra.Regularity.RapidFourier (Astra.Density.bernoulliConv l p) ∧
+    Astra.Regularity.RapidDensity (Astra.Density.bernoulliConv l p) ∧
+      ∃ s,
+        0 < s ∧
+          s < 1 ∧
+            ∀ (b : ℝ),
+              MeasureTheory.Integrable
+                (fun t =>
+                  (1 + Real.log (2 + |t|)) ^ b * ‖MeasureTheory.charFun (Astra.Density.bernoulliConv l p) t‖ ^ s)
+                MeasureTheory.volume
+'Astra.Translate.bias_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Family.no_concentration (W : Astra.Dyad.Family) {η ε : ℝ} (hs : W.Sparse η) (he : 0 < η) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (r : ℤ), W.mass n r ≤ Real.exp (ε * ↑n)
+'Astra.Dyad.Family.no_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Family.uniform (W : Astra.Dyad.Family) {η ε : ℝ} (hs : W.Sparse η) (he : 0 < η) (hε : 0 < ε) :
+  ∃ C, 0 < C ∧ ∀ (n : ℕ) (r : ℤ), W.mass n r ≤ C * Real.exp (ε * ↑n)
+'Astra.Dyad.Family.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Cert.certificate (x : ℝ) :
+  199999 ^ 2 * 100000 * Astra.Dyad.Cert.q x ^ 2 - (51921 + 48079 * x) * 100000 ^ 2 * Astra.Dyad.Cert.h x ^ 2 =
+    Astra.Dyad.Cert.a x ^ 2 + (1 - x ^ 2) * Astra.Dyad.Cert.b x ^ 2 + Astra.Dyad.Cert.rem x
+'Astra.Dyad.Cert.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Cert.check {x : ℝ} (hx : |x| ≤ 1) :
+  (51921 + 48079 * x) * 100000 ^ 2 * Astra.Dyad.Cert.h x ^ 2 < 199999 ^ 2 * 100000 * Astra.Dyad.Cert.q x ^ 2
+'Astra.Dyad.Cert.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Cert.cert_transfer :
+  Astra.Dyad.Path.Transfer (Astra.Dyad.Path.fee Astra.Dyad.Cert.u)
+    (fun z => Astra.Dyad.Cert.q (Astra.Dyad.Cert.coord z)) (fun z => Astra.Dyad.Cert.h (Astra.Dyad.Cert.coord z))
+    (199999 / 100000)
+'Astra.Dyad.Cert.cert_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Dyad.Cert.explicit_translated : Astra.Dyad.Translated (3 / 2) (Astra.Dyad.Path.fee Astra.Dyad.Cert.u)
+'Astra.Dyad.Cert.explicit_translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Translate.cutoff_of_vertical {β A : ℝ} {k : ℝ → ℝ} {C D q : ℝ} (hb : 1 < β) (hc : Astra.Square.Controls k C)
+  (hd : 0 < D) (hz : k 0 = 0) (hk : Astra.Square.AddCost k D) (hw : Astra.Square.RapidWindows β k) (hq : 0 < q)
+  (hq1 : q < 1) (hu : Astra.Translate.Vertical β k q) (ht : Astra.Square.Tidy β k A) : Astra.Translate.Cutoff β k A
+'Astra.Translate.cutoff_of_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Translate.shells {β A L q : ℝ} {k l : ℝ → ℝ} {C D : ℝ} (hb : 1 < β) (hb' : 2 ≤ β ^ 2)
+  (hc : Astra.Square.Controls k C) (hd : 0 < D) (hz : k 0 = 0) (hk : Astra.Square.AddCost k D)
+  (hw : Astra.Square.RapidWindows β k) (hf : Astra.Square.Diverges β k) (ht : Astra.Square.Tidy β k A)
+  (he : Function.Even k) (ha : Astra.Translate.Align β k A) (hq : 0 < q) (hq1 : q < 1) (hl : Astra.Square.Gentle β l L)
+  (hL : 0 ≤ L) (hkl : ∀ (x : ℝ), l x ≤ q * k x) (hs : Astra.Dyad.Translated β l) : Astra.Square.SummableShells β k
+'Astra.Translate.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Translate.Strong : ℝ → ℝ → ℝ → Prop :=
+fun l p s =>
+  Astra.Regularity.RapidFourier (Astra.Density.bernoulliConv l p) ∧
+    Astra.Regularity.RapidDensity (Astra.Density.bernoulliConv l p) ∧
+      ∀ (b : ℝ),
+        MeasureTheory.Integrable
+          (fun t => (1 + Real.log (2 + |t|)) ^ b * ‖MeasureTheory.charFun (Astra.Density.bernoulliConv l p) t‖ ^ s)
+          MeasureTheory.volume
+def Astra.Regularity.RapidDensity : MeasureTheory.Measure ℝ → Prop :=
+fun μ => ∃ f, Astra.Regularity.ContinuousDensity μ f ∧ (∃ C, ∀ (x : ℝ), f x ≤ C) ∧ Astra.Regularity.RapidModulus f
+def Astra.Regularity.RapidModulus : (ℝ → ℝ) → Prop :=
+fun f => ∀ (k : ℕ), ∃ C, 0 < C ∧ ∀ (x y R : ℝ), 0 ≤ R → |x - y| ≤ Real.exp (-R) → (1 + R) ^ k * |f x - f y| ≤ C
+def Astra.Regularity.RapidFourier : MeasureTheory.Measure ℝ → Prop :=
+fun μ =>
+  ∀ (k : ℕ),
+    MeasureTheory.Integrable (fun t => (1 + Real.log (2 + |t|)) ^ k * ‖MeasureTheory.charFun μ t‖) MeasureTheory.volume
+Astra.Fibres.beta_counts {β : ℝ} (hb : 1 < β) (hu : β < 2) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) :
+  0 < Astra.Fibres.imageEntropy β - Real.log β ∧
+    Astra.Fibres.imageEntropy β - Real.log β ≤ Astra.Fibres.expansionRate β ∧
+      Astra.Fibres.expansionRate β ≤ Real.log (2 / β) ∧
+        (Astra.Fibres.expansionRate β = Real.log (2 / β) ↔ Real.log β ≤ Astra.Fibres.fairEntropy β) ∧
+          ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 (1 / (β - 1))),
+            Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaSums β n x).card / ↑n) Filter.atTop
+                (nhds (Astra.Fibres.imageEntropy β - Real.log β)) ∧
+              Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaWords β n x).card / ↑n) Filter.atTop
+                (nhds (Astra.Fibres.expansionRate β))
+'Astra.Fibres.beta_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.beta_gain {β : ℝ} (hb : 1 < β) (hu : β < 2) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) :
+  Astra.Fibres.imageEntropy β - Real.log β < Astra.Fibres.expansionRate β ↔ ¬Astra.Density.NoOverlap β⁻¹
+'Astra.Fibres.beta_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.beta_distinct {β : ℝ} (hb : 1 < β) (hu : β < 2) (ha : IsAlgebraic ℚ β) (hd : Astra.Density.NoOverlap β⁻¹) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 (1 / (β - 1))),
+    Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaWords β n x).card / ↑n) Filter.atTop (nhds (Real.log (2 / β)))
+'Astra.Fibres.beta_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.pressures {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (A : Astra.Many.Alphabet α) {l β : ℝ} (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hh : Real.log β < Astra.Low.rates A l 0) :
+  0 < MeasureTheory.volume (Astra.Many.law A l).support ∧
+    ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.Many.law A l).support,
+      (∀ (q : ℝ),
+          0 ≤ q →
+            Filter.Tendsto (Astra.Fibres.exponent A l q x) Filter.atTop
+              (nhds (Astra.Fibres.growth A l (Real.log β) q))) ∧
+        ∀ (q : ℝ),
+          Filter.Tendsto (Astra.Fibres.wordExponent A l q x) Filter.atTop
+            (nhds (Astra.Fibres.wordGrowth A l (Real.log β) q))
+'Astra.Fibres.pressures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.signed_pressures {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {l β : ℝ}
+  (A : Astra.Many.Alphabet α) (hl : |l| = β⁻¹) (hb : 1 < β) (hu : β < 2) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) :
+  0 < MeasureTheory.volume (Astra.Many.law A l).support ∧
+    ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.Many.law A l).support,
+      (∀ (q : ℝ),
+          0 ≤ q →
+            Filter.Tendsto (Astra.Fibres.exponent A l q x) Filter.atTop
+              (nhds (Astra.Fibres.growth A l (Real.log β) q))) ∧
+        ∀ (q : ℝ),
+          Filter.Tendsto (Astra.Fibres.wordExponent A l q x) Filter.atTop
+            (nhds (Astra.Fibres.wordGrowth A l (Real.log β) q))
+'Astra.Fibres.signed_pressures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.length_dimension {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l β : ℝ} (hl : |l| = β⁻¹)
+  (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β)
+  (hh : Real.log β < Astra.RandomSeries.profile p d l 0) :
+  0 < MeasureTheory.volume (Astra.RandomSeries.distribution p d l).support ∧
+    ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.RandomSeries.distribution p d l).support,
+      x ∈ Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)
+'Astra.RandomSeries.length_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.growth_one {α : Type} [Fintype α] {A : Astra.Many.Alphabet α} {l χ : ℝ}
+  (H : Astra.Multifractal.RegularProfile (Astra.Low.rates A l) χ) (hh : χ ≤ Astra.Low.rates A l 0) :
+  Astra.Fibres.growth A l χ 1 =
+    -Astra.Multifractal.firstSlope (Astra.Multifractal.metricPressure (Astra.Low.rates A l) χ) * χ
+'Astra.Fibres.growth_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.boundary {α : Type} [Fintype α] {A : Astra.Many.Alphabet α} {l β : ℝ} [MeasurableSpace α]
+  [MeasurableSingletonClass α] (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hv : 0 < MeasureTheory.volume (Astra.Many.law A l).support) :
+  (Astra.Low.rates A l 0 = Real.log β ↔ ∃ ρ, 0 < ρ ∧ Astra.Spacing.Gap A β ρ) ∧
+    (Astra.Low.rates A l 0 = Real.log β ↔ Astra.Fibres.bounded A l)
+'Astra.Fibres.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.count_full {α : Type} [Fintype α] {A : Astra.Many.Alphabet α} {l β : ℝ} [MeasurableSpace α]
+  [MeasurableSingletonClass α] (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hv : 0 < MeasureTheory.volume (Astra.Many.law A l).support) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.Many.law A l).support,
+    Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.prefixes A l n x).card / ↑n) Filter.atTop
+      (nhds (Astra.Low.rates A l 0 - Real.log β))
+'Astra.Fibres.count_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Fibres.prefixes : {α : Type} →
+  [inst : Fintype α] → [MeasurableSpace α] → Astra.Many.Alphabet α → ℝ → ℕ → ℝ → Finset ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] A l n x =>
+  Astra.Fibres.compatible (Astra.Renyi.atoms A l n) (Astra.Many.law A l).support (l ^ n) x
+def Astra.Fibres.words : {α : Type} →
+  [inst : Fintype α] → [MeasurableSpace α] → Astra.Many.Alphabet α → ℝ → (n : ℕ) → ℝ → Finset (Astra.Many.Word α n) :=
+fun {α} [Fintype α] [MeasurableSpace α] A l n x =>
+  {w | x ∈ Astra.Fibres.branch (Astra.Many.law A l).support (l ^ n) (Astra.Many.val A n l w)}
+Astra.Fibres.word_iff {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  {A : Astra.Many.Alphabet α} {l : ℝ} {n : ℕ} {x : ℝ} (hn : l ≠ 0) (hu : |l| < 1) {w : Astra.Many.Word α n} :
+  w ∈ Astra.Fibres.words A l n x ↔ ∃ ω, Astra.Many.first n ω = w ∧ Astra.Many.series A l ω = x
+'Astra.Fibres.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Fibres.Z : {α : Type} →
+  [inst : Fintype α] → [MeasurableSpace α] → Astra.Many.Alphabet α → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] A l q n x => ∑ v ∈ Astra.Fibres.prefixes A l n x, Astra.Renyi.weight A l n v ^ q
+def Astra.Fibres.wordZ : {α : Type} →
+  [inst : Fintype α] → [MeasurableSpace α] → Astra.Many.Alphabet α → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] A l q n x => ∑ w ∈ Astra.Fibres.words A l n x, (Astra.Many.letters A n).wt w ^ q
+def Astra.Fibres.growth : {α : Type} → [inst : Fintype α] → Astra.Many.Alphabet α → ℝ → ℝ → ℝ → ℝ :=
+fun {α} [Fintype α] A l χ q => Astra.Fibres.optimum (Astra.Multifractal.freeEnergy A l) χ q
+Astra.Fibres.miss {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {l b : ℝ}
+  (A : Astra.Many.Alphabet α) (hl : l ≠ 0) (hu : |l| < 1)
+  (hac : (Astra.Many.law A l).AbsolutelyContinuous MeasureTheory.volume) (hb : b < Astra.Many.rate A l - Real.log |l|⁻¹)
+  (E : ℕ → ℝ → Set ℝ) (hm : ∀ (n : ℕ) (v : ℝ), MeasurableSet (E n v))
+  (hc : ∀ (n : ℕ) (x : ℝ), ↑{v ∈ Astra.Renyi.atoms A l n | x ∈ E n v}.card ≤ Real.exp (b * ↑n)) :
+  ∀ᵐ (ω : ℕ → α) ∂Astra.Many.seqLaw A,
+    ∀ᶠ (n : ℕ) in Filter.atTop, Astra.Many.series A l ω ∉ E n (Astra.Fibres.read A l n ω)
+'Astra.Fibres.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.many {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {l b : ℝ}
+  (A : Astra.Many.Alphabet α) (hl : l ≠ 0) (hu : |l| < 1)
+  (hac : (Astra.Many.law A l).AbsolutelyContinuous MeasureTheory.volume) (hb : b < Astra.Many.rate A l - Real.log |l|⁻¹)
+  (S : ℕ → Finset ℝ)
+  (hs : ∀ᵐ (ω : ℕ → α) ∂Astra.Many.seqLaw A, ∀ᶠ (n : ℕ) in Filter.atTop, Astra.Fibres.read A l n ω ∈ S n) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.Many.law A l).support,
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      Real.exp (b * ↑n) < ↑(Astra.Fibres.compatible (S n) (Astra.Many.law A l).support (l ^ n) x).card
+'Astra.Fibres.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.heavy_lower {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] {l β a b u v : ℝ}
+  (A : Astra.Many.Alphabet α) (hl : |l| = β⁻¹) (hb : 1 < β) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β)
+  (hs : ¬Astra.IsSalem β) (hh : ∀ (t : ℝ), 0 < t → b ≤ Astra.Multifractal.freeEnergy A l t + t * a)
+  (hf : Real.log β < b) (hu : a < u) (hv : v < b - Real.log β) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Astra.Many.law A l).support,
+    ∀ᶠ (n : ℕ) in Filter.atTop, Real.exp (v * ↑n) < ↑(Astra.Fibres.heavy A l n (Real.exp (-u * ↑n)) x).card
+'Astra.Fibres.heavy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.multiplicity_bound {α : Type} [Fintype α] {l β : ℝ} (A : Astra.Many.Alphabet α) (hl : |l| = β⁻¹)
+  (hb : 1 < β) (hh : Real.log β < Astra.Low.rates A l 0) {s : ℝ} (hs : s ≤ Real.log β)
+  (hs' : s ≤ Astra.Many.rate (Astra.Fibres.escort A 0) l) :
+  (Astra.Low.rates A l 0 - Real.log β) * (Real.log ↑(Fintype.card α) - s) ≤
+    Astra.Fibres.wordRate A l (Real.log β) * (Astra.Low.rates A l 0 - s)
+'Astra.Fibres.multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Many.persistent {α : Type} [Fintype α] (A : Astra.Many.Alphabet α) {a : ℝ} (ha : 1 < a) (ha' : a < 2)
+  (halg : IsAlgebraic ℚ a) (hi : ¬Astra.IsPisot a) (hs : ¬Astra.IsSalem a) : Astra.Many.Persistent A a⁻¹
+'Astra.Many.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.interval_surplus {α : Type} [Fintype α] {β : ℝ} (A : Astra.Many.Alphabet α) (hb : 1 < β) (hb' : β < 2)
+  (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) : Real.log β < Astra.Low.rates A β⁻¹ 0
+'Astra.Fibres.interval_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.signed_surplus {α : Type} [Fintype α] {l β : ℝ} (A : Astra.Many.Alphabet α) (hl : |l| = β⁻¹) (hb : 1 < β)
+  (hb' : β < 2) (ha : IsAlgebraic ℚ β) (hp : ¬Astra.IsPisot β) (hs : ¬Astra.IsSalem β) :
+  Real.log β < Astra.Low.rates A l 0
+'Astra.Fibres.signed_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.three_halves :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 2),
+    Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaWords (3 / 2) n x).card / ↑n) Filter.atTop
+      (nhds (Real.log (4 / 3)))
+'Astra.Fibres.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Fibres.TestCase.two_rates :
+  ¬Astra.Density.NoOverlap Astra.Fibres.TestCase.b⁻¹ ∧
+    0 < Real.log Astra.Fibres.TestCase.b ∧
+      Real.log Astra.Fibres.TestCase.b < Real.log (2 / Astra.Fibres.TestCase.b) ∧
+        ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 (1 / (Astra.Fibres.TestCase.b - 1))),
+          Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaSums Astra.Fibres.TestCase.b n x).card / ↑n) Filter.atTop
+              (nhds (Real.log Astra.Fibres.TestCase.b)) ∧
+            Filter.Tendsto (fun n => Real.log ↑(Astra.Fibres.betaWords Astra.Fibres.TestCase.b n x).card / ↑n)
+              Filter.atTop (nhds (Real.log (2 / Astra.Fibres.TestCase.b)))
+'Astra.Fibres.TestCase.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Scenery.biased_length {p r l : ℝ} (hl : 1 / 2 < l) (hu : l < 1) (ha : IsAlgebraic ℚ l)
+  (hd : Astra.Density.NoOverlap l) (hp : 0 < p) (hp' : p < 1) (hr : 0 < r) (hr' : r < 1)
+  (h : p ≤ r ∧ r < 1 / 2 ∨ 1 / 2 < r ∧ r ≤ p) (he : Real.binEntropy r = Real.log l⁻¹) :
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 (1 / (1 - l))),
+    x ∈ Astra.Multifractal.level (Astra.Density.bernoulliConv l p) (Astra.Scenery.crossEntropy r p / Real.log l⁻¹)
+'Astra.Scenery.biased_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Scenery.five_sixths : Astra.Scenery.StrictWindow (5 / 6)
+'Astra.Scenery.five_sixths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Scenery.strict_window {l : ℝ} (hl : 65 / 81 < l) (hu : l < 4225 / 4913) (ha : IsAlgebraic ℚ l)
+  (hd : Astra.Density.NoOverlap l) : Astra.Scenery.StrictWindow l
+'Astra.Scenery.strict_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Fibres.optimum : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun P χ q => ⨅ t, (P (q * ↑t) - χ) / ↑t
+def Astra.Fibres.wordGrowth : {α : Type} → [inst : Fintype α] → Astra.Many.Alphabet α → ℝ → ℝ → ℝ → ℝ :=
+fun {α} [Fintype α] A l χ q =>
+  Real.log (Astra.Fibres.normalizer A q) -
+    χ *
+      Astra.Multifractal.firstSlope (Astra.Multifractal.metricPressure (Astra.Low.rates (Astra.Fibres.escort A q) l) χ)
+def Astra.Multifractal.freeEnergy : {α : Type} → [inst : Fintype α] → Astra.Many.Alphabet α → ℝ → ℝ → ℝ :=
+fun {α} [Fintype α] A l q => (1 - q) * Astra.Low.rates A l (ENNReal.ofReal q)
+def Astra.Fibres.betaWords : ℝ → (n : ℕ) → ℝ → Finset (Astra.Many.Word Bool n) :=
+fun β n x => {w | ∃ ω, Astra.Many.first n ω = w ∧ ∑' (i : ℕ), β⁻¹ ^ (i + 1) * Astra.Density.dig (ω i) = x}
+def Astra.Fibres.betaSums : ℝ → ℕ → ℝ → Finset ℝ :=
+fun β n x => Finset.image (Astra.Fibres.betaValue β n) (Astra.Fibres.betaWords β n x)
+def Astra.Scenery.StrictWindow : ℝ → Prop :=
+fun l =>
+  have μ := Astra.Density.bernoulliConv l (1 / 65);
+  Real.log l⁻¹ <
+      Astra.RandomSeries.profile (Astra.Density.bitMeasure (1 / 65)) Astra.Density.dig l (ENNReal.ofReal (1 / 2)) ∧
+    μ.MutuallySingular MeasureTheory.volume ∧
+      (∀ (q : ℝ), 0 < q → q < 1 → ∃ s < 1, Astra.Orders.HasLqDimension μ q s) ∧
+        ∃ a,
+          1 < a ∧ ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 (1 / (1 - l))), x ∈ Astra.Multifractal.level μ a
+def Astra.Scenery.Access : MeasureTheory.Measure ℝ → ℝ → ℝ → Prop :=
+fun μ x c => ∀ᶠ (r : ℝ) in nhdsWithin 0 (Set.Ioi 0), r ^ c ≤ μ.real (Metric.closedBall x r)
+Astra.RandomSeries.subcritical_spectrum {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l a : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  (hc : Astra.RandomSeries.profile p d l 1 ≤ Real.log |l|⁻¹) (ha : Astra.RandomSeries.minExponent p d l ≤ a)
+  (ha' : a ≤ Astra.RandomSeries.supportExponent p d l) :
+  Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) a
+    (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a)
+'Astra.RandomSeries.subcritical_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.spectrum_or_interior {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l a : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  (ha : Astra.RandomSeries.minExponent p d l ≤ a) (ha' : a ≤ Astra.RandomSeries.supportExponent p d l) :
+  Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) a
+      (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a) ∨
+    Astra.RandomSeries.minExponent p d l < a ∧
+      a < Astra.RandomSeries.supportExponent p d l ∧
+        ∃ q,
+          1 < q ∧
+            Astra.Multifractal.InteriorSlope (Astra.RandomSeries.pressure p d l) q a ∧
+              Astra.RandomSeries.profile p d l (ENNReal.ofReal q) = Real.log |l|⁻¹ ∧
+                Real.log |l|⁻¹ < Astra.RandomSeries.profile p d l 1 ∧
+                  a < 1 ∧
+                    Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a = a * q + (1 - q) ∧
+                      ¬DifferentiableAt ℝ (Astra.RandomSeries.pressure p d l) q
+'Astra.RandomSeries.spectrum_or_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.at_most_one_exception {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  {t | Astra.RandomSeries.exceptionalOrder p d l t}.Subsingleton
+'Astra.RandomSeries.at_most_one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.empty_below_minimum {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l a : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  (ha : a < Astra.RandomSeries.minExponent p d l) :
+  Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) a = ∅
+'Astra.RandomSeries.empty_below_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.minimum_level {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.minExponent p d l)
+      (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) (Astra.RandomSeries.minExponent p d l)) ∧
+    Filter.Tendsto (fun t => Astra.RandomSeries.minExponent p d l * t + Astra.RandomSeries.pressure p d l t)
+      Filter.atTop
+      (nhds
+        (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) (Astra.RandomSeries.minExponent p d l)))
+'Astra.RandomSeries.minimum_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.support_level {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)
+    (Astra.RandomSeries.pressure p d l 0)
+'Astra.RandomSeries.support_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.full_size_level {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  dimH (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)) =
+    dimH (Astra.RandomSeries.distribution p d l).support
+'Astra.RandomSeries.full_size_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.support_dimension {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l : ℝ} (hl : l ≠ 0) (hu : |l| < 1) :
+  dimH (Astra.RandomSeries.distribution p d l).support =
+    ENNReal.ofReal (min 1 (Astra.RandomSeries.profile p d l 0 / Real.log |l|⁻¹))
+'Astra.RandomSeries.support_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Multifractal.level : MeasureTheory.Measure ℝ → ℝ → Set ℝ :=
+fun μ a =>
+  {x |
+    (∀ (r : ℝ), 0 < r → 0 < μ.real (Metric.closedBall x r)) ∧
+      Filter.Tendsto (fun r => Real.log (μ.real (Metric.closedBall x r)) / Real.log r) (nhdsWithin 0 (Set.Ioi 0))
+        (nhds a)}
+def Astra.RandomSeries.pressure : {α : Type} →
+  [Fintype α] → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℝ) → ℝ → ℝ → ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] p d l =>
+  Astra.Multifractal.metricPressure (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹)
+def Astra.Multifractal.spectrumValue : (ℝ → ℝ) → ℝ → ℝ :=
+fun P a => ⨅ t, a * ↑t + P ↑t
+def Astra.RandomSeries.realizes : MeasureTheory.Measure ℝ → ℝ → ℝ → Prop :=
+fun μ a b => 0 ≤ b ∧ (Astra.Multifractal.level μ a).Nonempty ∧ dimH (Astra.Multifractal.level μ a) = ENNReal.ofReal b
+Astra.RandomSeries.level_witness {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l a b : ℝ} (hl : l ≠ 0)
+  (hu : |l| < 1) (h : Astra.Multifractal.admissible (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹) a b) :
+  Astra.Multifractal.Witness (Astra.RandomSeries.distribution p d l) a b
+'Astra.RandomSeries.level_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.RandomSeries.level_upper {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  (p : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure p] (d : α → ℝ) {l q : ℝ} (hl : l ≠ 0) (hu : |l| < 1)
+  (hq : 0 ≤ q) (a : ℝ) :
+  dimH (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) a) ≤
+    ENNReal.ofReal
+      (a * q +
+        (1 - q) * Astra.RandomSeries.transform (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹) (ENNReal.ofReal q))
+'Astra.RandomSeries.level_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.RandomSeries.minExponent : {α : Type} →
+  [Fintype α] → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℝ) → ℝ → ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] p d l =>
+  Astra.Multifractal.endSlope (Astra.RandomSeries.profile p d l) (Real.log |l|⁻¹)
+def Astra.RandomSeries.supportExponent : {α : Type} →
+  [Fintype α] → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℝ) → ℝ → ℝ :=
+fun {α} [Fintype α] [MeasurableSpace α] p d l => Astra.Multifractal.firstSlope (Astra.RandomSeries.pressure p d l)
+def Astra.Multifractal.metricPressure : (ENNReal → ℝ) → ℝ → ℝ → ℝ :=
+fun h χ q => (1 - q) * Astra.RandomSeries.transform h χ (ENNReal.ofReal q)
+Astra.Stationary.pointwise {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {P : MeasureTheory.Measure Ω} {d : Ω → ℝ} {l : ℝ}
+  [MeasureTheory.IsProbabilityMeasure P] (hT : MeasureTheory.MeasurePreserving T P P) (hd : Measurable d)
+  (hf : (Set.range d).Finite) (hl : l ≠ 0) (hu : |l| < 1) : Astra.Stationary.PointwiseFormula P T d l
+'Astra.Stationary.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.mean {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} {l : ℝ} (hT : MeasureTheory.MeasurePreserving T P P)
+  (hd : Measurable d) (hf : (Set.range d).Finite) (hl : l ≠ 0) : Astra.Stationary.MeanFormula P T d l
+'Astra.Stationary.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.ergodic {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} {l : ℝ} (hT : Ergodic T P) (hd : Measurable d)
+  (hf : (Set.range d).Finite) (hl : l ≠ 0) (hu : |l| < 1) : Astra.Stationary.ErgodicFormula P T d l
+'Astra.Stationary.ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.rate_infimum {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} {l : ℝ} (hT : MeasureTheory.MeasurePreserving T P P)
+  (hd : Measurable d) (hf : (Set.range d).Finite) (hl : l ≠ 0) :
+  Astra.Stationary.entropyRate P T d l = ⨅ n, Astra.Stationary.entropy P T d l (n + 1) / (↑n + 1)
+'Astra.Stationary.rate_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.moments {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {l q : ℝ} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} (ht : Measurable T) (hd : Measurable d) (hf : (Set.range d).Finite)
+  (hl : l ≠ 0) (hu : |l| < 1) (hc : Astra.Stationary.LightCuts P T d l) (hq : 1 < q) :
+  Astra.Stationary.DimensionFormula P T d l q
+'Astra.Stationary.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.peaks {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {l : ℝ} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} (ht : Measurable T) (hd : Measurable d) (hf : (Set.range d).Finite)
+  (hl : l ≠ 0) (hu : |l| < 1) (hc : Astra.Stationary.LightCuts P T d l) : Astra.Stationary.PeakFormula P T d l
+'Astra.Stationary.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Astra.Stationary.finite_estimate {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {d : Ω → ℝ} {l : ℝ} (hT : MeasureTheory.MeasurePreserving T P P)
+  (hd : Measurable d) (hf : (Set.range d).Finite) (hl : l ≠ 0) (hu : |l| < 1) :
+  ∃ E s,
+    0 ≤ E ∧
+      ∀ (D : ℝ),
+        1 ≤ D →
+          (∀ (m : ℕ), Astra.Stationary.CutBound P T d l m D) →
+            ∀ (m : ℕ),
+              0 < m →
+                Astra.Stationary.entropyRate P T d l ≤ Astra.Stationary.entropy P T d l m / ↑m ∧
+                  Astra.Stationary.entropy P T d l m / ↑m ≤
+                    Astra.Stationary.entropyRate P T d l + (E + ↑s * Real.log ↑m + Real.log D) / ↑m
+'Astra.Stationary.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Stationary.information : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → ℕ → Ω → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P T d l n x =>
+  -Real.log (P.real {y | Astra.Stationary.observation T d l n y = Astra.Stationary.observation T d l n x}) / ↑n
+def Astra.Stationary.PointwiseFormula : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l =>
+  ∀ᵐ (x : Ω) ∂P,
+    Filter.Tendsto (fun n => Astra.Stationary.information P T d l n x) Filter.atTop
+        (nhds (Astra.Stationary.pointRate P T d l x)) ∧
+      Astra.Stationary.LocalDimension (Astra.Stationary.distribution P T d l) (Astra.Stationary.project T d l x)
+        (min 1 (Astra.Stationary.pointRate P T d l x / -Real.log |l|))
+def Astra.Stationary.MeanFormula : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l =>
+  Filter.Tendsto (fun n => Astra.Stationary.entropy P T d l n / ↑n) Filter.atTop
+      (nhds (Astra.Stationary.entropyRate P T d l)) ∧
+    Filter.Tendsto
+      (fun n => ∫ (x : Ω), |Astra.Stationary.information P T d l n x - Astra.Stationary.pointRate P T d l x| ∂P)
+      Filter.atTop (nhds 0)
+def Astra.Stationary.ErgodicFormula : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l =>
+  (∀ᵐ (x : Ω) ∂P,
+      Filter.Tendsto (fun n => Astra.Stationary.information P T d l n x) Filter.atTop
+        (nhds (Astra.Stationary.entropyRate P T d l))) ∧
+    ∀ᵐ (z : ℝ) ∂Astra.Stationary.distribution P T d l,
+      Astra.Stationary.LocalDimension (Astra.Stationary.distribution P T d l) z
+        (min 1 (Astra.Stationary.entropyRate P T d l / -Real.log |l|))
+def Astra.Stationary.CutBound : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → ℕ → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l m D =>
+  ∀ (n : ℕ) (z w : ℝ),
+    P.real {x | Astra.Stationary.observation T d l m x = z ∧ Astra.Stationary.observation T d l n (T^[m] x) = w} ≤
+      D *
+        (P.real {x | Astra.Stationary.observation T d l m x = z} *
+          P.real {x | Astra.Stationary.observation T d l n x = w})
+def Astra.Stationary.LightCuts : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l =>
+  ∃ D,
+    (∀ (m : ℕ), 1 ≤ D m) ∧
+      (∀ (m : ℕ), Astra.Stationary.CutBound P T d l m (D m)) ∧
+        Filter.Tendsto (fun m => Real.log (D m) / ↑m) Filter.atTop (nhds 0)
+def Astra.Stationary.DimensionFormula : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l q =>
+  Filter.Tendsto (fun n => Astra.Stationary.blockEntropy P T d l q n / ↑n) Filter.atTop
+      (nhds (Astra.Stationary.rate P T d l q)) ∧
+    Filter.Tendsto
+      (fun r =>
+        Real.log
+            (∫ (x : ℝ),
+              (Astra.Stationary.distribution P T d l).real (Metric.closedBall x r) ^
+                (q - 1) ∂Astra.Stationary.distribution P T d l) /
+          ((q - 1) * Real.log r))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (min 1 (Astra.Stationary.rate P T d l q / -Real.log |l|)))
+def Astra.Stationary.PeakFormula : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → Ω) → (Ω → ℝ) → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] P T d l =>
+  Filter.Tendsto (fun n => -Real.log (Astra.Stationary.peak P T d l n) / ↑n) Filter.atTop
+      (nhds (Astra.Stationary.peakRate P T d l)) ∧
+    Filter.Tendsto (Astra.Stationary.rate P T d l) Filter.atTop (nhds (Astra.Stationary.peakRate P T d l)) ∧
+      Filter.Tendsto
+        (fun r => Real.log (⨆ z, (Astra.Stationary.distribution P T d l).real (Metric.closedBall z r)) / Real.log r)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (min 1 (Astra.Stationary.peakRate P T d l / -Real.log |l|)))
+Astra.Stationary.Code.information_limit {Ω : Type} [MeasurableSpace Ω] {T : Ω → Ω} (C : Astra.Stationary.Code T)
+  {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] (hT : MeasureTheory.MeasurePreserving T P P) :
+  ∀ᵐ (x : Ω) ∂P, Filter.Tendsto (fun n => C.info P n x) Filter.atTop (nhds (C.localRate P x))
+'Astra.Stationary.Code.information_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.Stationary.LocalDimension : MeasureTheory.Measure ℝ → ℝ → ℝ → Prop :=
+fun μ z s =>
+  Filter.Tendsto (fun r => Real.log (μ.real (Metric.closedBall z r)) / Real.log r) (nhdsWithin 0 (Set.Ioi 0)) (nhds s)

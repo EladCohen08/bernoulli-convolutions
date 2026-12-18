@@ -1,0 +1,20 @@
+Title
+Continuous densities for Bernoulli convolutions at two thirds
+
+Abstract
+Let $\nu$ be the law of $\sum_{j\ge0}\lambda^j D_j$ with $|\lambda|=2/3$ and independent binary digits of probability $p$ for one. We prove that $\nu$ has a bounded continuous density for every $0.402\le p\le0.598$. More generally, if $0<s\le1$ and $4sp(1-p)>0.96158$, then $|\widehat{\nu}(t)|^s$ is integrable against every positive power of $\log(2+|t|)$. The proof combines a concentration estimate modulo powers of two with a polynomial bound for a transfer operator with three branches. We give an integer certificate for the numerical threshold.
+
+MSC 2020
+42A38; 28A80, 60G50
+
+Keywords
+Bernoulli convolutions, continuous densities, Fourier integrability, transfer operators
+
+Comments
+8 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.CA
+
+Possible cross-lists for author review
+math.PR

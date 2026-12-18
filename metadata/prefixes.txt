@@ -1,0 +1,20 @@
+Title
+Counting prefixes of expansions with exact overlaps
+
+Abstract
+For an algebraic base $1<\beta<2$ that is neither Pisot nor Salem, we determine two growth rates at Lebesgue almost every point of the binary expansion interval. One counts words that begin an expansion of the point. The other counts the distinct values of their partial sums. The first rate strictly exceeds the second if and only if two distinct binary words of the same length have equal value. The word rate attains its upper bound $\log(2/\beta)$ precisely when the Shannon entropy rate of the fair partial sums is at least $\log\beta$. We also obtain simultaneous formulas for weighted counts with arbitrary finite real digit sets and contractions of either sign under an entropy hypothesis.
+
+MSC 2020
+11K16, 28A80; 11K55, 37A35
+
+Keywords
+$\beta$-expansions, prefix counts, exact overlaps, entropy rates
+
+Comments
+10 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.DS
+
+Possible cross-lists for author review
+math.NT

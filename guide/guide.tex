@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage{reader}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{starts}
+\newcommand{\running}{Exact sums and random series}
+\newcommand{\gotoarticle}[2]{\href{https://article.invalid/#1}{#2}}
+\newcommand{\rowentry}[4]{%
+ \par\vspace{8.4pt}\noindent
+ \gotoarticle{#1}{\makebox[\linewidth][l]{%
+ \makebox[2.3em][l]{\small\color{rust}#2}%
+ \textcolor{ink}{\small\textbf{#3}}\hfill\textcolor{accent}{\csname start#1\endcsname}}}\par
+ \vspace{1pt}\noindent\hspace*{2.3em}{\small #4}\par}
+\newcommand{\subhead}[1]{\par\medskip\noindent
+  {\color{accent}\large\bfseries #1\par}\smallskip\noindent\ignorespaces}
+\newcommand{\ruleline}{\par\smallskip\noindent{\color{soft}\rule{\linewidth}{.6pt}}\par}
+\newcommand{\footstatement}[1]{\vfill\ruleline
+            \vspace{3pt}\noindent{\footnotesize #1\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\Hs}{\operatorname H}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{accent}\scshape Analysis and probability
+\hfill Seven preprints\quad $\cdot$\quad 18 December 2026}\par
+\vspace{8pt}\hrule height .55pt
+\vspace{22pt}
+\noindent{\fontsize{28}{33}\selectfont\bfseries Exact sums and random series\par}
+\vspace{6pt}
+\noindent{\large Entropy, Fourier decay and the geometry of expansions\par}
+\vspace{18pt}
+\noindent How much information about the first $n$ digits survives in their
+sum? The answer determines whether a large class of random series have
+densities. It also controls the dimensions of the resulting measures and
+the growth of the number of expansions of a typical point.\par
+\vspace{13pt}
+\noindent{\small\color{accent}\scshape Manuscripts\hfill Volume page}\ruleline
+\rowentry{criteria}{01}{Entropy criteria for densities of random series with algebraic contraction}{Two strict thresholds for absolute continuity and square integrability.}
+\rowentry{fourier}{02}{Fourier decay of algebraic Bernoulli convolutions}{A proof by sparse approximation of a known decay criterion.}
+\rowentry{spectrum}{03}{Exact sums and R\'enyi dimensions of homogeneous self-similar measures}{All nonnegative orders, with no separation assumption on the line.}
+\rowentry{thirds}{04}{Continuous densities for Bernoulli convolutions at two thirds}{A concrete bias interval and a certificate in integer arithmetic.}
+\rowentry{prefixes}{05}{Counting prefixes of expansions with exact overlaps}{Distinct sums, words and their weighted growth rates.}
+\rowentry{geometry}{06}{Local dimensions and level sets of homogeneous self-similar measures}{Endpoint attainment and a possible exception at one corner.}
+\rowentry{process}{07}{Local dimension and entropy of random series with dependent digits}{Stationary sources and a one-sided bound on block dependence.}
+
+\vspace{15pt}
+\noindent{\small\scshape\color{accent}Reading guide\par}
+\vspace{5pt}
+\noindent\small
+Select a title to read a paper. Pages 2 and 3 explain the thresholds
+and the dependencies between papers. The running heads return to this
+page. The titles of companion papers in the bibliographies link to
+their first pages. Each paper retains its own numbering.\normalsize
+\footstatement{The seven papers share a Lean formalization. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md}{theorem index} matches the statements to declarations and lists the relevant proof
+files. Each paper describes its use of generative AI.}
+
+\clearpage
+\noindent{\small\scshape\color{accent}Reading guide\quad / \quad 1 of 2}\par\vspace{6pt}
+\noindent{\LARGE\bfseries What the thresholds measure\par}
+\medskip
+\noindent Start with independent digits of one fixed law on a finite subset of
+the real line. At each step the scale shrinks by a factor $|\lambda|$
+with $0<|\lambda|<1$. Write
+\[
+    X_n=\sum_{j=0}^{n-1}\lambda^jD_j,\qquad
+    X=\sum_{j\ge0}\lambda^jD_j,\qquad
+    \beta=|\lambda|^{-1},\quad\chi=\log\beta .
+\]
+Two strings can have exactly the same sum. For each possible value $v$
+add the probabilities of \emph{all} its strings to obtain $P_n(v)$.
+Let $X'_n$ be an independent copy. Three ways to summarize the
+remaining uncertainty are
+\[
+ \begin{array}{@{}lll@{}}
+ \text{Number of values} & h_0=\displaystyle\lim_n n^{-1}\log\#\{v:P_n(v)>0\},\\[4pt]
+ \text{Mean information} & h_1=\displaystyle\lim_n n^{-1}\E[-\log P_n(X_n)],\\[4pt]
+ \text{Coincidence probability}\quad &
+ h_2=\displaystyle\lim_n -n^{-1}\log\Prob(X_n=X'_n).
+ \end{array}
+\]
+They satisfy $h_0\ge h_1\ge h_2$. The comparison scale is $\chi$,
+because a tail after $n$ digits has diameter of order $e^{-n\chi}$
+for a nonconstant digit.
+
+\subhead{The two tests}
+Suppose $\beta$ is algebraic and is neither Pisot nor Salem. The
+\gotoarticle{criteria}{first paper} proves the following for the law
+$\nu$ of $X$, allowing either sign of $\lambda$ and arbitrary finite
+real digit sets.
+\[
+  \begin{aligned}
+   \nu\text{ has a density} &\quad\Longleftrightarrow\quad h_1>\chi,\\
+   \nu\text{ has a square-integrable density}
+                           &\quad\Longleftrightarrow\quad h_2>\chi .
+  \end{aligned}
+\]
+At $h_1=\chi$ the law is singular and has dimension one.
+At $h_2=\chi$ a density may exist but cannot be square integrable.
+Between the two tests lies a genuine range of possible behaviour.
+
+\subhead{A collision that changes the answer}
+Put $\phi=(1+\sqrt5)/2$, $\beta=\sqrt\phi$ and $\lambda=1/\beta$.
+Then $1=\lambda^2+\lambda^4$, so the words $10000$ and $00101$
+coincide. With probability $33/500$ for digit one, the single-digit
+entropy exceeds $\chi$. Merging already forces $h_1<\chi$ and
+singularity. At probability $1/10$ the law has a density outside
+$L^2$. The \gotoarticle{criteria}{first paper, Section~12} includes
+both arguments and the finite calculations.
+\footstatement{The strict comparisons above use the indicated algebraic
+hypothesis. At the excluded base $2$ the fair binary law is uniform
+on an interval and both entropies equal $\chi$.}
+
+\clearpage
+\noindent{\small\scshape\color{accent}Reading guide\quad / \quad 2 of 2}\par\vspace{6pt}
+\noindent{\LARGE\bfseries How the proofs fit together\par}
+\medskip
+\noindent Each arrow points from a paper to one that uses its results.
+They show the main mathematical dependencies of the written arguments.
+The formal sources use some different intermediate estimates.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, box/.style={draw=soft,fill=wash,
+  inner xsep=5pt,inner ysep=6pt,text width=3.05cm,align=center,
+  font=\small,text=ink}, edge/.style={-{Latex[length=2.2mm]},draw=accent,line width=.62pt}]
+ \node[box] (F) at (-3.55,0) {\textbf{02}\quad Fourier decay};
+ \node[box] (S) at (3.15,0) {\textbf{03}\quad Dimensions};
+ \node[box] (C) at (-3.55,-1.6) {\textbf{01}\quad Density tests};
+ \node[box] (T) at (-5.42,-3.2) {\textbf{04}\quad Two thirds};
+ \node[box] (P) at (-1.8,-3.2) {\textbf{05}\quad Prefix counts};
+ \node[box] (G) at (1.8,-3.2) {\textbf{06}\quad Level sets};
+ \node[box] (M) at (5.42,-3.2) {\textbf{07}\quad Dependence};
+ \draw[edge] (F)--(C);
+ \draw[edge] (S.south west)--(C.north east);
+ \draw[edge] (C)--(T);
+ \draw[edge] (C)--(P);
+ \draw[edge] (S.south)--(G.north);
+ \draw[edge] (S.south east)--(M.north);
+ \draw[edge] (S.south west)--(P.north);
+ \draw[edge] (F.west) to[out=185,in=97] ([xshift=-.48cm]T.north);
+\end{tikzpicture}
+\end{center}
+\subhead{A concrete result to check first}
+At $\lambda=2/3$, take digits $0,1$ with probability $p$ for one.
+Distinct words of the same length have distinct sums. The two tests
+then involve only $p$. The \gotoarticle{thirds}{fourth paper} goes
+further by proving that the density is bounded and continuous throughout
+$0.402\le p\le0.598$. The interval comes from an explicit polynomial
+inequality. An accompanying script checks it by subdivision.
+
+\subhead{A result where counting conventions matter}
+The \gotoarticle{prefixes}{fifth paper} counts the prefixes that can be
+continued to an exact expansion of a point. At $\beta=\sqrt{(1+\sqrt5)/2}$,
+Lebesgue almost every point in the binary expansion interval has
+$(2/\beta)^{n+o(n)}$ compatible words but only $\beta^{n+o(n)}$
+different sums. A single finite collision forces a strict gap in
+exponential rates throughout the stated class of binary bases.
+
+\subhead{Where the conclusions stop}
+The \gotoarticle{spectrum}{dimension formula} on the line includes
+transcendental contractions. Its complex application treats purely
+imaginary contractions and collinear digits. A full dimension need
+not give a density. A general exact density criterion at every
+higher order remains open here. The \gotoarticle{geometry}{sixth
+paper} leaves a possible interval of local exponents at a single
+corner. For \gotoarticle{process}{dependent sources}, the pointwise
+statement assumes stationarity and the higher moments use a separate
+bound on adjacent blocks.
+\footstatement{For a proof review, start with Theorem A of Paper 01 and
+the hypotheses in Papers 02 and 03. See the
+\href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/reports/signatures.log}{formal statements} and
+\href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} in the proof repository.}
+\end{document}

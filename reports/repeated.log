@@ -1,0 +1,11 @@
+Repeated Astra.Overlap.rate.eq_1 in Overlap.Algebraic
+Repeated Astra.Many.letters.eq_1 in Many.Pack
+Repeated Astra.Many.term.eq_1 in Many.Height
+Repeated Astra.Square.mass.eq_1 in Renyi.SqSummable
+Repeated Astra.Renyi.H.eq_1 in Renyi.Energy
+Repeated Astra.Orders.en.eq_1 in Renyi.GAffinity
+Repeated Astra.Many.Alphabet.mk.congr_simp in Renyi.GUniform
+Repeated Astra.Low.reweight.congr_simp in Renyi.MReweight
+Repeated Astra.Stationary.Path.code.congr_simp in Renyi.NMix
+Repeated Astra.Many.Alphabet.mk.congr_simp in Many.Example
+Matched types and proof terms for 6791 records under 6781 distinct names.

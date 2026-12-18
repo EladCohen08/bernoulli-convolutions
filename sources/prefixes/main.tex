@@ -1,0 +1,829 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\hU}{h^{\rm unif}}
+\newcommand{\pU}{p^{\rm unif}}
+
+\title[Counting prefixes of expansions]{Counting prefixes of expansions with exact overlaps}
+\date{18 December 2026}
+\subjclass[2020]{Primary 11K16, 28A80; Secondary 11K55, 37A35}
+\keywords{$\beta$-expansions, prefix counts, exact overlaps, entropy rates}
+\hypersetup{pdftitle={Counting prefixes of expansions with exact overlaps}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+For an algebraic base $1<\beta<2$ that is neither Pisot nor
+Salem, we determine two growth rates at Lebesgue almost every
+point of the binary expansion interval. One counts words that
+begin an expansion of the point. The other counts the distinct
+values of their partial sums. The first rate strictly exceeds the
+second if and only if two distinct binary words of the same length
+have equal value. The word rate attains its upper bound
+$\log(2/\beta)$ precisely when the Shannon entropy rate of the
+fair partial sums is at least $\log\beta$. We also obtain simultaneous
+formulas for weighted counts with arbitrary finite real digit sets
+and contractions of either sign under an entropy hypothesis.
+\end{abstract}
+\maketitle
+
+\section{Two ways to count}\label{sec:two}
+For $1<\beta<2$ and $x\in I_\beta=[0,1/(\beta-1)]$ consider
+\[
+        x=\sum_{j=1}^{\infty}w_j\beta^{-j},\qquad w_j\in\{0,1\}.
+\]
+Let $N_n(x)$ count the words of length $n$ which begin an expansion
+of $x$. Let $D_n(x)$ count the \emph{distinct values} of their partial
+sums. There is no restriction to greedy expansions. A word of value $v$
+is counted precisely when $\beta^n(x-v)\in I_\beta$.
+
+Here and below a base is \emph{admissible} if it is real, algebraic,
+greater than one, and neither Pisot nor Salem. Equivalently, it fails to
+be an algebraic integer or it has another conjugate of modulus greater
+than one. All logarithms are natural. Let $P_n(v)$ be the probability
+that $n$ independent fair bits have sum $v$ in the preceding convention,
+and put
+\[
+ h_0=\lim_n\frac{\log\#\supp P_n}{n},\qquad
+ h_1=\lim_n\frac{-\sum_v P_n(v)\log P_n(v)}n,\qquad \chi=\log\beta.
+\]
+These are entropies of the finite sum. In particular $h_1$ already
+accounts for any collisions.
+
+\begin{main}[Words and distinct values]\label{thm:binary}
+For every admissible $\beta\in(1,2)$ there is a constant $\gamma$
+such that for Lebesgue almost every $x\in I_\beta$,
+\[
+   \lim_n n^{-1}\log D_n(x)=h_0-\chi,\qquad
+   \lim_n n^{-1}\log N_n(x)=\gamma .
+\]
+Moreover
+\begin{align*}
+ 0<h_0-\chi&\le\gamma\le\log(2/\beta),\\
+ \gamma>h_0-\chi &\iff \text{there is a collision of distinct words of equal length},\\
+ \gamma=\log(2/\beta) &\iff h_1\ge\chi .
+\end{align*}
+The constant is given by \eqref{eq:wordrate} below.
+\end{main}
+
+The integrals of our two counts are elementary. In fact
+\[
+  \frac{1}{|I_\beta|}\int_{I_\beta} (D_n(x),N_n(x))\,\dd x
+     =\beta^{-n}\big(\#\supp P_n,2^n\big).
+\]
+Every value contributes one interval of the same length, with its
+multiplicity in the second count. Theorem~\ref{thm:binary} says that the distinct
+count always has its mean exponential rate at a typical point.
+For words the test is the Shannon inequality in the last line.
+
+The threshold for the word rate includes equality. Absolute continuity of the fair law requires $h_1>\chi$
+\cite[Theorem~A]{criteria}. Thus at $h_1=\chi$ the word count has
+the maximal exponential rate even though the measure is singular.
+
+At the base $b=\sqrt{(1+\sqrt5)/2}$ the words $10000$ and $00101$
+have the same value. At almost every $x$ the two counts satisfy
+\begin{equation}\label{eq:golden}
+         D_n(x)=b^{n+o(n)},\qquad
+         N_n(x)=(2/b)^{n+o(n)} .
+\end{equation}
+Thus the loss from identifying equal sums can be exponential even when
+the word count attains its largest possible typical rate. At $\beta=3/2$
+the counts coincide and the common rate is $\log(4/3)$.
+
+\subsection{Earlier work}
+Feng and Sidorov \cite[Theorems 1.1 and 1.3]{FS} give an almost-everywhere
+word exponent for Pisot bases and the alphabet of $m>\beta$ consecutive
+digits. They determine when that exponent reaches $\log(m/\beta)$.
+They also discuss positive growth beyond this case
+\cite[Proposition 2.3 and (2.16)]{FS}. Kempton
+\cite[Theorems 2.1--2.2 and Corollary 2.1]{Ke} relates normalized counts
+to absolute continuity. In particular he obtains the expected limsup for
+almost every parameter in $(1,2)$ and the limit for almost every parameter
+in $(1,\sqrt2)$. Baker \cite{Ba} gives bounds valid for individual points
+and relates these counts to dimensions of sets of expansions.
+
+Banthia \cite{Ban} proves a local limit for \emph{word} counts for each
+real $1<\beta<2$. In our convention, if $f$ is the density of the
+absolutely continuous part of the fair binary series starting at
+$j=1$, his theorem gives
+\[
+          (\beta/2)^n N_n(x)\longrightarrow |I_\beta|f(x)
+                     \qquad\text{for almost every }x .
+\]
+Paik and Shmalo \cite[Theorem~7 and Corollary~8]{PS} obtain this
+limit as well, with uniformity for intervals moving in a bounded
+window at the scale of the tail. Their series has support $[0,1]$,
+so the change of variable is $x\mapsto(\beta-1)x$.
+For an absolutely continuous law this is stronger than the exponent
+for $N_n$ in Theorem~\ref{thm:binary}, since $f$ is positive almost
+everywhere on the interval. It already gives the word exponent
+at $\beta=3/2$ in conjunction with the density result of \cite{Ban2}.
+When the law is singular the normalized limit is zero. Its exponential
+rate then requires a further argument. We also count distinct values,
+measure the loss caused by coincidences, and treat weighted sums.
+We make no assertion here about the Hausdorff dimension of the space
+of infinite expansions of a given point.
+
+\subsection{Finite alphabets and weights}
+Let $\cA$ be a finite set of labels of size $m$, let $d_i\in\R$ take
+at least two values, and give each label probability $p_i>0$. We may
+normalize the extreme digits to $0$ and $1$ by an affine change. Let
+$0<|\lambda|<1$, $\beta=|\lambda|^{-1}$, $\chi=\log\beta$, and write
+\[
+  V(w)=\sum_{j=0}^{n-1}\lambda^j d_{w_j},\quad
+  p(w)=\prod_{j=0}^{n-1}p_{w_j},\quad
+  P_n(v)=\sum_{V(w)=v}p(w),\quad \cV_n=\supp P_n.
+\]
+The new indexing changes the binary series by a constant factor.
+The infinite series on independent labels has law $\mu$ with compact
+support $K$, the image of the full sequence space. Put
+\begin{align*}
+   \cP_n(x)&=\{v\in\cV_n:x\in v+\lambda^n K\},\\
+   \cW_n(x)&=\{w\in\cA^n:V(w)\in\cP_n(x)\},\\
+   Z_n(x,q)&=\sum_{v\in\cP_n(x)}P_n(v)^q,\qquad
+   T_n(x,q)=\sum_{w\in\cW_n(x)}p(w)^q .
+\end{align*}
+The support $K$ in this definition is essential when there are gaps.
+A counted prefix has an actual infinite continuation to $x$.
+
+Let $H_q(P)=(1-q)^{-1}\log\sum_{v:P(v)>0}P(v)^q$ be R\'enyi entropy,
+with its Shannon limit at $q=1$. Put $h_q=\lim_n H_q(P_n)/n$ and write
+\begin{align}
+ F_p(t)&=\lim_n n^{-1}\log\sum_{v\in\cV_n}P_n(v)^t=(1-t)h_t,\quad t\ge0,
+       \label{eq:F}\\
+ G_p(q)&=\inf_{0<t\le 1}\frac{F_p(qt)-\chi}{t},\qquad
+ p_i^{(q)}=\frac{p_i^q}{\sum_jp_j^q}. \label{eq:G}
+\end{align}
+In particular $F_p(1)=0$, $F_p(0)=h_0$ and $h_0$ is independent of $p$.
+We give the elementary properties used below in Section~\ref{sec:blocks}.
+
+\begin{main}[Weighted counts]\label{thm:pressure}
+Let $\beta$ be admissible and $h_0>\chi$. Then $K$ has positive length.
+For Lebesgue almost every $x\in K$ we have simultaneously
+\begin{align}
+ \lim_n n^{-1}\log Z_n(x,q)&=G_p(q) &&(q\ge0), \label{eq:distinct}\\
+ \lim_n n^{-1}\log T_n(x,q)&=\log\sum_i p_i^q+G_{p^{(q)}}(1)
+                              &&(q\in\R). \label{eq:words}
+\end{align}
+For $1<\beta<2$ the hypothesis $h_0>\chi$ is automatic.
+\end{main}
+
+To use \eqref{eq:words} one changes the label weights \emph{before}
+adding the probabilities of equal sums. Thus the answer for ordinary
+word counts is
+\begin{equation}\label{eq:wordrate}
+ \gamma=\log m+\inf_{0<t\le1}\frac{F_{\pU}(t)-\chi}{t},
+ \qquad \pU_i=1/m .
+\end{equation}
+At $q=1$ the two counts agree for every $n$. Their logarithmic rate has a
+geometric interpretation.
+
+\begin{main}[Local dimension at Lebesgue typical points]\label{thm:length}
+Under the hypotheses of Theorem~\ref{thm:pressure}, for Lebesgue almost
+every $x\in K$,
+\begin{equation}\label{eq:reverse}
+ \lim_{r\downarrow0}\frac{\log\mu(B(x,r))}{\log r}
+     =-\frac{G_p(1)}{\chi}
+     =\sup_{0<t\le1}\frac{\chi-F_p(t)}{t\chi}.
+\end{equation}
+The value equals $1$ if $h_1\ge\chi$ and is strictly greater than $1$
+if $h_1<\chi$.
+\end{main}
+This samples $x$ by length even if $\mu$ is singular. The opposite
+sampling convention gives the usual dimension of $\mu$.
+
+\begin{main}[The boundary case]\label{thm:boundary}
+Let $\beta$ be admissible and $|K|>0$, where $|\cdot|$ denotes
+length. Then $h_0\ge\chi$ and $\lim_n n^{-1}\log\#\cP_n(x)=h_0-\chi$
+for length almost every $x\in K$. The three conditions below are equivalent. Each describes the case of zero growth.
+\begin{enumerate}
+\item $h_0=\chi$.
+\item For some $\rho>0$, distinct $v,w\in\cV_n$ satisfy
+$|v-w|\ge\rho|\lambda|^n$ at every level $n$.
+\item The numbers $\#\cP_n(x)$ are bounded uniformly in $n$ and $x$.
+\end{enumerate}
+\end{main}
+Condition 2 is the weak separation condition in this homogeneous setting.
+The assertion at equality concerns the unweighted distinct count.
+
+\section{Finite ambiguity and a change of probabilities}\label{sec:blocks}
+
+Here is the sole density theorem we need. It is the forward implication
+of the entropy test proved in \cite{criteria}.
+
+\begin{proposition}[Density input]\label{prop:input}
+For an admissible base and any finite set of real digits with
+positive probabilities, $h_1>\chi$ implies $\mu\ll\Leb^1$. The density
+belongs to $L^{1+\eta}$ for some $\eta>0$.
+\end{proposition}
+The higher integrability assertion is also a consequence of the general
+theorem of Kittle and Kogler \cite{KK}. We will apply the proposition to
+an alphabet of blocks with auxiliary probabilities. These can differ
+substantially from the probabilities in the theorem.
+
+\begin{lemma}[Ambiguity of an exact sum]\label{lem:list}
+Assume $\lambda$ is algebraic. There are constants $C\ge1$ and $s\ge0$
+depending only on the system such that, for every $k\ge1$, $n\ge0$ and
+$z\in\R$,
+\[
+  \#\{v\in\cV_k:z=v+\lambda^k w,\ w\in\cV_n\}\le L_k=C(k+1)^s .
+\]
+\end{lemma}
+\begin{proof}
+Choose a basis of the span of the digits over $E=\Q(\lambda)$. Each
+digit has finitely many coordinates in $E$. After a common scaling
+they are algebraic integers. Fix one possible $v_0$ and its suffix $w_0$.
+Each coordinate of $\lambda^{-k}(v-v_0)=w_0-w$ is both a sum of
+negative powers of $\lambda$, from $-k$ to $-1$, and a sum of
+nonnegative powers, with coefficients in a fixed finite set of integers
+of $E$. At a finite place, use the first expression if $|\lambda|_v>1$
+and the second otherwise. The coordinate is integral everywhere at
+finite places. At an infinite place use a contracting progression if
+$|\lambda|_v\ne1$ and the first expression if $|\lambda|_v=1$. All
+conjugates are $O(k+1)$. The lattice of integers of $E$ has polynomially
+many points in such a box. Multiplying the bounds over the fixed
+coordinate set proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:cost}
+For every finite $q\ge0$, including $q=1$,
+\[
+  \frac{H_q(P_k)-\log L_k}{k}\le h_q\le\frac{H_q(P_k)}k .
+\]
+The functions $h_q$ are continuous and nonincreasing in the order.
+\end{corollary}
+\begin{proof}
+The entropy of the sum at $k+n$ is at most the sum of the two
+entropies by independence and deterministic merging. Subadditivity
+gives the limit. Each merged class of pairs of sums has size at most
+$L_k$ by Lemma~\ref{lem:list}. The power mean inequality bounds the
+loss by $\log L_k$ for $q\ne1$ and conditional entropy gives the same
+bound at $1$. Iterate on blocks of length $k$ and take the limit.
+Uniform approximation by the continuous finite-block entropies gives
+continuity. Monotonicity holds at each finite level.
+\end{proof}
+
+Consequently $F=F_p$ is convex, nonincreasing, and $B$-Lipschitz on
+$[0,\infty)$, where $B=-\log\min_i p_i$. Indeed these properties hold
+for $F_k(t)=k^{-1}\log\sum_v P_k(v)^t$, since every positive mass is
+at least $e^{-kB}$. In particular $F_k\to F$ uniformly on compact
+intervals. Also $F(0)-Bt\le F(t)$.
+
+\begin{lemma}[A block law]\label{lem:tilt}
+Suppose $\beta$ is admissible and
+\begin{equation}\label{eq:line}
+ b>\chi,\qquad b\le F(t)+ta\quad(t>0).
+\end{equation}
+For every $u>a$ and $\chi<v<b$ there exist arbitrarily large block
+lengths $k$ and full-support probabilities $R$ on $\cA^k$ such that
+\[
+  \E_R[-\log P_k(V)]<ku,\qquad h_1(R,\lambda^k)>kv.
+\]
+Here the entropy rate on the right is per block, with block digits
+$V(w)$. The resulting infinite law has support $K$ and is absolutely
+continuous with a density in some $L^{1+\eta}$.
+\end{lemma}
+\begin{proof}
+Choose $a'$ strictly between $a$ and $u$. The minimum of
+$F_k(t)+ta'$ on $t\ge0$ is at least $b-o(1)$. To see this, choose $T$
+so large that $F(T)+Ta'>F(0)+1$. For large $k$ the value at $T$ exceeds
+the value at zero, so convexity confines the minimum to $[0,T]$.
+Uniform convergence proves the bound.
+
+At a minimizing $t_k$, give $v_0\in\cV_k$ mass proportional to
+$P_k(v_0)^{t_k}$. Split this mass over its representing words in their
+original proportions, obtaining $R$. The mean cost divided by $k$ is
+$-F_k'(t_k)\le a'$, with equality if $t_k>0$. The entropy of the
+induced distribution on values divided by $k$ is
+$F_k(t_k)-t_k F_k'(t_k)=F_k(t_k)+t_k a'$. Each decomposition into one
+block value and the remaining sum has at most $L_k$ possibilities.
+As in Corollary~\ref{cor:cost}, the loss in passing from one-block
+entropy to entropy rate is at most $\log L_k=o(k)$.
+
+It remains to choose $k$ with $\beta^k$ admissible. If $\beta$ fails to
+be an algebraic integer, so does every positive power, by transitivity
+of integrality. Otherwise take an expanding conjugate $z\ne\beta$.
+Of two successive powers, at least one has $z^k\ne\beta^k$, which gives
+the required conjugate of $\beta^k$. Proposition~\ref{prop:input}
+now applies since $kv>k\chi$. Every block has positive probability,
+so the coding image remains $K$.
+\end{proof}
+
+Taking $b=h_0$ and $a=B$ shows at once that $|K|>0$ when $h_0>\chi$.
+The next observation allows us to pass from statements for the auxiliary
+law back to assertions for length.
+
+\begin{lemma}\label{lem:spread}
+If a full-support self-similar probability $\nu$ for a finite
+homogeneous system is absolutely continuous, then $\Leb^1|_K\ll\nu$.
+\end{lemma}
+\begin{proof}
+Let $E\subset K$ be Borel with $\nu(E)=0$ and let $S\subset K$ be
+the set where its density is positive, taking a measurable version.
+Then $|S|>0$. For any cylinder map $f$, positivity of the weight of
+$f$ implies $\nu(f^{-1}E)=0$. Thus $|f(S)\cap E|=0$. At each point of
+$K$ there are arbitrarily small cylinders containing it. In an interval
+centred at that point of radius the cylinder diameter, $E$ misses at
+least a proportion $|S|/(2\diam K)$ of the length. The density theorem
+gives $|E|=0$.
+\end{proof}
+
+\section{A bound for short lists}\label{sec:short}
+
+We observe the infinite sum $X$ exactly. Could a list $L_n(X)$ with
+few entries contain the true sum $V_n$ of its first $n$ digits? The
+size threshold below is independent of the algorithm used to form
+the list.
+
+\begin{lemma}\label{lem:miss}
+Assume $\lambda$ is algebraic and $\mu$ has density $f\in L^{1+\eta}$
+for some $\eta>0$. Let $L_n(x)\subset\cV_n$ be measurable in $x$ with
+$\# L_n(x)\le e^{cn}$ for all $x$. If $c<h_1-\chi$, then almost surely
+$V_n\notin L_n(X)$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Write $X=V_n+\lambda^n Y_n$, with $Y_n$ independent of $V_n$ and
+of law $\mu$. Choose $c+\chi<d<h_1$ and $0<\delta<d-c-\chi$.
+For $r>1$ close enough to one, $h_r>d$ by Corollary~\ref{cor:cost}.
+The events $P_n(V_n)>e^{-dn}$ have summable probabilities since
+\[
+ \Prob\{P_n(V_n)>e^{-dn}\}
+ \le e^{(r-1)dn}\sum_w P_n(w)^r
+ \le e^{-(r-1)(h_r-d)n}.
+\]
+The events $f(Y_n)>e^{\delta n}$ likewise have probabilities at most
+$e^{-\eta\delta n}\int f^{1+\eta}$. Off these two events the probability
+of a correct list is at most
+\[
+ e^{-dn}e^{\delta n}|\lambda|^{-n}
+        \int_K\sum_{w\in\cV_n}\1_{\{w\in L_n(x)\}}\,\dd x
+ \le |K|\exp\{(c+\chi+\delta-d)n\}.
+\]
+Here the Jacobian comes from $x=w+\lambda^n y$. Borel--Cantelli
+proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:many}
+Under the hypotheses on the law in Lemma~\ref{lem:miss}, let
+$S_n\subset\cV_n$ be deterministic sets with $V_n\in S_n$ eventually,
+almost surely. If $c<h_1-\chi$, then for length almost every $x\in K$,
+\[
+              \#(S_n\cap\cP_n(x))>e^{cn}\quad\text{eventually}.
+\]
+\end{corollary}
+\begin{proof}
+Use $S_n\cap\cP_n(x)$ itself as the list when short enough and the empty
+list otherwise. Every sampled prefix extends to the sampled point.
+Apply Lemmas~\ref{lem:miss} and~\ref{lem:spread}.
+\end{proof}
+
+\begin{proposition}[Many large masses]\label{prop:heavy}
+Suppose \eqref{eq:line} holds for an admissible base. For any $u>a$,
+$w<b-\chi$ and length almost every $x\in K$,
+\[
+  \#\{z\in\cP_n(x):P_n(z)\ge e^{-un}\}>e^{wn}
+                    \quad\text{for all sufficiently large }n .
+\]
+\end{proposition}
+\begin{proof}
+Choose $a<u'<u$, $w<w'<b-\chi$ with $w'>0$ and apply
+Lemma~\ref{lem:tilt} with $u'$ and $v>\chi+w'$ sufficiently close
+to $b$. Under the resulting independent block law, the strong law
+applied to the costs $-\log P_k(V)$ gives almost surely, eventually,
+\[
+  P_{jk}(V_{jk})\ge\prod_{\ell=1}^jP_k(V^{(\ell)})\ge e^{-u'jk}.
+\]
+The first inequality keeps just one of the decompositions of the
+total. Corollary~\ref{cor:many} for this law, with list exponent $kw'$,
+gives the claim along block lengths with the stronger parameters.
+
+For arbitrary $n$, put $N=k\lceil n/k\rceil$. Every counted value $z$
+at level $N$ can be written $z=y+\lambda^n t$ with
+$P_n(y)\ge P_N(z)$, since $P_N(z)$ is a weighted average over suffixes
+of length $N-n$. Such a $y$ is compatible with $x$ by concatenation.
+At most $m^k$ different $z$ map to one $y$. Since $N-n<k$,
+$u'N\le un$ and $m^{-k}e^{w'N}>e^{wn}$ eventually.
+\end{proof}
+
+\section{The two pressures}\label{sec:pressures}
+
+\begin{lemma}[Optimization]\label{lem:dual}
+If $F(0)>\chi$, then for every $q\ge0$,
+\[
+ G_p(q)=\sup\{b-\chi-qa : b>\chi,\ b\le F(s)+sa\ (s>0)\}.
+\]
+\end{lemma}
+\begin{proof}
+Any such line gives $F(qt)-\chi\ge b-\chi-qta$ for $0<t\le1$,
+by continuity also at zero. This yields one inequality. For $q=0$
+use $(a,b)=(B,F(0))$. For $q>0$ minimize $(F(s)-\chi)/s$ on
+$0<s\le q$. The minimum exists since the quotient tends to $+\infty$
+at zero. At an interior minimum $s$ the line through $(0,\chi)$
+and $(s,F(s))$ supports $F$ on $[0,q]$ and hence on $[0,\infty)$ by
+convexity. Write it as $b-at$ with $b=\chi$. If the minimum is at $q$,
+use the supporting line with slope $F'_-(q)$. Indeed
+$q F'_-(q)\le F(q)-\chi$, so its intercept satisfies $b\ge\chi$.
+Either choice yields $b-\chi-qa=G_p(q)$. If $b=\chi$, mix with an
+arbitrarily small positive proportion of the line $F(0)-Bt$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pressure} under $h_0>\chi$]
+For $0<t\le1$, subadditivity of the $t$-power and the length of a
+cylinder give
+\[
+ \int_K Z_n(x,q)^t\,\dd x\le\int_K Z_n(x,qt)\,\dd x
+      = |K| e^{-n\chi}\sum_{v\in\cV_n}P_n(v)^{qt}.
+\]
+For any $g>G_p(q)$ choose $t$ with $F_p(qt)-\chi<tg$. The lengths of
+the exceptional sets $Z_n(x,q)\ge e^{ng}$ are summable. This proves
+the upper bound after taking a countable sequence of $g$.
+
+Given $g<G_p(q)$, Lemma~\ref{lem:dual} gives $a,b$ as in
+\eqref{eq:line} with $b-\chi-qa>g$. Choose $u>a$ and $w<b-\chi$
+so close that $w-qu>g$. Proposition~\ref{prop:heavy} gives
+$Z_n(x,q)\ge e^{n(w-qu)}$ eventually, almost everywhere. This proves
+\eqref{eq:distinct} for each fixed $q$.
+
+For every $x\in K$ the logarithm divided by $n$ is $B$-Lipschitz in
+$q$, since all positive masses lie in $[e^{-nB},1]$. The same bound
+for $G_p$ follows directly from \eqref{eq:G}. Intersect the full-measure
+sets for rational $q\ge0$ and use continuity. For word weights the exact
+identity
+\[
+ T_n(x,q)=\left(\sum_i p_i^q\right)^n Z_n^{\,p^{(q)}}(x,1)
+\]
+holds for any real $q$. Apply the fixed-order result to the escort
+probabilities $p^{(q)}$. Again the left logarithmic rates are uniformly
+$B$-Lipschitz. Their deterministic limits at arbitrary two orders
+inherit the bound by working on the intersection of the two full-measure
+sets, which has positive length. A second countable intersection proves
+simultaneity. Section~\ref{sec:boundary} supplies the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:length}]
+Let $D>\diam K$ be positive. For each $x\in K$,
+\[
+ Z_n(x,1)\le\mu(B(x,D|\lambda|^n))\le
+ \sum_{v\in\cV_n}P_n(v)\1_{\{\dist(x,v+\lambda^n K)\le D|\lambda|^n\}} .
+\]
+The left inequality follows by keeping the entire mass of each compatible
+prefix. The right follows by retaining every cylinder that meets the ball.
+Each set appearing on the right has length at most
+$(2D+\diam K)|\lambda|^n$. The upper-bound proof above applies unchanged
+to this enlarged sum. Therefore the middle logarithm divided by $n$
+converges to $G_p(1)$ almost everywhere. Monotonicity between geometric
+radii proves \eqref{eq:reverse}.
+The term $t=1$ gives $1$. For $0<t<1$ the expression exceeds $1$
+exactly when $h_t<\chi$. Apply Corollary~\ref{cor:cost}.
+\end{proof}
+
+\subsection{A quantitative effect of one collision}
+Write $h=h_0$, $L=\log m$, and let $\hU_1$ be the Shannon rate for
+uniform label probabilities. For $0\le s\le\min(\hU_1,\chi)$ and
+$0<t\le1$ we have
+\[
+ F_{\pU}(t)\ge h-tL,\qquad F_{\pU}(t)\ge(1-t)s .
+\]
+The first inequality uses $P_n(v)\ge m^{-n}$ for every represented
+value under this law, and the second uses monotonicity of the entropy.
+Take the convex combination with respective weights
+$(\chi-s)/(h-s)$ and $(h-\chi)/(h-s)$ to obtain from
+\eqref{eq:wordrate}
+\begin{equation}\label{eq:gain}
+                  \gamma\ge(h-\chi)\frac{L-s}{h-s}.
+\end{equation}
+A collision at a single length $k$ gives
+$h\le k^{-1}\log(m^k-1)<L$. Taking $s=0$ proves $\gamma>h-\chi$.
+If there are no collisions then $\cP_n(x)$ and $\cW_n(x)$ are in
+bijection at every level. Finally \eqref{eq:wordrate} and the last
+argument of Theorem~\ref{thm:length} give
+$\gamma=L-\chi$ exactly when $\hU_1\ge\chi$.
+
+\section{When the number of partial sums just covers the support}\label{sec:boundary}
+
+Say two nodes $(j,u)$ and $(k,v)$, with $u\in\cV_j$ and $v\in\cV_k$,
+are \emph{apart} if their sets of descendant sums
+\[
+        u+\lambda^j\cV_{n-j},\qquad v+\lambda^k\cV_{n-k}
+\]
+are disjoint for all $n\ge\max(j,k)$. This property allows the two
+compact cylinders to overlap in positive length.
+
+\begin{lemma}\label{lem:kraft}
+For any finite family of pairwise apart nodes of positive depths $k_i$,
+\[
+                         \sum_i e^{-h_0 k_i}\le1.
+\]
+\end{lemma}
+\begin{proof}
+Put $A_n=\#\cV_n$. Counting descendants gives $A_n\ge\sum_i A_{n-k_i}$
+for $n\ge\max k_i$. If the assertion failed, choose $r>h_0$ still
+satisfying $\sum_i e^{-rk_i}>1$. Induction, starting with the finitely
+many initial values, gives $A_n\ge c e^{rn}$ with $c>0$. This contradicts
+the definition of $h_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:fill}
+If an apart pair of cylinders intersects in positive length, then
+$h_0>\chi$.
+\end{lemma}
+\begin{proof}
+Suppose $h_0\le\chi$. By Lemma~\ref{lem:kraft}, for any finite pairwise
+apart family the sum of cylinder lengths is at most $|K|$. Start with
+the given pair and let $\Delta>0$ denote the length of intersection.
+At each stage let $U$ be the union of the chosen cylinders. If we
+add only cylinders disjoint from $U$ and one another, the difference
+between summed lengths and $|U|$ stays $\Delta$, hence $|K\setminus U|
+\ge\Delta$.
+
+Some compact subset of $K\setminus U$ of length at least $\Delta/2$
+has positive distance from $U$. At a sufficiently large common depth
+$n$, consider the cylinders meeting this compact set. They avoid $U$.
+Choose a maximal disjoint subfamily of them. Each discarded cylinder
+meets a selected one and has the same diameter $|\lambda|^n\diam K$.
+Thus an interval of length $4|\lambda|^n\diam K$ around each selected
+cylinder suffices to cover the compact set. The added cylinders have
+total length at least $\Delta |K|/(8\diam K)$, independently of the
+stage. Disjoint cylinders are apart, since one may append any common
+infinite tail to a shared descendant. Iteration violates the upper
+bound $|K|$.
+\end{proof}
+
+We use the following arithmetic fact proved in \cite[Lemma~3.3]{criteria} in the
+course of the strict entropy test. It is stated in terms of offsets so
+that its dependence on the digit set is explicit.
+
+\begin{lemma}[Small offsets, from \cite{criteria}]\label{lem:small}
+For an admissible base, if condition 2 of Theorem~\ref{thm:boundary}
+fails, then for every $\delta>0$ there are apart nodes of the same
+positive depth $k$, with respective values $u,v$, such that
+$|u-v|<\delta|\lambda|^k$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+The cover by $\#\cV_n$ cylinders implies $\#\cV_n\ge|\lambda|^{-n}$.
+If condition 2 fails, translations of $K$ by sufficiently small amounts
+intersect it in positive length by continuity of translation in $L^1$.
+Use Lemma~\ref{lem:small}, translate and rescale, then apply
+Lemma~\ref{lem:fill}. This gives $h_0>\chi$. Conversely, condition 2
+bounds $\#\cP_n(x)$ by $1+\diam K/\rho$ because all compatible
+values lie in $x-\lambda^n K$. Integrating this count over $K$ gives
+$|K|e^{-n\chi}\#\cV_n$, so a uniform bound implies $h_0\le\chi$.
+At equality the count lies between one and a fixed constant on $K$.
+In the remaining case apply Theorem~\ref{thm:pressure} at $q=0$.
+\end{proof}
+
+\begin{proof}[The automatic surplus and Theorem~\ref{thm:binary}]
+For positive contraction and binary digits, $K=[0,(1-\beta^{-1})^{-1}]$
+when $1<\beta<2$. Feng's density theorem \cite{Fe} implies failure of
+condition 2, since the normalized differences are $\beta$ times the
+values of polynomials in $\beta$ with coefficients $-1,0,1$.
+Thus $h_0>\chi$. There is also a direct proof of this last fact using
+the apart pair constructed in the formal development, as explained
+below.
+
+A normalized alphabet contains the binary subsystem. For negative
+$\lambda$, complementing the binary digits at odd positions gives
+a translate of the positive finite value set at each level. Hence the
+same strict inequality applies to the larger alphabet and either sign.
+This completes Theorem~\ref{thm:pressure}. Theorem~\ref{thm:binary}
+follows from \eqref{eq:distinct}, \eqref{eq:words} at $q=0$, and
+\eqref{eq:gain}, after rescaling by $\beta^{-1}$.
+\end{proof}
+
+For $m$ consecutive digits $0,\ldots,m-1$ and $1<\beta<m$, the same
+use of \cite{Fe} works with coefficient bound $m-1$. The support is an
+interval since the first-level intervals cover their convex hull.
+Thus \eqref{eq:wordrate} applies throughout this range for admissible
+bases. This last deduction uses the external theorem of Feng.
+
+\section{Three computations}\label{sec:examples}
+
+\subsection{No exact collisions}
+Suppose $\beta\in(1,2)$ is algebraic and there is no finite binary
+collision. Such a $\beta$ is necessarily admissible. Indeed if it were
+an algebraic integer with all other conjugates of modulus at most one,
+the reversed sums $\sum_{j<n}w_j\beta^{n-1-j}$ would be algebraic
+integers with one coordinate $O(\beta^n)$ and all other coordinates
+$O(n)$. Counting lattice points gives $O(\beta^n n^s)$ possibilities for
+some fixed $s$, fewer than $2^n$ for large $n$. With no collision,
+$h_0=h_1=\log2$ for the fair law. For $\beta=3/2$ there is no collision,
+as reversal of a shortest relation would give a monic integer polynomial
+vanishing at $3/2$. This proves the rate for $3/2$ asserted after
+\eqref{eq:golden}.
+
+\subsection{The square root of the golden ratio}
+Put $\varphi=(1+\sqrt5)/2$, $b=\sqrt\varphi$ and $\lambda=b^{-1}$.
+Since the other real embedding of $\Q(\varphi)$ sends $\varphi$ to a
+negative number, $\varphi$ cannot be a square in that field. Thus $-b$
+is a conjugate of $b$ and $b$ is admissible. The relation
+$1=\lambda^2+\lambda^4$ gives the advertised collision.
+
+At length $2k$, evaluation at both $\lambda$ and $-\lambda$ shows that
+a sum determines the two sums on even and odd positions separately.
+Consequently its number of possible values is the square of the count
+at length $k$ for the base $\varphi$. That latter count is
+$\asymp\varphi^k$. The lower bound follows from the interval cover.
+For the upper bound reverse the sums to polynomials in $\varphi$.
+A nonzero difference has nonzero integer norm, and its other conjugate
+is uniformly bounded by a geometric progression. The reversed values
+are thus separated by a fixed positive distance in a segment of length
+$O(\varphi^k)$. This gives $h_0=\log\varphi=2\log b$.
+
+For the Shannon rate it suffices to bound the largest mass. In each
+group of four consecutive digits, reveal digits three and four.
+Given the total and those revealed values, the first two digits are
+determined. Indeed in the two parity sums the remaining finite tails
+after the group are strictly smaller than
+\[
+        \frac{\lambda^4}{1-\lambda^2}=1,\qquad
+        \frac{\lambda^5}{1-\lambda^2}=\lambda,
+\]
+respectively. The leading bits are therefore determined separately.
+Subtract the four recovered terms and iterate. At level $4k$ there
+are at most $4^k$ words for any one value and every mass is at most
+$4^{-k}$. Hence $h_1\ge(\log2)/2>\log b$. Theorem~\ref{thm:binary}
+now gives \eqref{eq:golden}.
+
+As a finite check, take $x=1$ in the convention of
+Section~\ref{sec:two}. Begin with the remainder $1$. From each
+remainder $y$ keep the values $by$ and $by-1$ in $I_b$. When two
+remainders agree, add their multiplicities. Distinct remainders count
+partial sums, and their total multiplicity counts words. At step five
+there are ten remainders from eleven words. At step twelve there are
+$69$ from $244$. The script \texttt{checks/prefixes.py} also enumerates
+all words directly, comparing exactly in $\Q(b)$. These finite counts
+illustrate the convention. We make no typicality assumption about $1$.
+
+\subsection{A thin law on an interval}
+Consider the collision-free case with probabilities $p,1-p$, where
+$0<p<1/2$. Write $H(r)=-r\log r-(1-r)\log(1-r)$. If $H(p)<\chi$,
+let $r\in(p,1/2)$ solve $H(r)=\chi$. Then \eqref{eq:reverse} becomes
+\[
+  \frac{-r\log p-(1-r)\log(1-p)}{\chi}>1 .
+\]
+Indeed $F(t)=\log(p^t+(1-p)^t)$ and the tangent at the unique order
+$t\in(0,1)$ with $p^t/(p^t+(1-p)^t)=r$ has intercept $H(r)$.
+Its slope is the negative of the displayed numerator. Strictness follows
+also from positivity of the relative entropy of $r$ with respect to $p$.
+The case $p>1/2$ follows by reflection.
+
+For example, with $p=1/65$ and $\lambda=5/6$ one has
+\[
+ h_{1/2}=\log(81/65)>\log(6/5)>
+                 \log(4913/4225)=h_{2/3}\ge h_1.
+\]
+The support is the entire interval $[0,6]$. The measure is singular
+and its local dimension exceeds one at length almost every point.
+This example also distinguishes exact entropy from dimension at orders
+less than one, as explained in \cite{pressure}.
+
+\section{Formalization in Lean}\label{sec:formal}
+The following declarations are in \lname{Astra.Fibres}, except where
+the other namespace is indicated. The pressure statements use
+normalized real alphabets. The parameter in the two counting examples
+is the base, whereas the probability measure in the preceding
+calculation takes the contraction as parameter.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Binary rates and strict gap & \lname{beta_counts}, \lname{beta_gain}\\
+Both pressures & \lname{pressures}, \lname{signed_pressures}\\
+Short lists and heavy sums & \lname{miss}, \lname{many}, \lname{heavy_lower}\\
+Length sampling & \lname{Astra.RandomSeries.length_dimension},
+\lname{growth_one}\\
+Weak separation and counting & \lname{boundary}, \lname{count_full}\\
+Lower bound \eqref{eq:gain} & \lname{multiplicity_bound}\\
+Explicit bases & \lname{three_halves}, \lname{TestCase.two_rates}\\
+Biased examples & \lname{Astra.Scenery.biased_length},
+\lname{Astra.Scenery.five_sixths}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For binary digits the formal argument starts with
+\lname{Astra.Many.persistent}. It constructs two nonmergeable prefixes
+whose cylinder intervals overlap, using an expanding place. Then
+\lname{interval_surplus} and \lname{signed_surplus} give the strict
+inequality. This avoids importing the density theorem of \cite{Fe}.
+The length-sampling proof in Lean uses block laws and metric pressure
+directly. The enlarged-cylinder argument in Section~\ref{sec:pressures}
+is an alternative derivation.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#prefixes}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the change of block probabilities in Section~\ref{sec:blocks},
+the short-list estimate in Section~\ref{sec:short} and the comparison
+of the two counts in Section~\ref{sec:pressures}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{Ba}
+S.~Baker, The growth rate and dimension theory of beta-expansions, \href{https://doi.org/10.4064/fm219-3-6}{\emph{Fund. Math.} \textbf{219} (2012), 271--285}.
+
+\bibitem{Ban}
+R.~Banthia, \href{https://github.com/anotb/kempton-counting}{Counting binary expansions in a real base}, preprint and Lean formalization, 12 December 2026.
+
+\bibitem{Ban2}
+R.~Banthia, \href{https://github.com/anotb/bernoulli-two-thirds}{The Bernoulli convolution at two thirds has a square-integrable density}, preprint and Lean formalization, 12 December 2026. \href{https://delphi.science/r/palomar/PALOMAR-2026-12-14-000027}{Palomar Registry}.
+
+\bibitem{Fe}
+D.-J.~Feng, On the topology of polynomials with bounded integer coefficients, \href{https://doi.org/10.4171/JEMS/587}{\emph{J. Eur. Math. Soc.} \textbf{18} (2016), 181--193}.
+
+\bibitem{FS}
+D.-J.~Feng and N.~Sidorov, Growth rate for $\beta$-expansions, \href{https://doi.org/10.1007/s00605-010-0192-1}{\emph{Monatsh. Math.} \textbf{162} (2011), 41--60}. \arx{0902.0488}.
+
+\bibitem{Ke}
+T.~Kempton, Counting $\beta$-expansions and the absolute continuity of Bernoulli convolutions, \href{https://doi.org/10.1007/s00605-013-0512-3}{\emph{Monatsh. Math.} \textbf{171} (2013), 189--203}. \arx{1203.5698}.
+
+\bibitem{KK}
+S.~Kittle and C.~Kogler, On $L^p$ density of self-similar
+measures and Bernoulli convolutions, \arx{2611.17277}.
+
+\bibitem{PS}
+J.~Paik and Y.~Shmalo, \href{https://github.com/yspennstate/absolute-continuity-of-bernoulli-convolutions-and-pointwise-limits-for-prefix-counts}{Absolute continuity of Bernoulli convolutions and pointwise limits for prefix counts}, preprint, 15 December 2026. \href{https://doi.org/10.5281/zenodo.25234321}{Zenodo 25234321}.
+
+\bibitem{criteria}
+\emph{Entropy criteria for densities of random series with algebraic contraction}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/criteria.pdf}{companion preprint}, 2026.
+
+\bibitem{pressure}
+\emph{Exact sums and R\'enyi dimensions of homogeneous self-similar measures}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/spectrum.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+Q, degree 11, 1 terminal intervals, maximum depth 0, lower bound 305696
+H-1, degree 6, 1 terminal intervals, maximum depth 0, lower bound 2741678
+F, degree 22, 7 terminal intervals, maximum depth 5, lower bound 80517620125556408170687
+Both numerical tables and all subdivision endpoints agree with article 04.
+Lean polynomial identity confirmed. Remainder at least 30570293121332094683113.
+Endpoint slack at p=0.402 or 0.598 and s=0.999999 is 189901/62500000000.

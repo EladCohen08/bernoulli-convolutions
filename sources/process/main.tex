@@ -1,0 +1,651 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newcommand{\Ent}{\operatorname H}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Ldim}{\underline{\dim}_{\rm loc}}
+\newcommand{\Udim}{\overline{\dim}_{\rm loc}}
+
+\title[Random series with dependent digits]{Local dimension and entropy\\ of random series with dependent digits}
+\date{18 December 2026}
+\subjclass[2020]{Primary 28A80, 37A35; Secondary 28A78}
+\keywords{Stationary processes, local dimension, entropy rates, dependent random series}
+\hypersetup{pdftitle={Local dimension and entropy of random series with dependent digits}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+Consider a random series with finite real digit set, stationary
+digits and a fixed real contraction ratio $\lambda$. The information
+per digit of the exact partial sum converges almost surely and
+in $L^1$ to an invariant random variable $h$. We prove that the
+local dimension of the law at the sampled point equals
+$\min\{1,h/\log(1/|\lambda|)\}$ almost surely. The formula applies
+also to nonergodic sources. For orders above one we give a separate
+dimension formula under a one-sided probability bound for adjacent
+block sums. This second result requires no stationarity. Both
+results allow exact overlaps and either sign of the contraction.
+\end{abstract}
+\maketitle
+
+\section{Two hypotheses on the digits}
+Consider a source that with equal probabilities produces either an
+infinite string of zeros or a sequence of independent fair bits. In
+base two the distribution of the resulting series has both an atom
+and a uniform component. A single mean entropy cannot distinguish
+their local dimensions. Theorem~\ref{t:local} replaces this mean by
+the information rate along the sampled path. Theorem~\ref{t:mom}
+uses a different hypothesis to handle moments above one.
+
+Let $(\Omega,\mathcal F,\Prob)$ be a probability space and let
+$T:\Omega\to\Omega$ and $d:\Omega\to\R$ be measurable, with $d$
+taking finitely many values. For a real number $\lambda$ with
+$0<|\lambda|<1$ write $\chi=\log|\lambda|^{-1}$ and
+\[
+    S_n(x)=\sum_{i=0}^{n-1}\lambda^i d(T^i x),\qquad
+    S(x)=\sum_{i=0}^\infty\lambda^i d(T^i x).
+\]
+Let $P_n=\law(S_n)$, $\mu=\law(S)$ and $M=\#d(\Omega)$.
+For a value $z$, $P_n(z)$ is the probability of the entire event
+$\{S_n=z\}$. In particular words with the same finite sum are
+counted together. We use natural logarithms.
+
+\subsection{Stationary observations}
+Put $I_n(x)=-n^{-1}\log P_n(S_n(x))$ for $n\ge1$, on the
+full-measure set where all these probabilities are positive.
+Write $\Ent(P_n)=n\E I_n$ for the Shannon entropy. The local
+dimension of a probability $\nu$ at $y$ is the limit
+\[
+     \dim_{\rm loc}(\nu,y)=\lim_{r\downarrow0}
+                   \frac{\log\nu(B(y,r))}{\log r}
+\]
+when it exists, where balls are closed.
+
+\begin{main}[Stationary sources]\label{t:local}
+Suppose $T$ preserves $\Prob$. Then $I_n$ converges almost surely
+and in $L^1$ to an invariant function $h:\Omega\to[0,\log M]$.
+Moreover
+\begin{equation}\label{e:local}
+ \dim_{\rm loc}(\mu,S(x))=\min(1,h(x)/\chi)
+                      \quad\text{for almost every }x
+\end{equation}
+and
+\begin{equation}\label{e:inf}
+ \E h=\lim_{n\to\infty}\frac{\Ent(P_n)}n
+       =\inf_{n\ge1}\frac{\Ent(P_n)}n .
+\end{equation}
+If $T$ is ergodic, $\mu$ is exact dimensional with dimension
+$\min(1,\E h/\chi)$.
+\end{main}
+
+In the mixture above the invariant function is zero on the
+constant component and $\log 2$ on the fair component, almost
+surely. The local dimension is zero at the atom and one almost
+everywhere for the uniform component.
+
+\subsection{A probability estimate at a cut}
+For $m\ge1$ suppose that $D_m\ge1$ satisfies
+\begin{equation}\label{e:cuts}
+ \Prob\{S_m=z,\ S_n\circ T^m=w\}
+       \le D_m P_m(z)P_n(w)\qquad(n\ge1,\ z,w\in\R).
+\end{equation}
+The right-hand factor uses the original distribution of $S_n$
+even when $T$ does not preserve the measure. We impose this bound on pairs of values only. The inequality can
+hold with zero on the left and a positive right-hand side.
+
+For $1<q<\infty$ and a finite probability vector $P$ put
+\[
+ \Ent_q(P)=-\frac1{q-1}\log\sum_zP(z)^q,\qquad
+ \Ent_\infty(P)=-\log\max_zP(z).
+\]
+Write $D_q(\mu)$ for the limit of
+$\log\int\mu(B(y,r))^{q-1}\,\dd\mu(y)/((q-1)\log r)$ as
+$r\downarrow0$. At infinity use
+$\log\sup_y\mu(B(y,r))/\log r$.
+
+\begin{main}[Orders above one]\label{t:mom}
+Assume \eqref{e:cuts} at every $m$ and $\log D_m=o(m)$.
+For all $1<q\le\infty$ both limits below exist and
+\begin{equation}\label{e:mom}
+ h_q=\lim_{n\to\infty}\frac{\Ent_q(P_n)}n,\qquad
+                 D_q(\mu)=\min(1,h_q/\chi).
+\end{equation}
+Furthermore $h_q\to h_\infty$ as $q\to\infty$.
+Stationarity is unnecessary here.
+\end{main}
+
+\begin{main}[Finite approximation]\label{t:finite}
+For stationary observations satisfying \eqref{e:cuts} with a
+constant $D_m=D$, there exist $C\ge0$ and an integer $s\ge0$,
+depending only on the digit set and $\lambda$, such that
+\begin{equation}\label{e:cert}
+     0\le \frac{\Ent(P_m)}m-\E h
+        \le \frac{C+s\log m+\log D}{m}
+                                      \qquad(m\ge1).
+\end{equation}
+\end{main}
+
+These hypotheses include stationary finite-state hidden Markov
+sources. Suppose the state at a cut has law $(\pi_i)$ and, given
+the state, the observations before and after the cut are independent.
+The conditional probability of any future event given state $i$
+is at most its marginal probability divided by $\pi_i$ whenever
+$\pi_i>0$. Summing over states gives \eqref{e:cuts} with
+$D=1/\min_{\pi_i>0}\pi_i$. This argument allows forbidden transitions
+and multiple states with the same observed digit.
+
+\subsection{Context}
+Feng and Hu \cite{FH} give exact dimensionality and a projection
+entropy formula for ergodic projections of conformal systems
+without separation. Jordan and Rapaport \cite[Theorem~1.1]{JR}
+identify the dimension in terms of symbolic entropy under exponential
+separation, allowing different contraction ratios. In the independent
+case the entropy of exact finite compositions now gives the dimension
+on the line even for unequal ratios \cite{OA,KK}. Our question
+concerns the identification of pointwise dimension by exact finite
+sums under dependence, with a single signed ratio.
+
+For higher orders, compare Shmerkin's theorem for independent
+self-similar measures under exponential separation \cite{Sh},
+Takahashi's formula for systems driven by random walks on free
+groups under exponential separation \cite{Ta}, and Xie's study of
+graph-directed measures essentially of finite type \cite{Xi}.
+Here the hypothesis on dependence is imposed only on two consecutive
+exact sums. We do not infer a lower-order formula from this one-sided
+hypothesis. The comparison estimates below use $q>1$ essentially.
+
+\subsection{Inputs for independent blocks}
+We use \cite[Lemma~2.1 and Theorem~A]{spectrum}. Let $\cV_m$ be the set of
+sums of \emph{all} length-$m$ words in $d(\Omega)$, including words
+the source never produces.
+\begin{enumerate}
+\item For $m\ge1$, $n\ge0$ and $z\in\R$,
+\begin{equation}\label{e:lists}
+ \#\{w\in\cV_m:z-w\in\lambda^m\cV_n\}
+                  \le L_m=e^C m^s .
+\end{equation}
+This follows from counting possible differences at a join, in
+coordinates over $\Q(\lambda)$. The constants are independent of
+the probabilities and of $n$.
+\item For an independent series $\nu$ with a finite digit law $R$
+on $\cV_m$ and ratio $\lambda^m$, the dimension $D_q(\nu)$ for
+$1<q<\infty$ is the minimum of one and the exact entropy rate per
+block divided by $m\chi$. In particular
+\begin{equation}\label{e:iid}
+         m\chi D_q(\nu)\ge
+          \min(m\chi,\Ent_q(R)-\log L_m).
+\end{equation}
+Indeed a total of $k$ blocks has at most $L_m^{k-1}$
+representations by block values, successively reading the first
+block via \eqref{e:lists}. Merging $N$ entries at a time increases
+the sum of $q$th powers by at most a factor $N^{q-1}$.
+\end{enumerate}
+The distinction between block values and the original words is
+important in both steps.
+
+\section{Information of the exact sums}\label{s:info}
+Throughout Sections~\ref{s:info} and \ref{s:local} the map $T$
+preserves $\Prob$. We first show that the lower limit of $I_n$
+is a limit. The argument uses the identity
+\begin{equation}\label{e:join}
+             S_{m+n}=S_m+\lambda^m S_n\circ T^m
+\end{equation}
+in both directions. A whole label is determined by its two pieces.
+A suffix label is recovered from the whole and its prefix.
+
+\begin{lemma}\label{l:shift}
+The function $h=\liminf_n I_n$ takes values in $[0,\log M]$
+and satisfies $h\circ T=h$, almost surely.
+\end{lemma}
+\begin{proof}
+For $b>\log M$ the probability of $I_n>b$ is at most
+$M^n e^{-bn}$, since at most $M^n$ labels occur. The first assertion
+follows by Borel--Cantelli.
+
+Fix rational numbers $0<a<b$. The labels of length $n+1$ of
+probability at least $e^{-a(n+1)}$ number at most $e^{a(n+1)}$.
+Deleting the first letter gives at most $M e^{a(n+1)}$ suffix
+labels by \eqref{e:join}. The probability that $S_n\circ T$ is
+among them but has $P_n$-probability below $e^{-bn}$ is at most
+$M e^{a(n+1)-bn}$ by stationarity. These probabilities are summable.
+Thus $h(x)<a$ implies $h(Tx)\le b$ off a null set. Taking rational
+pairs gives $h\circ T\le h$ almost surely. The two functions have
+the same integral.
+\end{proof}
+
+\begin{lemma}\label{l:encode}
+Almost surely $I_n\to h$.
+\end{lemma}
+\begin{proof}
+It is enough to show $\limsup_n I_n\le c$ on $A=\{h<a\}$ for
+positive rational $a<c$. Fix $a<b<c$. Call a label of length $j$
+common if its probability is at least $e^{-aj}$. Choose $L$ so large
+that $\sum_{j\ge L} e^{-(b-a)j}\le1/2$. Next take $K>0$ so large
+that $M e^{-b-K}\le1/2$. Fix $\delta>0$ with $b+K\delta<c$.
+
+For $J\ge L$ define $B_J$ to be the set of $x\in A$ with no common
+initial label of any length between $L$ and $J$. Then
+$\Prob(B_J)\to0$. By the pointwise ergodic theorem applied to
+$\mathbf 1_{B_J}$, the upper density of visits to $B_J$ is less
+than $\delta$ for all large $J$ almost surely. Indeed the limiting
+averages decrease in $J$ and their integrals tend to zero.
+By Lemma~\ref{l:shift}, almost every orbit starting in $A$ stays in $A$.
+
+Fix $J$. Read a label of length $n$ from left to right. When at
+least $J$ letters remain, take a common piece of length in $[L,J]$
+if available, and otherwise take a single letter and mark it.
+Mark the final fewer than $J$ letters individually. For a path
+with at most $\delta n$ visits to $B_J$ this uses at most
+$\delta n+J$ marked letters. Give an unmarked piece of length $j$
+weight $e^{-bj}$ and each marked letter weight $e^{-b-K}$. All
+pieces together have weight at most one, since there are at most
+$e^{aj}$ common labels of length $j$. For any fixed number of
+pieces the total product weight of their lists is at most one.
+A list of total length $n$ and at most $\delta n+J$ marks has
+weight at least $e^{-bn-K(\delta n+J)}$. Summing over the possible
+numbers of pieces, at most
+\[
+                   (n+1)e^{bn+K(\delta n+J)}
+\]
+different labels can be produced, by \eqref{e:join}.
+
+The probability of one of these labels with $I_n>c$ is bounded by
+this last expression times $e^{-cn}$, summable in $n$. Apply
+Borel--Cantelli for each $J$ and use the visit-frequency assertion
+to obtain the desired upper limit on $A$.
+\end{proof}
+
+The tail bound in Lemma~\ref{l:shift} also gives uniform
+integrability, since $\Prob(I_n>t)\le e^{-(t-\log M)}$ for
+$t>\log M$. Hence convergence holds in $L^1$.
+By \eqref{e:join} and stationarity
+$\Ent(P_{m+n})\le \Ent(P_m)+\Ent(P_n)$. Subadditivity proves
+\eqref{e:inf}. Ergodicity makes $h$ constant almost surely.
+
+\section{A reference series for a band of information rates}\label{s:local}
+Fix $R_0=1+\max|d|/(1-|\lambda|)$. Every possible series has
+absolute value at most $R_0$, and every tail after $n$ digits has
+absolute value at most $R_0|\lambda|^n$.
+
+\subsection{The upper local dimension}
+For $r_n=|\lambda|^n$ we have
+\[
+     \mu(B(S(x),2R_0r_n))\ge P_n(S_n(x)),
+\]
+since every path giving the same sum at time $n$ projects into
+that ball. Lemma~\ref{l:encode} implies
+$\Udim(\mu,S(x))\le h(x)/\chi$ almost surely. In this and all
+subsequent uses of geometric radii one inserts intermediate radii
+by monotonicity, as the ratios of successive logarithms tend to one.
+The bound by one holds for any compactly supported probability
+on the line. In a grid of mesh $r_n$ the cells with mass below
+$r_n^{1+\eps}$ carry a total of $O(r_n^\eps)$ on a fixed compact
+interval. Almost surely the cell of the point has mass at least
+$r_n^{1+\eps}$ eventually and is contained in its radius-$r_n$
+ball. Let $\eps\downarrow0$ through a sequence.
+
+\subsection{Common labels and modified weights}
+To prove the other inequality take numbers $0<a<b<c$ with
+\begin{equation}\label{e:margin}
+    a<\min(\chi,b),\qquad
+                  2(c-b)<\min(\chi,b)-a.
+\end{equation}
+We will show
+\begin{equation}\label{e:goal}
+  \chi\Ldim(\mu,S(x))\ge a
+        \quad\text{almost surely on }A=\{b<h<c\}.
+\end{equation}
+We may assume $\Prob(A)=2\eta>0$. By convergence in
+Lemma~\ref{l:encode}, for all large $m$ the set of labels with
+$e^{-cm}\le P_m(z)\le e^{-bm}$ has total probability at least
+$\eta$. Let $\cG_m=\{z:P_m(z)\ge e^{-cm}\}$. Then
+\[
+           \eta e^{bm}\le \#\cG_m\le e^{cm}.
+\]
+Define $R_m$ as the equal mixture of the uniform laws on $\cG_m$
+and $\cV_m$. It satisfies
+\begin{align}
+  \max_zR_m(z)&\le \eta^{-1}e^{-bm},\nonumber\\
+  R_m(z)&\ge\tfrac12 e^{-cm} && (z\in\cG_m),\label{e:common}\\
+  R_m(z)&\ge\tfrac12 M^{-m} && (z\in\cV_m).\nonumber
+\end{align}
+Let $\nu_m$ be the independent series with this digit law at ratio
+$\lambda^m$, and let $Q_{m,k}$ be the distribution of its first
+$k$ blocks. Since $\Ent_2(R_m)\ge-\log\max_z R_m(z)$, \eqref{e:iid}
+yields
+\begin{equation}\label{e:D2}
+           \chi D_2(\nu_m)\ge
+        \min\left(\chi,b-\frac{\log(L_m/\eta)}m\right).
+\end{equation}
+The first line of \eqref{e:common} ensures that the reference series
+is sufficiently spread out. The other two lines make comparison
+possible on typical paths of the original process.
+
+\subsection{Comparison at a fixed length}
+Choose $\delta>0$ so small that
+$2(c-b+\delta\log M)<\min(\chi,b)-a$. Take $m$ sufficiently large
+that, by \eqref{e:D2},
+\begin{equation}\label{e:margin2}
+        2\gamma_m<\chi D_2(\nu_m)-a,\qquad
+        \gamma_m=c-b+\delta\log M+\frac{\log2}m.
+\end{equation}
+For $n=mk$ say a path is good at time $n$ if $P_n(S_n(x))\le
+e^{-bn}$ and at most $\delta k$ of its consecutive, nonoverlapping
+$m$-block values are outside $\cG_m$. Then, for every label $z$
+arising from a good path,
+\begin{equation}\label{e:compare}
+                 P_n(z)\le e^{\gamma_m n} Q_{m,k}(z).
+\end{equation}
+Indeed its specific list of $k$ block values has probability at
+least $2^{-k}e^{-(c+\delta\log M)n}$ under the independent law by
+\eqref{e:common}. Further coincidences can only increase
+$Q_{m,k}(z)$.
+
+Consider all points $y$ with $\mu(B(y,r_n))\ge e^{-an}$.
+They are covered by at most $4e^{an}$ intervals of length $3r_n$.
+To see this, a ball meets at most four grid cells of mesh $r_n$,
+one with mass at least $e^{-an}/4$. Enlarge every such cell by
+$r_n$ in both directions. A good path projecting to the covered
+set has $S_n$ in the union $U$ of these intervals further enlarged
+by $R_0r_n$ on either side. Its event therefore has probability
+at most
+\[
+        e^{\gamma_m n}Q_{m,k}(U)
+          \le e^{\gamma_m n}\nu_m(U^{+R_0r_n}),
+\]
+where $U^{+r}$ denotes the closed $r$-neighbourhood. The enlarged
+union meets at most $C_0 e^{an}$ grid cells $I$ of mesh $r_n$,
+where $C_0$ depends only on $R_0$. By Cauchy--Schwarz,
+\begin{align*}
+ \nu_m(U^{+R_0r_n})
+   &\le (C_0 e^{an})^{1/2}
+        \left(\sum_{I\in\cD_{r_n}}\nu_m(I)^2\right)^{1/2}\\
+   &\le (C_0 e^{an})^{1/2}
+        \left(\int\nu_m(B(y,r_n))\,\dd\nu_m(y)\right)^{1/2}\\
+   &=\exp\left(\tfrac12(a-\chi D_2(\nu_m)+o(1))n\right)
+                                             \quad(k\to\infty).
+\end{align*}
+Here $m$ is fixed, and a constant factor in the last line is
+absorbed into $o(1)$. By \eqref{e:margin2} the probability of a
+good path in one of these large-mass balls is summable over $k$.
+Almost surely, at every sufficiently large good time $n=mk$,
+$\mu(B(S(x),r_n))<e^{-an}$.
+
+\subsection{Choosing the block length along an orbit}
+For $B_m=A\cap\{S_m\notin\cG_m\}$, $\Prob(B_m)\to0$ by
+Lemma~\ref{l:encode}. Apply the pointwise ergodic theorem to
+$T^m$ and $\mathbf 1_{B_m}$. The limiting frequency has mean
+$\Prob(B_m)$, so the probability that it is at least $\delta$ is
+at most $\Prob(B_m)/\delta$. Almost every path in $A$ stays in
+$A$ under all iterates. Off this exceptional event of probability
+at most $\Prob(B_m)/\delta$ and a null set, paths in $A$ therefore
+have at most $\delta k$ exceptional blocks for every large $k$.
+They also satisfy the other good-time requirement for all large
+$k$, since $h>b$ there. The preceding estimate then gives
+\eqref{e:goal} except on a set of probability at most
+$\Prob(B_m)/\delta$. Let $m\to\infty$. No claim of ergodicity for
+$T^m$ has been used.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:local}]
+Take a countable intersection over rational triples in
+\eqref{e:margin}. For each $x$ with $h(x)>0$, one can approach
+$\min(\chi,h(x))$ from below with $a$, taking $b<h(x)<c$ close
+enough to $h(x)$ at each step. Thus the lower local dimension has
+the desired bound. At $h=0$ it is automatic. The upper bound and
+Section~\ref{s:info} complete the proof.
+\end{proof}
+
+\section{Moment estimates from bounds at cuts}\label{s:mom}
+We now assume only the hypotheses of Theorem~\ref{t:mom} and
+fix $1<q<\infty$. Write $H_n=\Ent_q(P_n)$.
+
+\subsection{Exact entropy rates}
+At a cut after $m$ the joint law of the two labels is bounded by
+$D_m$ times the product of their marginal reference laws in
+\eqref{e:cuts}. A given total has at most $L_m$ decompositions into
+these two labels. Raising the sum over decompositions to the $q$th
+power and applying H\"older gives
+\[
+ \sum_yP_{m+n}(y)^q\le
+          L_m^{q-1}D_m^q \sum_zP_m(z)^q \sum_wP_n(w)^q.
+\]
+Consequently
+\begin{equation}\label{e:super}
+ H_{m+n}\ge H_m+H_n-e_m,\qquad
+               e_m=\log L_m+\frac q{q-1}\log D_m=o(m).
+\end{equation}
+For each fixed $m$ iterate the inequality on the leftmost block
+of length $m$ until the remainder lies in $[1,m]$. Since all
+entropies are nonnegative,
+$\liminf_n H_n/n\ge(H_m-e_m)/m$. Taking a sequence of $m$ along
+the upper limit proves the existence of $h_q$.
+
+\subsection{Metric moments}
+For a probability $\nu$ write
+$\mathcal M_q(\nu,r)=\int\nu(B(y,r))^{q-1}\,\dd\nu(y)$.
+The cylinder argument of Section~\ref{s:local} gives
+\[
+        \mathcal M_q(\mu,2R_0 r_n)\ge
+        \sum_z P_n(z)^q=e^{-(q-1)H_n}.
+\]
+Also $\mathcal M_q(\mu,r)\ge c_q r^{q-1}$ for $0<r<1$, by
+summing the $q$th powers of the masses in $O(1/r)$ grid cells on
+the support. With the negative logarithmic denominator these give
+the desired upper bound on the dimension.
+
+For the reverse bound fix $m$ and let $\nu$ be the independent
+block series with law $P_m$ and ratio $\lambda^m$. Denote its
+$k$-block total law by $Q_k$. We claim
+\begin{equation}\label{e:dom}
+                   P_{km}(z)\le D_m^{k-1}Q_k(z).
+\end{equation}
+For $k=1$ there is equality. Sum \eqref{e:cuts} over all pairs
+giving total $z$, then use the induction hypothesis for the second
+factor. This only compares a single total at a time. The hypotheses
+need not bound the joint law of the entire list of blocks.
+
+Put $n=km$ and $r=r_n$. For a path with total $z=S_n(x)$,
+\[
+ \mu(B(S(x),r))\le P_n(B(z,(1+2R_0)r)).
+\]
+Raise this to power $q-1$ and average over $z$. Apply \eqref{e:dom}
+to the inner mass and the outer law. For a reference path with
+total $z$ the corresponding inner $Q_k$-mass is bounded by the
+$\nu$-mass of a ball about its projection with radius
+$(1+4R_0)r$. Thus
+\[
+       \mathcal M_q(\mu,r)
+          \le D_m^{q(k-1)}\mathcal M_q(\nu,(1+4R_0)r).
+\]
+Using \eqref{e:iid} and inserting intermediate scales for fixed
+$m$, we conclude that
+\[
+ \liminf_{r\downarrow0}
+       \frac{\log\mathcal M_q(\mu,r)}{(q-1)\log r}
+ \ge \min\left(1,\frac{H_m-\log L_m}{m\chi}\right)
+             -\frac{q\log D_m}{(q-1)m\chi}.
+\]
+Letting $m\to\infty$ proves the claim at finite $q$.
+
+\subsection{The maximum masses}
+For every finite probability vector $P$,
+\[
+      \frac{q-1}{q}\Ent_q(P)\le\Ent_\infty(P)\le\Ent_q(P)
+\]
+by comparing the sum of $q$th powers with the largest entry.
+The $h_q$ decrease and are bounded between zero and $\log M$.
+Taking limits first in $n$ and then in $q$ proves both the
+existence and the value of $h_\infty$. For
+$A(r)=\sup_y\mu(B(y,r))$ one has
+\[
+            A(r/2)^q\le\mathcal M_q(\mu,r)\le A(r)^{q-1}.
+\]
+For the first inequality integrate over a ball of radius $r/2$,
+using that each point of the ball sees all of it within radius $r$,
+then take the supremum. These inequalities bound the lower and
+upper limits of $\log A(r)/\log r$ between
+$(q-1)D_q(\mu)/q$ and $D_q(\mu)$. Sending $q$ to infinity
+proves Theorem~\ref{t:mom}.
+
+\section{Finite approximation at the Shannon order}
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+Assume stationarity again and $D_m=D$. Let $J$ be the joint
+law of $(S_m,S_n\circ T^m)$. By \eqref{e:cuts},
+\[
+ \Ent(P_m)+\Ent(P_n)-\Ent(J)
+     =\sum_{J(z,w)>0}J(z,w)\log\frac{J(z,w)}{P_m(z)P_n(w)}
+     \le\log D.
+\]
+Given $S_{m+n}$ the pair takes at most $L_m$ values. Its
+conditional entropy is at most $\log L_m$, so
+\[
+  \Ent(P_{m+n})\ge
+    \Ent(P_m)+\Ent(P_n)-\log D-\log L_m .
+\]
+Iterate at multiples of $m$, divide by the total length and take
+the limit. In conjunction with \eqref{e:inf} this yields
+\eqref{e:cert}.
+\end{proof}
+
+\section{Formalization in Lean}
+The namespace is \lname{Astra.Stationary}. The files
+\lname{StationaryStatement}, \lname{CutStatement} and
+\lname{PeakStatement} isolate the definitions. In particular
+\lname{LightCuts} refers to exact observations, including a
+condition at the empty cut which is automatic on taking $D_0=1$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Declaration & Module in \lname{Renyi}\\
+\midrule
+Information limit & \lname{Code.information_limit} & \lname{MShannon}\\
+Pointwise local dimension & \lname{pointwise} & \lname{MSigned}\\
+Mean and $L^1$ convergence & \lname{mean} & \lname{MMean}\\
+Infimum formula & \lname{rate_infimum} & \lname{MCertificate}\\
+Ergodic case & \lname{ergodic} & \lname{MErgodic}\\
+Higher finite orders & \lname{moments} & \lname{NSigned}\\
+Maximum masses & \lname{peaks} & \lname{NPeak}\\
+Finite approximation & \lname{finite_estimate} & \lname{MEstimates}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof obtains the required visit estimates with a
+maximal inequality. It uses full-support laws on words and pairs
+letters for a negative contraction. The argument here uses the
+ergodic theorem and works directly with block values for either
+sign. The hidden Markov application and the mixture example are
+written illustrations.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#process}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the information limit in Section~\ref{s:info}, the comparison
+with independent blocks in Section~\ref{s:local} and the moment
+estimates in Section~\ref{s:mom}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{FH}
+D.-J.~Feng and H.~Hu, Dimension theory of iterated function systems, \href{https://doi.org/10.1002/cpa.20276}{\emph{Comm. Pure Appl. Math.} \textbf{62} (2009), 1435--1500}.
+
+\bibitem{JR}
+T.~Jordan and A.~Rapaport, Dimension of ergodic measures projected onto self-similar sets with overlaps, \href{https://doi.org/10.1112/plms.12337}{\emph{Proc. Lond. Math. Soc.} (3) \textbf{122} (2021), 191--206}. \arx{1908.00271}.
+
+\bibitem{KK}
+S.~Kittle and C.~Kogler, The exact overlaps conjecture
+for self-similar measures on the real line, \arx{2610.10511}.
+
+\bibitem{OA}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+preprint, September 2026.
+
+\bibitem{Sh}
+P.~Shmerkin, On Furstenberg's intersection conjecture,
+self-similar measures, and the $L^q$ norms of convolutions,
+\href{https://doi.org/10.4007/annals.2019.189.2.1}{\emph{Ann. of Math.}
+(2) \textbf{189} (2019), 319--391}.
+
+\bibitem{Ta}
+Y.~Takahashi, $L^q$ dimensions of self-similar measures
+for iterated function systems induced by random walks on free groups,
+\href{https://doi.org/10.1080/14689367.2025.2529587}{\emph{Dyn. Syst.}
+\textbf{40} (2025), 700--711}.
+
+\bibitem{Xi}
+Y.~Xie, $L^q$-spectrum of graph-directed self-similar
+measures that have overlaps and are essentially of finite type,
+\href{https://doi.org/10.1016/j.indag.2025.05.013}{\emph{Indag. Math.} \textbf{36} (2025), no.~5, 1355--1404}. \arx{2410.09459}.
+
+\bibitem{spectrum}
+\emph{Exact sums and R\'enyi dimensions of homogeneous self-similar measures}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/spectrum.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

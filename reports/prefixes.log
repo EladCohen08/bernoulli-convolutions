@@ -1,0 +1,5 @@
+B = sqrt(phi), x = 1, p = 1/3. The words 10000 and 00101 coincide.
+n = 5, distinct values = 10, words = 11
+n = 8, distinct values = 23, words = 40
+n = 12, distinct values = 69, words = 244
+Direct and recursive counts and masses agree. Word tilts checked at -1, 0, 1 and 2.

@@ -1,0 +1,667 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\Ent}{\operatorname H}
+
+\title[Continuous densities at two thirds]{Continuous densities for\\ Bernoulli convolutions at two thirds}
+\date{18 December 2026}
+\subjclass[2020]{Primary 42A38; Secondary 28A80, 60G50}
+\keywords{Bernoulli convolutions, continuous densities, Fourier integrability, transfer operators}
+\hypersetup{pdftitle={Continuous densities for Bernoulli convolutions at two thirds}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+Let $\nu$ be the law of $\sum_{j\ge0}\lambda^j D_j$ with
+$|\lambda|=2/3$ and independent binary digits of probability $p$
+for one. We prove that $\nu$ has a bounded continuous density
+for every $0.402\le p\le0.598$. More generally, if $0<s\le1$ and
+$4sp(1-p)>0.96158$, then $|\widehat{\nu}(t)|^s$ is integrable
+against every positive power of $\log(2+|t|)$. The proof combines
+a concentration estimate modulo powers of two with a polynomial
+bound for a transfer operator with three branches. We give an
+integer certificate for the numerical threshold.
+\end{abstract}
+\maketitle
+
+\section{A bias interval for continuity}\label{sec:intro}
+For a random series with ratio $2/3$, the threshold for a density
+in $L^2$ leaves continuity undecided even for fair digits.
+We prove a stronger Fourier estimate on a closed interval of biases.
+The strict margin in a polynomial inequality makes it possible to
+give explicit endpoints.
+
+Let $D_j$ be independent with $\Prob(D_j=1)=p$ and
+$\Prob(D_j=0)=1-p$. For $|\lambda|=2/3$ let
+\[
+ X=\sum_{j\ge0}\lambda^jD_j,\qquad
+ \nu=\law(X),\qquad \widehat\nu(t)=\E e^{2\pi itX}.
+\]
+\begin{main}[Fourier integrability]\label{thm:main}
+If $0<s\le1$ and $4s p(1-p)>96158/100000$, then for all $A>0$,
+\begin{equation}\label{eq:goal}
+          \int_\R(1+\log(2+|t|))^A|\widehat\nu(t)|^s\,\dd t<\infty .
+\end{equation}
+In particular, if $0.402\le p\le0.598$, then $\nu$ has a bounded
+continuous density $f$ with
+\begin{equation}\label{eq:mod}
+  \sup_{|x-y|\le r}|f(x)-f(y)|\ll_A(\log(2/r))^{-A}
+                     \quad(0<r<1,\ A>0).
+\end{equation}
+\end{main}
+
+For the fair law any $s\in(0.96158,1]$ works. Across the whole closed
+interval of biases in the theorem one can take $s=0.999999$.
+Indeed the minimum of $4p(1-p)$ there is $0.961584$.
+Since $|\widehat\nu|\le1$, \eqref{eq:goal} implies absolute Fourier
+integrability, including all logarithmic weights. Fourier inversion
+then gives a continuous nonnegative density. To obtain \eqref{eq:mod}
+split the inversion integral at $|t|=r^{-1/2}$, using the bound
+$2\pi r^{1/2}$ for the difference of exponentials in the inner part.
+No H\"older exponent or optimal bias interval is asserted.
+
+\subsection{Context}
+For fair digits Banthia \cite{Ban} gives a Lean proof of a density
+with $\int f^2\le6/5$ in the $0,1$ normalization at $2/3$.
+Our conclusion concerns continuity, biased laws and absolute
+integrability of a Fourier power. We give no improvement of that
+numerical norm bound. For explicit parameters close to one,
+Kittle and Kogler \cite[Theorem~1.2]{KK} give a continuous-density
+criterion in terms of the degree and the Mahler measure.
+
+The order-two test of \cite[Theorem~A]{criteria} gives $\nu\in L^2$ exactly
+for $|p-1/2|<1/(2\sqrt3)$. Its sufficient condition for absolute
+Fourier integrability uses $h_2>2\log(3/2)$, which fails even at
+$p=1/2$ since $\log2<2\log(3/2)$. We exploit an additional feature
+of $2/3$. The Fourier product can be organized by a ternary tree,
+but in a translated frequency interval only a few binary residue
+classes of its terminal numerators are possible. A strict bound on
+the total weight of the tree then controls each such class.
+
+\subsection{The weight}
+Set $\beta=3/2$ and $u_0=96158/100000$. For $0<u<1$ define
+\[
+ g_u(x)=(1-u\sin^2(\pi x))^{1/2},\quad
+ k_u(x)=-\log g_u(x),\quad
+ G_{u,n}(t)=\prod_{j=0}^{n-1} g_u(\beta^{-j}t).
+\]
+Write $G_{u,\infty}$ for the limiting product. Choose
+$u_0<v<4s p(1-p)$. Concavity of $x^s$ gives $(1-x)^s\le1-sx$
+for $x\in[0,1]$, whence for either sign of $\lambda$
+\[
+             |\widehat\nu(t)|^s\le G_{v,\infty}(t).
+\]
+We first show that the sum of $G_{u_0,n}$ at integers in \emph{any}
+interval of length $\beta^n$ is at most $\exp(o(n))$, uniformly in
+the interval. We then use slack from $v>u_0$ to prove summability.
+
+\section{Concentration modulo powers of two}\label{sec:dyad}
+We give the discrete result separately. Write $B_n=\Z/2^n\Z$
+and use counting measure on it. Integers used as representatives
+will belong to $[0,2^n)$ unless otherwise specified.
+
+\begin{main}\label{thm:family}
+For each $n\ge0$ let $w_n$ be a nonnegative weight on the integers,
+supported in $[-2\cdot3^n,2\cdot3^n]$, with $w_n(0)=1$ and
+$w_n\le1$. Suppose there is $D\ge1$ such that, for every $n,m$
+and every nonnegative function $F$ on $\Z$,
+\begin{equation}\label{eq:join}
+ \sum_z w_{n+m}(z)F(z)\le
+ D\sum_{x,y}w_n(x)w_m(y)F(3^m x+2^n y).
+\end{equation}
+If $\limsup_{n\to\infty} n^{-1}\log\sum_xw_n(x)<\log2$, then
+\[
+ \lim_{n\to\infty}\frac1n\log
+              \max_{r\in B_n}\sum_{x\equiv r\bmod 2^n}w_n(x)=0.
+\]
+\end{main}
+
+\subsection{The residue functions and their rates}
+Multiplication by $3^n$ permutes $B_n$. Define
+\[
+ f_n(r)=\sum_{x\equiv3^n r\bmod 2^n}w_n(x),\qquad
+ M_n=\max_{r\in B_n}f_n(r),\qquad
+ E_n(q)=\sum_{r\in B_n} f_n(r)^q .
+\]
+For $r\in B_n$ with $f_n(r)>0$ draw $x$ from the defining fibre
+with probability $w_n(x)/f_n(r)$. The carry $Y=(x-3^n r)/2^n$ is
+an integer. Imposing the level-$(n+m)$ congruence in \eqref{eq:join}
+first modulo $2^n$, then modulo $2^{n+m}$, gives
+\begin{equation}\label{eq:descend}
+        f_{n+m}(r+2^n t)
+        \le D f_n(r)\,\E f_m(3^n t-Y) \qquad(t\in B_m).
+\end{equation}
+Indeed $3^m x+2^n y-3^{n+m}(r+2^n t)$ is
+$2^n(3^mY+y-3^{n+m}t)$ once the first congruence holds. A zero
+parent has only zero children. Thus, for $q\ge1$, Jensen gives
+\[
+ M_{n+m}\le D M_n M_m,\qquad
+ E_{n+m}(q)\le D^q E_n(q)E_m(q).
+\]
+The limits $a=\lim n^{-1}\log M_n$ and
+$b_q=\lim n^{-1}\log E_n(q)$ exist by subadditivity after including
+the fixed factors. They are finite, with $a\ge0$ and $b_q\ge qa$.
+Also for some fixed $\eta>0$,
+\begin{equation}\label{eq:tot}
+ \sum_{r\in B_n} f_n(r)=\sum_xw_n(x)
+               \le\exp((\log2-2\eta)n)\quad\text{for all large }n .
+\end{equation}
+
+Suppose $a>0$. We show first that a sum of sufficiently many
+independent variables with exponentially small atoms rarely hits a
+large value of $f_n$. This produces a strict saving over Jensen in
+\eqref{eq:descend} precisely at large parents.
+
+\subsection{Activity of low bits}
+Fix $0<\delta\le\log2$. Let $Y$ be a variable in $B_N$ with
+$\max_y\Prob(Y=y)\le e^{-\delta N}$. Read its bits from least to
+most significant. At each of the $N$ positions declare the history
+active if both next-bit probabilities given the earlier bits are
+at least $\tau$, where $\sqrt\tau\le\delta/8$ and $\tau>0$.
+Let $A_j$ be the number of active histories encountered in the
+first $j$ positions and $p_j$ the probability of the realized
+$j$-bit prefix.
+\begin{lemma}\label{lem:live}
+$\Prob(A_N<\delta N/4)\le e^{-\delta N/8}$.
+\end{lemma}
+\begin{proof}
+With $p_0=1$, the conditional expectation of
+$e^{-A_{j+1}}p_{j+1}^{-1/2}$ is at most
+$(1+\sqrt\tau)e^{-A_j}p_j^{-1/2}$. Indeed for next-bit probabilities
+$x,1-x$ the multiplier is $\sqrt x+\sqrt{1-x}$ on an inactive
+history and $e^{-1}(\sqrt x+\sqrt{1-x})$ on an active one.
+Iterate. On the stated event the final variable is at least
+$e^{\delta N/4}$, so Markov's inequality proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:mix}
+For every fixed length $L$ there is an integer $K=K(L,\tau)$ with
+the following property. Consider independent copies of $Y$, allowing
+arbitrary fixed signs, and condition on their individual low $j$ bits
+where $j+L\le N$. If at least $K$ copies have active histories, the
+next $L$ bits of their signed sum plus any fixed integer have
+conditional maximum mass at most $2\cdot2^{-L}$.
+\end{lemma}
+\begin{proof}
+The carry from the low bits is fixed. The increments in $B_L$ are
+independent conditionally. At an active history the next increment
+takes each parity with probability at least $\tau$. For every
+nontrivial character of $B_L$, its values at arguments of opposite
+parity are distinct, since the difference is a unit modulo $2^L$.
+Thus its expectation has modulus at most some $\rho<1$ uniform
+over active laws and nontrivial characters. For example use two
+independent increments and bound one minus the squared modulus by
+the probability of opposite parity times the minimum positive
+$1-\cos(2\pi j/2^L)$ over $j\not\equiv0$. Signs preserve this
+bound. Take $K$ with $(2^L-1)\rho^K\le1$ and use Fourier inversion
+on $B_L$.
+\end{proof}
+
+\subsection{A strict gain after repeated addition}
+\begin{lemma}\label{lem:damp}
+For every fixed $\delta$ as above there are an even integer $m$
+and $c>0$ such that for all sufficiently large $N$, all noise laws
+on $B_N$ with maximum mass at most $e^{-\delta N}$, all $x\in B_N$
+and all fixed signs $\sigma_i$,
+\[
+ \E f_N(Z)\le e^{(a-c)N},\qquad
+                 Z=x+\sum_{i=1}^{m}\sigma_i Y_i
+\]
+for independent copies $Y_i$ of the noise.
+\end{lemma}
+\begin{proof}
+Take $0<\epsilon<\min(\eta\delta/32,\delta/32)$ and choose a fixed
+large $L$ such that
+\[
+  D M_L\le e^{(a+\epsilon)L},\qquad
+  2D\,2^{-L}\sum_{r\in B_L} f_L(r)\le e^{-\eta L}.
+\]
+This is possible by the definition of $a$ and \eqref{eq:tot}.
+Use $K$ from Lemma~\ref{lem:mix} and choose even $m\ge8K/\delta$.
+
+Expose the individual low bits of all the $Y_i$ simultaneously.
+Write $Z_j$ for the residue of $Z$ in $B_j$. Let $I_j$ be the
+indicator that at least $K$ histories are active at this position.
+It is known before the next bits are exposed. By
+\eqref{eq:descend}, every child at distance $L$ has mass at most
+$D M_L f_j(Z_j)$ and the sum over all children is at most
+$D f_j(Z_j)\sum_r f_L(r)$. Accordingly, conditional on these histories,
+\[
+ \E\left[e^{\eta L I_j} f_{j+L}(Z_{j+L})\mid
+             \text{individual low }j\text{ bits}\right]
+                  \le e^{(a+\epsilon)L} f_j(Z_j).
+\]
+For $I_j=1$ use Lemma~\ref{lem:mix} on the sum over children.
+For $I_j=0$ use the maximum bound.
+
+For each offset $0\le d<L$, let $J_d$ count the indices with $I_j=1$
+among $j=d,d+L,\ldots$ with $j+L\le N$. Iteration gives
+\[
+                 \E[e^{\eta L J_d} f_N(Z)]\le C_L e^{(a+\epsilon)N}.
+\]
+The incomplete initial and final blocks are absorbed using the
+maximum bound for lengths less than $L$. By Lemma~\ref{lem:live},
+except on a set of probability at most $m e^{-\delta N/8}$, the
+total number of active histories over all positions and copies is at
+least $m\delta N/4$. Positions with fewer than $K$ active copies
+contribute at most $KN\le m\delta N/8$. Thus at least $\delta N/8$
+positions have $I_j=1$, counting also the last $L-1$ positions.
+For large $N$ some offset therefore satisfies
+$J_d\ge\delta N/(16L)$. On this event sum the last expectation
+bound over the $L$ offsets, gaining $e^{-\eta\delta N/16}$.
+On the exceptional set bound $f_N$ by $M_N\le e^{(a+\epsilon)N}$.
+The choice of $\epsilon$ yields the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:young}
+For all sufficiently large fixed $q$ there is $c_q>0$ such that
+for the same noise laws $\rho$ on $B_N$, for all sufficiently large $N$,
+\[
+           \sum_z (\rho*f_N)(z)^q\le e^{-c_q N}E_N(q).
+\]
+\end{lemma}
+\begin{proof}
+Put $h=f_N^{q/2}$, $E=E_N(q)$ and let $T$ be convolution with
+$\rho*\widetilde\rho$, where $\widetilde\rho$ is reflection.
+For $q\ge2$, Jensen bounds the left side by
+$\|\rho*h\|_2^2=\langle h,Th\rangle$. The operator $T$ is positive
+semidefinite. Write the $m$ of Lemma~\ref{lem:damp} as $2k$. By
+convexity on the spectrum of $T$,
+\[
+           \left(\frac{\langle h,Th\rangle}{E}\right)^k
+                         \le\frac{\langle h,T^kh\rangle}{E}.
+\]
+If $U$ is the sum of $k$ independent differences of noise samples,
+Cauchy--Schwarz gives
+\begin{align*}
+ \langle h,T^k h\rangle^2
+ &=\left(\sum_z\E[f_N(z)^{q/2}f_N(z+U)^{q/2}]\right)^2\\
+ &\le \left(\sum_z f_N(z)^q\E f_N(z+U)\right)
+                      \left(\sum_z\E f_N(z+U)^{q-1}\right)\\
+ &\le E\, e^{(a-c)N}\,2^{N/q} E^{1-1/q}.
+\end{align*}
+Use Lemma~\ref{lem:damp} in the first factor and H\"older in the
+second. Since $E^{1/q}\ge M_N=e^{aN+o(N)}$, the squared ratio is
+at most $\exp((-c+(\log2)/q)N+o(N))$. Fix $q$ large enough for the
+coefficient to be negative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Take $\delta=a/8$ under the contradictory assumption $a>0$.
+We have $a<\log2$ by \eqref{eq:tot}. Fix $q$ large enough for
+Lemma~\ref{lem:young} and $\log2+qa/4<qa$.
+In \eqref{eq:descend} take $m=2n$. At a parent with $f_n(r)\ge
+e^{an/4}$ the carry modulo $2^{2n}$ has maximum mass at most
+$e^{-an/4}$. Indeed distinct $x$ on this fibre give distinct integral
+carries, and their range has length at most $4(3/2)^n<2^{2n}$
+for large $n$. Every $w_n(x)$ is at most one.
+Lemma~\ref{lem:young} applies at $N=2n$ since $3^n$ permutes
+$B_{2n}$. At smaller parents use only Jensen. Summing gives
+\[
+ E_{3n}(q)\le D^q E_{2n}(q)
+          \left(e^{-2c_q n}E_n(q)+2^n e^{qan/4}\right).
+\]
+Divide by $E_{2n}(q)E_n(q)$. The logarithm of the left side after
+division is $o(n)$ by existence of $b_q$. The right side is
+exponentially small by $b_q\ge qa$. This is a contradiction, proving
+$a=0$.
+\end{proof}
+
+\section{A ternary transfer inequality}\label{sec:transfer}
+For $i=0,1,2$ let $T_i z=(2z+i)/3$. Write $g=g_{u_0}$ and
+$y(z)=\cos(2\pi z)$. For $n$ steps, with $z_0=z$ and
+$z_j=T_{i_j}z_{j-1}$, put
+\[
+ P_n(z)=\sum_{i_1,\ldots,i_n}\prod_{j=1}^n g(z_j),\qquad P_0(z)=1 .
+\]
+We will need $P_n(0)\le C r^n$ for an $r$ strictly less than two.
+
+Let $C_j$ denote the Chebyshev polynomial of the first kind, so
+$C_j(\cos t)=\cos jt$. Define
+\[
+ Q(y)=\sum_{j=0}^{11}c_j C_j(y),\qquad
+ H(y)=3\sum_{j=0}^3 c_{3j} C_{2j}(y),
+\]
+where
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$j$ &0 &1 &2 &3 &4 &5\\
+$c_j$ &1000000 &578237 &$-49578$ &39344 &$-16012$ &5496\\
+\midrule
+$j$ &6 &7 &8 &9 &10 &11\\
+$c_j$ &$-2393$ &1624 &$-830$ &454 &$-236$ &100\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three branches together kill the Fourier modes whose index is
+not divisible by three. Therefore
+\[
+                  \sum_{i=0}^2 Q(y(T_i z))=H(y(z)).
+\]
+
+\begin{lemma}\label{lem:cert}
+With $r=199999/100000$ one has
+\[
+      H(y(z))\ge1,\qquad g(z)H(y(z))<r Q(y(z))\qquad(z\in\R).
+\]
+\end{lemma}
+\begin{proof}
+Since $g(z)^2=(51921+48079y(z))/100000$, it suffices that $Q$,
+$H-1$ and the following polynomial be positive on $[-1,1]$,
+\[
+ F(y)=199999^2\cdot100000 Q(y)^2
+              -(51921+48079y)\cdot100000^2 H(y)^2 .
+\]
+We give a finite calculation with small subdivision depth. For a
+polynomial $P$ of degree $d$, expand $P(2t-1)=\sum a_j t^j$. The
+Bernstein coefficients multiplied by $d!$ are the integers
+\[
+         b_i=\sum_{j=0}^i a_j \binom{i}{j} j!(d-j)! .
+\]
+Thus positivity of all $b_i$ suffices, and a lower bound is
+$\min_i b_i/d!$. For a subinterval given by one more bisection,
+start with this row and repeatedly form the row of adjacent sums.
+At step $j$ multiply the first and last entries of the unscaled
+row by $2^{d-j}$ for the left and right outputs. Read the last entries
+in reverse order. The two output rows have common additional factor
+$2^d$ by the midpoint formula for Bernstein polynomials.
+
+The following lower bounds are rounded down. For $Q$ and $H-1$ no
+subdivision is needed. For $F$ take the seven subintervals whose
+endpoints, in units of $1/16$, are
+$-16,-15,-14,-12,-8,0,8,16$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Polynomial & Degree & Maximum depth & Lower bound\\\midrule
+$Q$   &11&0&305696\\
+$H-1$ &6&0&2741678\\
+$F$   &22&5&80517620125556408170687\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplementary script \texttt{checks/transfer.py} implements these recurrences
+with integers. The Lean proof uses instead an identity
+$F=A^2+(1-y^2)B^2+R$ in \texttt{Renyi/XCheck.lean}, where the
+constant coefficient of $R$ exceeds the sum of the absolute values
+of its remaining coefficients. The same script also verifies that
+identity by expanding the polynomials.
+\end{proof}
+
+Since $P_{n+1}(z)=\sum_i g(T_i z)P_n(T_i z)$, induction using
+Lemma~\ref{lem:cert} and the trace identity gives
+\begin{equation}\label{eq:partition}
+                         P_n(z)\le r^n H(y(z)).
+\end{equation}
+
+\section{Translating the bound to the Fourier product}\label{sec:translate}
+At initial point $z_0=0$ the terminal numerator of a word is
+\[
+       V(i_1\ldots i_n)=3^n z_n
+                 =\sum_{j=1}^n 2^{n-j}3^{j-1}i_j .
+\]
+It lies in $[0,2\cdot3^n]$ since all branches preserve $[0,2]$.
+For fixed $n$ this integer determines the word. Reduction modulo
+three gives $i_1$ and division by three after subtraction recovers
+the shorter problem. Give the integer the weight
+$w_n(V)=\prod_{j=1}^n g(z_j)$, and put zero elsewhere. These weights
+are at most one, and the weight at zero equals one.
+
+For words $v,w$ of lengths $m,n$, respectively, one has
+$V(vw)=2^n V(v)+3^m V(w)$. Starting the second word at $z_m$
+instead of at zero changes its log weight by at most
+\[
+       2\Lip(\log g)\sum_{j\ge1}(2/3)^j<\infty ,
+\]
+since $u_0<1$. Here $\Lip$ denotes a Lipschitz constant on the line.
+Exponentiating gives \eqref{eq:join}, with the last $n$ letters
+supplying $x$ and the first $m$ supplying $y$. The total weight is
+$P_n(0)$ and its rate is strictly below $\log2$ by
+\eqref{eq:partition}. Thus Theorem~\ref{thm:family} applies.
+
+\begin{proposition}\label{prop:vertical}
+For $J$ an interval let
+\[
+               A_u(n)=\sup_{|J|=\beta^n}
+                       \sum_{T\in J\cap\Z} G_{u,n}(T).
+\]
+Then $\log A_{u_0}(n)=o(n)$.
+\end{proposition}
+\begin{proof}
+Given an integer $T$, follow the unique path from zero with
+$x_j=\beta^{-j}T$ and $x_j-z_j\in\Z$ at each step. Indeed
+$i_{j+1}$ is prescribed modulo three by $2(x_j-z_j)$.
+Periodicity gives $G_{u_0,n+1}(T)=w_n(V)$, since $g(T)=1$.
+At the last step $c=x_n-z_n$ is an integer and
+\[
+                   2^n T=V+3^n c,\qquad
+                   V\equiv-3^n c\pmod{2^n}.
+\]
+As $T$ varies over $J$, $x_n$ varies in an interval of length
+one, while $0\le z_n\le2$. Thus there are at most four choices
+for $c$, and $c,V$ determine $T$. The sum of $G_{u_0,n+1}$ is at
+most four times the maximum residue weight. Dropping the last
+factor costs at most $(1-u_0)^{-1/2}$. The proposition follows,
+using also the frequency zero for a lower bound.
+\end{proof}
+
+\section{From subexponential growth to summability}\label{sec:sum}
+We use Lemma~10.1 and Proposition~10.2 of \cite{criteria}.
+Use their normalized fair binary alphabet and $\theta=1/2$, so that
+their costs are precisely $k_u$ here. Use integer mesh $h=1$.
+The proof of their frequency estimates allows any fixed mesh once
+the translated bound is given. The small mesh used for their separate
+order-two comparison is unnecessary here.
+
+\begin{lemma}[Frequency estimates from \cite{criteria}]\label{lem:inputs}
+Let $0<u<v<1$ with $\log A_u(n)=o(n)$. Put $k=k_v$.
+\begin{enumerate}
+\item There cannot be finite-valued variables $T$ for a sequence
+$N\to\infty$ with the following properties. Put
+$T_j=\beta^{j-N}T$ and $L(r)=\sum_{j=1}^r\E k(T_j)$.
+Then the excluded combination is
+\begin{align*}
+ &\diam\supp(\law T_0)\le1,\qquad
+            \sum_{j=-N}^0 \E k(T_j)=O(1),\\
+ &\Ent(\lfloor T_r\rfloor)\ge L(r)-O(\log N)\quad(1\le r\le N),\qquad
+            L(\lfloor\sqrt N\rfloor)/\log N\to\infty ,
+\end{align*}
+where $\Ent$ is discrete Shannon entropy.
+\item If $\sup_n A_v(n)<\infty$, then $G_{v,\infty}$ is integrable
+with every logarithmic weight.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first is Lemma~10.1 of \cite{criteria}. The second is
+Proposition~10.2 there since the centred grid sum is at least one.
+The required arithmetic windows hold at $\beta=3/2$ by
+\cite{arithmetic}. Indeed the primitive polynomial is $2X-3$
+of Mahler measure three.
+\end{proof}
+
+\begin{proposition}\label{prop:uniform}
+For $u_0<v<1$ one has $\sup_n A_v(n)<\infty$.
+\end{proposition}
+\begin{proof}
+Put $S_N=\max_{0\le n\le N} A_v(n)$ and $k=k_v$. If $S_N$ is
+unbounded, there are arbitrarily large $N$ with
+$S_N>(1+N^{-2})S_{N-1}$, since $\prod_{N\ge1}(1+N^{-2})$ is finite.
+Choose an interval of length $\beta^N$ whose integer sum of $G_{v,N}$
+exceeds $(1+N^{-2})S_{N-1}$. For any integer $t$ in this interval
+define
+\[
+    L_t(r)=\sum_{j=1}^r k(\beta^{j-N}t),\qquad
+    r_*=\lfloor\sqrt N\rfloor .
+\]
+Choose $t_*$ minimizing $L_t(r_*)$ and remove all the integers at
+distance $\le\beta^{N-1}/2$ from $t_*$. The removed sum is at most
+$S_{N-1}$ since $G_{v,N}\le G_{v,N-1}$. The remaining set $E$ has
+weight $J=\sum_{t\in E}G_{v,N}(t)>N^{-2}S_{N-1}$.
+
+\hintheading{Initial cost}
+For $t\in E$ one has $(2\beta)^{-1}<|\beta^{-N}(t-t_*)|\le1$.
+The deviation estimate in \cite[Theorem~B]{arithmetic}, after a bounded shift
+of the starting index, gives more than any fixed multiple of
+$\log r_*$ deviations among the first $r_*$ dilates of this difference,
+uniformly in $t$. At each such index at least one of the two
+trajectories has distance $\ge1/10$ from the integers, since the
+coefficient length is five. As $k$ has a positive minimum away from
+the integers and $L_{t_*}(r_*)\le L_t(r_*)$, we obtain
+\[
+                   \inf_{t\in E} L_t(r_*)/\log N\to\infty.
+\]
+
+\hintheading{Entropy of the intermediate scales}
+Draw $T$ in $E$ with masses $G_{v,N}(t)/J$. Then
+$\Ent(T)=L(N)+\log J$. Given $\lfloor T_r\rfloor$, the possible
+$t$ lie in an interval of length $\beta^{N-r}$. The sum on this
+interval of the weights $G_{v,N-r}$ is at most $S_{N-1}$ for
+$1\le r\le N$. Comparing each conditional distribution to these
+weights after normalization, by nonnegativity of relative entropy,
+\[
+ \Ent(T\mid\lfloor T_r\rfloor)\le L(N)-L(r)+\log S_{N-1}.
+\]
+Subtracting gives $\Ent(\lfloor T_r\rfloor)\ge L(r)-2\log N$.
+
+\hintheading{Moving the interval}
+The remaining issue in Lemma~\ref{lem:inputs} is the backward sum.
+The initial values $T_0$ lie in some interval $[b,b+1]$. Choose
+an integer $c$ with $|c-b|\le1$ and, by the Chinese remainder
+theorem, an integer $C$ with $C\equiv c\bmod 2^N$ and
+$C\equiv0\bmod 3^N$. Replace $T_0$ by $T'_0=T_0+C-c$ and
+$T_j$ by $\beta^j T'_0$. For $0\le j\le N$ the shift is an integer,
+preserving all forward costs and all integer-part entropies.
+For $0\le i\le N$, $\beta^{-i}C$ is an integer, and
+\[
+       k(\beta^{-i}T'_0)=k(\beta^{-i}(T_0-c))\ll\beta^{-2i}.
+\]
+Thus the shifted experiment satisfies all the forbidden conditions
+of Lemma~\ref{lem:inputs}, using Proposition~\ref{prop:vertical}
+with $u=u_0$. This contradiction proves boundedness.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:inputs}(2) with
+$u=u_0<v<4sp(1-p)$, using Propositions~\ref{prop:vertical}
+and \ref{prop:uniform}. The comparison in Section~\ref{sec:intro} gives
+\eqref{eq:goal}, and the inversion argument there gives
+\eqref{eq:mod}.
+\end{proof}
+
+\section{Formalization in Lean}
+The relevant namespaces below are in \lname{Astra}.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\toprule
+Result & Declaration\\\midrule
+Theorem~\ref{thm:main} & \lname{Translate.two_thirds_power},
+\lname{Translate.bias_interval}\\
+Theorem~\ref{thm:family} &
+\lname{Dyad.Family.no_concentration}, \lname{Dyad.Family.uniform}\\
+Polynomial check & \lname{Dyad.Cert.certificate},
+\lname{Dyad.Cert.check}, \lname{Dyad.Cert.cert_transfer}\\
+Translated intervals & \lname{Dyad.Cert.explicit_translated}\\
+Frequency estimates &
+\lname{Translate.cutoff_of_vertical}, \lname{Translate.shells}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the proof of Lemma~\ref{lem:young} we work on a cyclic group.
+The formal proof instead restricts to representatives and compares
+the periodic convolution with a bounded number of translates, using
+iterated Cauchy--Schwarz. The resulting fixed factors disappear at
+the level of exponential rates. Section~\ref{sec:transfer} gives a
+second arithmetic check of the same transfer inequality used in Lean.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#thirds}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the residue class bound in Section~\ref{sec:dyad}, the polynomial
+certificate in Section~\ref{sec:transfer} and the summability argument in
+Section~\ref{sec:sum}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{Ban}
+R.~Banthia, \href{https://github.com/anotb/bernoulli-two-thirds}{The Bernoulli convolution at two thirds has a square-integrable density}, preprint and Lean formalization, 12 December 2026. \href{https://delphi.science/r/palomar/PALOMAR-2026-12-14-000027}{Palomar Registry}.
+
+\bibitem{KK}
+S.~Kittle and C.~Kogler, On $L^p$ density of
+self-similar measures and Bernoulli convolutions, \arx{2611.17277}.
+
+\bibitem{criteria}
+\emph{Entropy criteria for densities of random series with algebraic contraction}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/criteria.pdf}{companion preprint}, 2026.
+
+\bibitem{arithmetic}
+\emph{Fourier decay of algebraic Bernoulli convolutions}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/fourier.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

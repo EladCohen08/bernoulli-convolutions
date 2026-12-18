@@ -1,0 +1,20 @@
+Title
+Entropy criteria for densities of random series with algebraic contraction
+
+Abstract
+Let $X=\sum_{j\ge0}\lambda^j D_j$, where the $D_j$ are independent copies of a finitely supported real random variable. Suppose that $\beta=1/|\lambda|>1$ is algebraic and is neither Pisot nor Salem. We prove that the law of $X$ is absolutely continuous if and only if the Shannon entropy rate of its partial sums exceeds $\log\beta$. It has a square-integrable density if and only if the collision entropy rate exceeds the same threshold. In both tests equality is excluded. The entropies are computed after combining the probabilities of equal sums. The digit positions may be arbitrary real numbers. For any real contraction we show that a density in $L^q$ for finite $q\ge1$ belongs to $L^r$ for some $r>q$.
+
+MSC 2020
+28A80, 42A38; 60G50, 11K16
+
+Keywords
+Bernoulli convolutions, absolute continuity, collision entropy, exact overlaps
+
+Comments
+21 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.CA
+
+Possible cross-lists for author review
+math.PR, math.DS

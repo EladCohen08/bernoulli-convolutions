@@ -1,0 +1,1205 @@
+2026-12-18T02:48:34+00:00 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-18T02:48:34+00:00 Pinned dependency mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+2026-12-18T02:48:34+00:00 Pinned dependency plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+2026-12-18T02:48:34+00:00 Pinned dependency LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+2026-12-18T02:48:34+00:00 Pinned dependency importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+2026-12-18T02:48:34+00:00 Pinned dependency proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+2026-12-18T02:48:34+00:00 Pinned dependency aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+2026-12-18T02:48:34+00:00 Pinned dependency Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+2026-12-18T02:48:34+00:00 Pinned dependency batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+2026-12-18T02:48:34+00:00 Pinned dependency Cli 50810f72af7618bee62fe9800dc26e806c188703
+2026-12-18T02:48:34+00:00 leanexport SHA-256 8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5
+2026-12-18T02:48:34+00:00 nanoda_bin SHA-256 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8
+2026-12-18T02:48:35+00:00 con-ron SHA-256 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef
+2026-12-18T02:48:35+00:00 Exporting all project theorem targets and dependencies for d4ccd1c9393e2e7746c90bb053285d92eaec951f8a00041f077f5ef767f95b5b
+Target Astra.RandomSeries.absolute_continuity
+Target Astra.RandomSeries.singularity
+Target Astra.RandomSeries.square_integrability
+Target Astra.RandomSeries.beyond_two
+Target Astra.Overlap.classification
+Target Astra.RandomSeries.improve
+Target Astra.RandomSeries.moment_necessary
+Target Astra.Regularity.higher_of_entropy
+Target Astra.Regularity.continuous_of_entropy
+Target Astra.Spacing.entropy_drop
+Target Astra.Spacing.close_apart
+Target Astra.Square.square_and_log
+Target Astra.Regularity.fourier_moments
+Target Astra.Orders.full_dimension_rough
+Target Astra.Orders.square_boundary
+Target Astra.Renyi.binary_141
+Target Astra.Regularity.sixth_two_thirds
+Target Astra.Regularity.third_three_fifths
+Target Astra.sahlsten
+Target Astra.non_salem_classification
+Target Astra.Fourier.AlgBase.many
+Target Astra.Sparse.sparse_curve
+Target Astra.pisot_nondecay
+Target Astra.rapid_dyadic
+Target Astra.mahler_gap
+Target Astra.Fourier.fast_of_many
+Target Astra.Fourier.common_factor
+Target Astra.Fourier.liftGoal
+Target Astra.Fourier.sparseCore_of_goals
+Target Astra.RandomSeries.spectrum
+Target Astra.RandomSeries.uniform_estimate
+Target Astra.RandomSeries.concentration
+Target Astra.RandomSeries.exact_dimension
+Target Astra.Orders.Slope.young
+Target Astra.Free.Test.check
+Target Astra.Free.exact_rate
+Target Astra.Low.exact_rate
+Target Astra.RandomSeries.low_strict
+Target Astra.RandomSeries.axis_spectrum
+Target Astra.RandomSeries.axis_exact
+Target Astra.RandomSeries.axis_concentration
+Target Astra.Translate.two_thirds_power
+Target Astra.Translate.bias_interval
+Target Astra.Dyad.Family.no_concentration
+Target Astra.Dyad.Family.uniform
+Target Astra.Dyad.Cert.certificate
+Target Astra.Dyad.Cert.check
+Target Astra.Dyad.Cert.cert_transfer
+Target Astra.Dyad.Cert.explicit_translated
+Target Astra.Translate.cutoff_of_vertical
+Target Astra.Translate.shells
+Target Astra.Fibres.beta_counts
+Target Astra.Fibres.beta_gain
+Target Astra.Fibres.beta_distinct
+Target Astra.Fibres.pressures
+Target Astra.Fibres.signed_pressures
+Target Astra.RandomSeries.length_dimension
+Target Astra.Fibres.growth_one
+Target Astra.Fibres.boundary
+Target Astra.Fibres.count_full
+Target Astra.Fibres.word_iff
+Target Astra.Fibres.miss
+Target Astra.Fibres.many
+Target Astra.Fibres.heavy_lower
+Target Astra.Fibres.multiplicity_bound
+Target Astra.Many.persistent
+Target Astra.Fibres.interval_surplus
+Target Astra.Fibres.signed_surplus
+Target Astra.Fibres.three_halves
+Target Astra.Fibres.TestCase.two_rates
+Target Astra.Scenery.biased_length
+Target Astra.Scenery.five_sixths
+Target Astra.Scenery.strict_window
+Target Astra.RandomSeries.subcritical_spectrum
+Target Astra.RandomSeries.spectrum_or_interior
+Target Astra.RandomSeries.at_most_one_exception
+Target Astra.RandomSeries.empty_below_minimum
+Target Astra.RandomSeries.minimum_level
+Target Astra.RandomSeries.support_level
+Target Astra.RandomSeries.full_size_level
+Target Astra.RandomSeries.support_dimension
+Target Astra.RandomSeries.level_witness
+Target Astra.RandomSeries.level_upper
+Target Astra.Stationary.pointwise
+Target Astra.Stationary.mean
+Target Astra.Stationary.ergodic
+Target Astra.Stationary.rate_infimum
+Target Astra.Stationary.moments
+Target Astra.Stationary.peaks
+Target Astra.Stationary.finite_estimate
+Target Astra.Stationary.Code.information_limit
+2026-12-18T02:59:32+00:00 Export 888828670 bytes, SHA-256 3a47417e0ac53cb4a32665d295a32fde1a5d54f8ccaf06c05066c2b48275873f
+6791 project records under 6781 distinct theorem names.
+Target list SHA-256 b12058eeff0bfb5532e6b8f5c90d97a4ffa17a6160e7533fad0cd9bd2e16cc9c
+Lean version 4.36.0
+Export format 3.1.0
+Export SHA-256 3a47417e0ac53cb4a32665d295a32fde1a5d54f8ccaf06c05066c2b48275873f
+Found 6781 targets with proof values among 72511 theorem records.
+Axiom records Classical.choice, Quot.sound, propext
+2026-12-18T02:59:43+00:00 Checking export with nanoda_bin
+theorem Astra.RandomSeries.absolute_continuity :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.1800786579._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.1800786579._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.1800786579._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.1800786579._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  Iff
+    (MeasureTheory.Measure.AbsolutelyContinuous (Astra.RandomSeries.distribution p d l)
+      MeasureTheory.MeasureSpace.volume) (LT.lt (Real.log β) (Astra.RandomSeries.profile p d l (OfNat.ofNat 1))) :=
+  _
+
+theorem Astra.RandomSeries.singularity :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.1958475994._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.1958475994._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.1958475994._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.1958475994._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  Iff (MeasureTheory.Measure.MutuallySingular (Astra.RandomSeries.distribution p d l) MeasureTheory.MeasureSpace.volume)
+    (LE.le (Astra.RandomSeries.profile p d l (OfNat.ofNat 1)) (Real.log β)) :=
+  _
+
+theorem Astra.RandomSeries.square_integrability :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.258403324._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.258403324._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.258403324._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.258403324._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  Iff (Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) (OfNat.ofNat 2))
+    (LT.lt (Real.log β) (Astra.RandomSeries.profile p d l (OfNat.ofNat 2))) :=
+  _
+
+theorem Astra.RandomSeries.beyond_two :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.637813465._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.637813465._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.637813465._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.637813465._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  Iff
+    (Exists
+      (fun (r : Real) =>
+      And (LT.lt (OfNat.ofNat 2) r) (Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) r)))
+    (LT.lt (Real.log β) (Astra.RandomSeries.profile p d l (OfNat.ofNat 2))) :=
+  _
+
+theorem Astra.Overlap.classification :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 1) a → LT.lt a (OfNat.ofNat 2) → IsAlgebraic Rat a → Not (Astra.IsSalem a) → (forall {p :
+      Real} (hp : LT.lt (OfNat.ofNat 0) p) (hq : LT.lt p (OfNat.ofNat 1)),
+  And
+    (Iff
+      (MeasureTheory.Measure.AbsolutelyContinuous (Astra.Overlap.distribution (Inv.inv a) p _ _)
+        MeasureTheory.MeasureSpace.volume) (LT.lt (Real.log a) (Astra.Overlap.h (Inv.inv a) p)))
+    (Iff
+      (MeasureTheory.Measure.MutuallySingular (Astra.Overlap.distribution (Inv.inv a) p _ _)
+        MeasureTheory.MeasureSpace.volume) (LE.le (Astra.Overlap.h (Inv.inv a) p) (Real.log a)))) :=
+  _
+
+theorem Astra.RandomSeries.improve :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.3672584841._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.3672584841._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.3672584841._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.3672584841._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → (forall {q : Real},
+  LE.le (OfNat.ofNat 1) q → Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) q → Exists
+    (fun (r : Real) => And (LT.lt q r) (Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) r))) :=
+  _
+
+theorem Astra.RandomSeries.moment_necessary :
+  forall {α : Type 0} [inst._@.Renyi.YPublic.3506686475._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.YPublic.3506686475._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.YPublic.3506686475._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.YPublic.3506686475._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  (forall {q : Real},
+  LT.lt (OfNat.ofNat 1) q → Astra.Renyi.HasDensityIn (Astra.RandomSeries.distribution p d l) q → LT.lt (Real.log β)
+    (Astra.RandomSeries.profile p d l (ENNReal.ofReal q))) :=
+  _
+
+theorem Astra.Regularity.higher_of_entropy :
+  forall {q : Real} {α : Type 0} [inst._@.Renyi.CHigher.3630664437._hygCtx._hyg.16 : Fintype α]
+    [inst._@.Renyi.CHigher.3630664437._hygCtx._hyg.19 : MeasurableSpace α]
+    [inst._@.Renyi.CHigher.3630664437._hygCtx._hyg.22 : MeasurableSingletonClass α] (A : Astra.Many.Alphabet α)
+    {β : Real},
+  LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not (Astra.IsSalem β) → LE.le
+      (OfNat.ofNat 2) q →
+  LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HSub.hSub q (OfNat.ofNat 1))) (Real.log β))
+      (HMul.hMul q (Astra.Renyi.h A (Inv.inv β) (OfNat.ofNat 2))) →
+  Astra.Renyi.HasDensityIn (Astra.Many.law A (Inv.inv β)) q :=
+  _
+
+theorem Astra.Regularity.continuous_of_entropy :
+  forall {α : Type 0} [inst._@.Renyi.CWhole.2015683251._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.CWhole.2015683251._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.CWhole.2015683251._hygCtx._hyg.9 : MeasurableSingletonClass α] (A : Astra.Many.Alphabet α)
+    {β : Real},
+  LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not (Astra.IsSalem β) → LT.lt
+      (HMul.hMul (OfNat.ofNat 2) (Real.log β)) (Astra.Renyi.h A (Inv.inv β) (OfNat.ofNat 2)) →
+  And (Astra.Regularity.RapidFourier (Astra.Many.law A (Inv.inv β)))
+    (Astra.Regularity.RapidDensity (Astra.Many.law A (Inv.inv β))) :=
+  _
+
+theorem Astra.Spacing.entropy_drop :
+  forall {α : Type 0} [inst._@.Renyi.WDrop.3476894267._hygCtx._hyg.3 : Fintype α] {A : Astra.Many.Alphabet α}
+    {β ρ : Real} {F : Polynomial Int},
+  Astra.Spacing.Gap A β ρ → LT.lt (OfNat.ofNat 0) ρ → Astra.Fourier.AlgBase β F → LT.lt
+    (Astra.Many.rate A (Inv.inv β)) (Real.log β) :=
+  _
+
+theorem Astra.Spacing.close_apart :
+  forall {α : Type 0} [inst._@.Renyi.WNever.2214791303._hygCtx._hyg.3 : Fintype α] {β δ : Real}
+    {A : Astra.Many.Alphabet α},
+  (forall (ρ : Real), LT.lt (OfNat.ofNat 0) ρ → Not (Astra.Spacing.Gap A β ρ)) → LT.lt (OfNat.ofNat 1) β →
+  IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not (Astra.IsSalem β) → LT.lt (OfNat.ofNat 0) δ → Exists
+    (fun (m : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) m)
+      (Exists
+        (fun (x : Astra.Many.Word α m) =>
+        Exists
+          (fun (y : Astra.Many.Word α m) =>
+          And
+            (LT.lt
+              (abs
+                (HMul.hMul (HPow.hPow β m)
+                  (HSub.hSub (Astra.Many.val A m (Inv.inv β) x) (Astra.Many.val A m (Inv.inv β) y)))) δ)
+            (Astra.Spacing.Apart A (Inv.inv β) x y))))) :=
+  _
+
+theorem Astra.Square.square_and_log :
+  forall {α : Type 0} [inst._@.Renyi.SqReal.2897096481._hygCtx._hyg.3 : Fintype α] (A : Astra.Many.Alphabet α)
+    {β : Real} [inst._@.Renyi.SqReal.2897096481._hygCtx._hyg.14 : MeasurableSpace α]
+    [inst._@.Renyi.SqReal.2897096481._hygCtx._hyg.17 : MeasurableSingletonClass α],
+  LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not (Astra.IsSalem β) → LT.lt
+      (Real.log β) (Astra.Renyi.h A (Inv.inv β) (OfNat.ofNat 2)) →
+  And (Astra.Renyi.HasDensityIn (Astra.Many.law A (Inv.inv β)) (OfNat.ofNat 2))
+    (Astra.Square.LogEnergy (Astra.Many.law A (Inv.inv β))) :=
+  _
+
+theorem Astra.Regularity.fourier_moments :
+  forall {α : Type 0} [inst._@.Renyi.CWeights.3180480719._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.CWeights.3180480719._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.CWeights.3180480719._hygCtx._hyg.9 : MeasurableSingletonClass α] {s : Real}
+    (A : Astra.Many.Alphabet α) {β : Real},
+  LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not (Astra.IsSalem β) → LT.lt
+      (OfNat.ofNat 0) s →
+  LE.le s (OfNat.ofNat 2) → LT.lt (HMul.hMul (OfNat.ofNat 2) (Real.log β))
+      (HMul.hMul s (Astra.Renyi.h A (Inv.inv β) (OfNat.ofNat 2))) →
+  (forall (v : Real),
+  MeasureTheory.Integrable
+    (fun (t : Real) =>
+    HMul.hMul (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (Real.log (HAdd.hAdd (OfNat.ofNat 2) (abs t)))) v)
+      (HPow.hPow (Norm.norm (MeasureTheory.charFun (Astra.Many.law A (Inv.inv β)) t)) s))
+    MeasureTheory.MeasureSpace.volume) :=
+  _
+
+theorem Astra.Orders.full_dimension_rough :
+  forall {q : Real},
+  LT.lt (OfNat.ofNat 1) q → Exists
+    (fun (p : Real) =>
+    And (LT.lt (OfNat.ofNat 0) p)
+      (And (LT.lt p (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+        (And
+          (Astra.Orders.HasLqDimension (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) p) q
+            (OfNat.ofNat 1))
+          (Astra.Renyi.Rough (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) p) q)))) :=
+  _
+
+theorem Astra.Orders.square_boundary :
+  And
+    (Astra.Orders.HasLqDimension
+      (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))
+        (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 6))))
+      (OfNat.ofNat 2) (OfNat.ofNat 1))
+    (Astra.Renyi.Rough
+      (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))
+        (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 6))))
+      (OfNat.ofNat 2)) :=
+  _
+
+theorem Astra.Renyi.binary_141 :
+  Astra.Renyi.Rough
+    (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))
+      (HDiv.hDiv (OfNat.ofNat 141) (OfNat.ofNat 1000))) (HDiv.hDiv (OfNat.ofNat 101) (OfNat.ofNat 100)) :=
+  _
+
+theorem Astra.Regularity.sixth_two_thirds :
+  Astra.Renyi.HasDensityIn
+    (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (OfNat.ofNat 6) :=
+  _
+
+theorem Astra.Regularity.third_three_fifths :
+  Astra.Renyi.HasDensityIn
+    (Astra.Density.bernoulliConv (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 5))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) (OfNat.ofNat 3) :=
+  _
+
+theorem Astra.sahlsten :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 1) a → IsAlgebraic Rat a → Not (Astra.IsSalem a) → Iff
+    (forall (A : Real),
+    LT.lt (OfNat.ofNat 0) A → Filter.Tendsto
+      (fun (t : Real) =>
+      HMul.hMul (HPow.hPow (Real.log (abs t)) A)
+        (Norm.norm (MeasureTheory.charFun (Astra.signLaw a) (HMul.hMul t Real.pi)))) (Filter.comap abs Filter.atTop)
+      (nhds (OfNat.ofNat 0))) (Or (Not (Astra.IsPisot a)) (Eq a (OfNat.ofNat 2))) :=
+  _
+
+theorem Astra.non_salem_classification : Astra.NonSalemClassification := _
+
+theorem Astra.Fourier.AlgBase.many :
+  forall {a : Real} {F : Polynomial Int}, Astra.Fourier.AlgBase a F → Astra.Fourier.ManyDeviations a F :=
+  _
+
+theorem Astra.Sparse.sparse_curve.{u_1} :
+  forall {K : Type u_1} [inst._@.Astra.SparseCurve.1482565795._hygCtx._hyg.3 : Field K]
+    [inst._@.Astra.SparseCurve.1482565795._hygCtx._hyg.21 : CharZero K],
+  Astra.Fourier.SparseCurve K :=
+  _
+
+theorem Astra.pisot_nondecay :
+  forall {p : Polynomial Int} {a : Real},
+  LT.lt (OfNat.ofNat 1) a → Membership.mem (Polynomial.aroots p Complex) (Complex.ofReal a) → Astra.Inside p a →
+  Ne a (OfNat.ofNat 2) → Exists
+    (fun (L : Real) =>
+    And (LT.lt (OfNat.ofNat 0) L)
+      (Filter.Tendsto (fun (n : Nat) => Astra.amplitude a (HPow.hPow a n)) Filter.atTop (nhds L))) :=
+  _
+
+theorem Astra.rapid_dyadic : Astra.RapidLog (Astra.amplitude (OfNat.ofNat 2)) := _
+
+theorem Astra.mahler_gap :
+  forall {p : Polynomial Int} {a : Real},
+  LT.lt (OfNat.ofNat 1) a → LT.lt (OfNat.ofNat 0) (Polynomial.leadingCoeff p) → Membership.mem
+      (Polynomial.aroots p Complex) (Complex.ofReal a) →
+  Not (Astra.Inside p a) → Not (Astra.Boundary p a) → LT.lt a
+    (Polynomial.mahlerMeasure (Polynomial.map (Int.castRingHom Complex) p)) :=
+  _
+
+theorem Astra.Fourier.fast_of_many :
+  forall {a : Real} {F : Polynomial Int},
+  Astra.Fourier.AlgBase a F → Astra.Fourier.ManyDeviations a F → Astra.FastDecay a :=
+  _
+
+theorem Astra.Fourier.common_factor.{u_1} :
+  forall {K : Type u_1} [inst._@.Astra.CommonFactor.2280441174._hygCtx._hyg.3 : Field K]
+    [inst._@.Astra.CommonFactor.2280441174._hygCtx._hyg.6 : NumberField K],
+  Astra.Fourier.FactorGoal K :=
+  _
+
+theorem Astra.Fourier.liftGoal.{u_1} :
+  forall {K : Type u_1} [inst._@.Astra.Lifting.3165908152._hygCtx._hyg.3 : Field K]
+    [inst._@.Astra.Lifting.3165908152._hygCtx._hyg.6 : NumberField K],
+  Astra.Fourier.LiftGoal K :=
+  _
+
+theorem Astra.Fourier.sparseCore_of_goals.{u_1} :
+  forall {K : Type u_1} [inst._@.Astra.CombineAuxA.393319745._hygCtx._hyg.3 : Field K]
+    [inst._@.Astra.CombineAuxA.393319745._hygCtx._hyg.6 : NumberField K] (a : K) (w : NumberField.InfinitePlace K),
+  LT.lt (OfNat.ofNat 1) (DFunLike.coe w a) → LT.lt (Real.log (DFunLike.coe w a)) (Astra.Fourier.logM a) →
+  (forall (κ : Real),
+  LE.le (OfNat.ofNat 0) κ → (forall (d0 : Nat),
+  Astra.Fourier.SparseCurve K → Astra.Fourier.LiftGoal K → Astra.Fourier.FactorGoal K → Astra.Fourier.SparseCore a
+    w κ d0)) :=
+  _
+
+theorem Astra.RandomSeries.spectrum :
+  forall {α : Type 0} [inst._@.Renyi.FullSpectrum.2872882974._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FullSpectrum.2872882974._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FullSpectrum.2872882974._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.FullSpectrum.2872882974._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Astra.RandomSeries.SpectrumFormula p d l :=
+  _
+
+theorem Astra.RandomSeries.uniform_estimate :
+  forall {α : Type 0} [inst._@.Renyi.FiniteSpectrum.1176201698._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiniteSpectrum.1176201698._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiniteSpectrum.1176201698._hygCtx._hyg.9 : MeasurableSingletonClass α] {l : Real}
+    (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.FiniteSpectrum.1176201698._hygCtx._hyg.27 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real),
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Exists
+    (fun (E : Real) => Exists (fun (s : Nat) => Astra.RandomSeries.SpectrumEstimate p d l E s)) :=
+  _
+
+theorem Astra.RandomSeries.concentration :
+  forall {α : Type 0} [inst._@.Renyi.FullSpectrum.2051886701._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FullSpectrum.2051886701._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FullSpectrum.2051886701._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.FullSpectrum.2051886701._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Astra.RandomSeries.Concentrates
+    (Astra.RandomSeries.distribution p d l)
+    (Min.min (OfNat.ofNat 1)
+      (HDiv.hDiv (Astra.RandomSeries.profile p d l (OfNat.ofNat 1)) (Real.log (Inv.inv (abs l))))) :=
+  _
+
+theorem Astra.RandomSeries.exact_dimension :
+  forall {α : Type 0} [inst._@.Renyi.FullSpectrum.875323257._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FullSpectrum.875323257._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FullSpectrum.875323257._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.FullSpectrum.875323257._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Astra.RandomSeries.ExactDimensional
+    (Astra.RandomSeries.distribution p d l)
+    (Min.min (OfNat.ofNat 1)
+      (HDiv.hDiv (Astra.RandomSeries.profile p d l (OfNat.ofNat 1)) (Real.log (Inv.inv (abs l))))) :=
+  _
+
+theorem Astra.Orders.Slope.young :
+  forall {α : Type 0} [inst._@.Renyi.OYoung.1233249673._hygCtx._hyg.4 : Fintype α] {β q δ a : Real}
+    {A : Astra.Many.Alphabet α},
+  Astra.Orders.Slope A β q a → LT.lt (OfNat.ofNat 1) β → LT.lt (OfNat.ofNat 1) q → LT.lt a
+      (HMul.hMul (HSub.hSub q (OfNat.ofNat 1)) (Real.log β)) →
+  LT.lt (OfNat.ofNat 0) δ → Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (L : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) c)
+        (And (LT.lt (OfNat.ofNat 0) L)
+          (Filter.Eventually
+            (fun (k : Nat) => Astra.Orders.Young A β q δ c (HMul.hMul L (HAdd.hAdd k (OfNat.ofNat 1))))
+            Filter.atTop)))) :=
+  _
+
+theorem Astra.Free.Test.check :
+  forall {α Γ : Type 0} [inst._@.Renyi.FTest.3928860316._hygCtx._hyg.4 : Fintype α] {A : Astra.Many.Alphabet α}
+    {n M J : Nat} {β δ : Real} (S : Astra.Free.Test A β δ)
+    [inst._@.Renyi.FTest.3928860316._hygCtx._hyg.31 : Fintype Γ] {R : Astra.Square.Law Γ},
+  Astra.Square.Law.Full R → (forall (f : Γ → Astra.Many.Word α n),
+  LE.le n M → LE.le M J → Astra.Free.Resolved β (Astra.Orders.block A β n) J → LE.le
+      (HAdd.hAdd (Real.log (OfNat.ofNat 41)) (HMul.hMul (Nat.cast (HSub.hSub M n)) (Real.log β)))
+      (HMul.hMul δ (Nat.cast n)) →
+  LE.le
+      (Finset.sum (Finset.Ico M J)
+        (fun (j : Nat) =>
+        HPow.hPow (Astra.Square.Law.pr R (fun (y : Γ) => Astra.Free.Test.occ S j (f y))) (OfNat.ofNat 2)))
+      (HMul.hMul (Astra.Free.Plan.ε (Astra.Free.Test.T S)) (Nat.cast n)) →
+  LE.le
+    (Astra.Square.Law.CI R (Function.comp (Astra.Orders.bin A β n) f) (Function.comp (Astra.Orders.block A β n) f))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 3) δ) (Nat.cast n))) :=
+  _
+
+theorem Astra.Free.exact_rate :
+  forall {α : Type 0} [inst._@.Renyi.FRate.2515223612._hygCtx._hyg.3 : Fintype α] {β q : Real}
+    (A : Astra.Many.Alphabet α),
+  LT.lt (OfNat.ofNat 1) β → LT.lt (OfNat.ofNat 1) q → Filter.Tendsto
+    (fun (n : Nat) => HDiv.hDiv (Neg.neg (Real.log (Astra.Orders.coarse A β q n))) (Nat.cast n)) Filter.atTop
+    (nhds (HMul.hMul (HSub.hSub q (OfNat.ofNat 1)) (Min.min (Real.log β) (Astra.Renyi.h A (Inv.inv β) q)))) :=
+  _
+
+theorem Astra.Low.exact_rate :
+  forall {α : Type 0} [inst._@.Renyi.LRate.2515223612._hygCtx._hyg.3 : Fintype α] (A : Astra.Many.Alphabet α)
+    {β q : Real},
+  LT.lt (OfNat.ofNat 1) β → LE.le (OfNat.ofNat 0) q → LE.le q (OfNat.ofNat 1) → Filter.Tendsto
+    (fun (n : Nat) => HDiv.hDiv (Real.log (Astra.Orders.coarse A β q n)) (Nat.cast n)) Filter.atTop
+    (nhds (Astra.Low.pressure A β q)) :=
+  _
+
+theorem Astra.RandomSeries.low_strict :
+  forall {α : Type 0} [inst._@.Renyi.RVStrict.3929374680._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.RVStrict.3929374680._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.RVStrict.3929374680._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.RVStrict.3929374680._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l q : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) q → LT.lt q (OfNat.ofNat 1) → Iff
+    (LT.lt
+      (Astra.RandomSeries.transform (Astra.RandomSeries.profile p d l) (Real.log (Inv.inv (abs l))) (ENNReal.ofReal q))
+      (OfNat.ofNat 1)) (LT.lt (Astra.RandomSeries.profile p d l (OfNat.ofNat 1)) (Real.log (Inv.inv (abs l)))) :=
+  _
+
+theorem Astra.RandomSeries.axis_spectrum :
+  forall {α : Type 0} [inst._@.Renyi.PlaneFull.1515649342._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.PlaneFull.1515649342._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.PlaneFull.1515649342._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.PlaneFull.1515649342._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {ρ : Real} (a : Complex) {b : Complex},
+  Ne b (OfNat.ofNat 0) → Ne ρ (OfNat.ofNat 0) → LT.lt (HPow.hPow ρ (OfNat.ofNat 2)) (OfNat.ofNat 1) →
+  Astra.RandomSeries.AxisFormula p d ρ a b :=
+  _
+
+theorem Astra.RandomSeries.axis_exact :
+  forall {α : Type 0} [inst._@.Renyi.PlaneFull.779047324._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.PlaneFull.779047324._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.PlaneFull.779047324._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.PlaneFull.779047324._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {ρ : Real} (a : Complex) {b : Complex},
+  Ne b (OfNat.ofNat 0) → Ne ρ (OfNat.ofNat 0) → LT.lt (HPow.hPow ρ (OfNat.ofNat 2)) (OfNat.ofNat 1) →
+  Astra.RandomSeries.ExactDimensional
+    (Astra.RandomSeries.complexLaw p (fun (i : α) => HAdd.hAdd a (HMul.hMul b (Complex.ofReal (d i))))
+      (HMul.hMul (Complex.ofReal ρ) Complex.I))
+    (HMul.hMul (OfNat.ofNat 2)
+      (Min.min (OfNat.ofNat 1)
+        (HDiv.hDiv (Astra.RandomSeries.profile p d (Neg.neg (HPow.hPow ρ (OfNat.ofNat 2))) (OfNat.ofNat 1))
+          (Real.log (Inv.inv (HPow.hPow ρ (OfNat.ofNat 2))))))) :=
+  _
+
+theorem Astra.RandomSeries.axis_concentration :
+  forall {α : Type 0} [inst._@.Renyi.PlaneFull.3066572812._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.PlaneFull.3066572812._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.PlaneFull.3066572812._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.PlaneFull.3066572812._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {ρ : Real} (a : Complex) {b : Complex},
+  Ne b (OfNat.ofNat 0) → Ne ρ (OfNat.ofNat 0) → LT.lt (HPow.hPow ρ (OfNat.ofNat 2)) (OfNat.ofNat 1) →
+  Astra.RandomSeries.Concentrates
+    (Astra.RandomSeries.complexLaw p (fun (i : α) => HAdd.hAdd a (HMul.hMul b (Complex.ofReal (d i))))
+      (HMul.hMul (Complex.ofReal ρ) Complex.I))
+    (HMul.hMul (OfNat.ofNat 2)
+      (Min.min (OfNat.ofNat 1)
+        (HDiv.hDiv (Astra.RandomSeries.profile p d (Neg.neg (HPow.hPow ρ (OfNat.ofNat 2))) (OfNat.ofNat 1))
+          (Real.log (Inv.inv (HPow.hPow ρ (OfNat.ofNat 2))))))) :=
+  _
+
+theorem Astra.Translate.two_thirds_power :
+  forall {s p l : Real},
+  Eq (abs l) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) → LT.lt (OfNat.ofNat 0) s → LE.le s (OfNat.ofNat 1) →
+  LT.lt (HDiv.hDiv (OfNat.ofNat 96158) (OfNat.ofNat 100000))
+      (HMul.hMul s (HMul.hMul (HMul.hMul (OfNat.ofNat 4) p) (HSub.hSub (OfNat.ofNat 1) p))) →
+  Astra.Translate.Strong l p s :=
+  _
+
+theorem Astra.Translate.bias_interval :
+  forall {p l : Real},
+  Eq (abs l) (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) → LE.le
+      (abs (HSub.hSub p (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))) (HDiv.hDiv (OfNat.ofNat 49) (OfNat.ofNat 500)) →
+  And (Astra.Regularity.RapidFourier (Astra.Density.bernoulliConv l p))
+    (And (Astra.Regularity.RapidDensity (Astra.Density.bernoulliConv l p))
+      (Exists
+        (fun (s : Real) =>
+        And (LT.lt (OfNat.ofNat 0) s)
+          (And (LT.lt s (OfNat.ofNat 1))
+            (forall (b : Real),
+            MeasureTheory.Integrable
+              (fun (t : Real) =>
+              HMul.hMul (HPow.hPow (HAdd.hAdd (OfNat.ofNat 1) (Real.log (HAdd.hAdd (OfNat.ofNat 2) (abs t)))) b)
+                (HPow.hPow (Norm.norm (MeasureTheory.charFun (Astra.Density.bernoulliConv l p) t)) s))
+              MeasureTheory.MeasureSpace.volume))))) :=
+  _
+
+theorem Astra.Dyad.Family.no_concentration (W : Astra.Dyad.Family) :
+  forall {η ε : Real},
+  Astra.Dyad.Family.Sparse W η → LT.lt (OfNat.ofNat 0) η → LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) => forall (r : Int), LE.le (Astra.Dyad.Family.mass W n r) (Real.exp (HMul.hMul ε (Nat.cast n))))
+    Filter.atTop :=
+  _
+
+theorem Astra.Dyad.Family.uniform (W : Astra.Dyad.Family) :
+  forall {η ε : Real},
+  Astra.Dyad.Family.Sparse W η → LT.lt (OfNat.ofNat 0) η → LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (n : Nat) (r : Int),
+      LE.le (Astra.Dyad.Family.mass W n r) (HMul.hMul C (Real.exp (HMul.hMul ε (Nat.cast n)))))) :=
+  _
+
+theorem Astra.Dyad.Cert.certificate (x : Real) :
+  Eq
+    (HSub.hSub
+      (HMul.hMul (HMul.hMul (HPow.hPow (OfNat.ofNat 199999) (OfNat.ofNat 2)) (OfNat.ofNat 100000))
+        (HPow.hPow (Astra.Dyad.Cert.q x) (OfNat.ofNat 2)))
+      (HMul.hMul
+        (HMul.hMul (HAdd.hAdd (OfNat.ofNat 51921) (HMul.hMul (OfNat.ofNat 48079) x))
+          (HPow.hPow (OfNat.ofNat 100000) (OfNat.ofNat 2))) (HPow.hPow (Astra.Dyad.Cert.h x) (OfNat.ofNat 2))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HPow.hPow (Astra.Dyad.Cert.a x) (OfNat.ofNat 2))
+        (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HPow.hPow x (OfNat.ofNat 2)))
+          (HPow.hPow (Astra.Dyad.Cert.b x) (OfNat.ofNat 2)))) (Astra.Dyad.Cert.rem x)) :=
+  _
+
+theorem Astra.Dyad.Cert.check :
+  forall {x : Real},
+  LE.le (abs x) (OfNat.ofNat 1) → LT.lt
+    (HMul.hMul
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 51921) (HMul.hMul (OfNat.ofNat 48079) x))
+        (HPow.hPow (OfNat.ofNat 100000) (OfNat.ofNat 2))) (HPow.hPow (Astra.Dyad.Cert.h x) (OfNat.ofNat 2)))
+    (HMul.hMul (HMul.hMul (HPow.hPow (OfNat.ofNat 199999) (OfNat.ofNat 2)) (OfNat.ofNat 100000))
+      (HPow.hPow (Astra.Dyad.Cert.q x) (OfNat.ofNat 2))) :=
+  _
+
+theorem Astra.Dyad.Cert.cert_transfer :
+  Astra.Dyad.Path.Transfer (Astra.Dyad.Path.fee Astra.Dyad.Cert.u)
+    (fun (z : Real) => Astra.Dyad.Cert.q (Astra.Dyad.Cert.coord z))
+    (fun (z : Real) => Astra.Dyad.Cert.h (Astra.Dyad.Cert.coord z))
+    (HDiv.hDiv (OfNat.ofNat 199999) (OfNat.ofNat 100000)) :=
+  _
+
+theorem Astra.Dyad.Cert.explicit_translated :
+  Astra.Dyad.Translated (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Astra.Dyad.Path.fee Astra.Dyad.Cert.u) :=
+  _
+
+theorem Astra.Translate.cutoff_of_vertical :
+  forall {β A k C D q : Real},
+  LT.lt (OfNat.ofNat 1) β → Astra.Square.Controls k C → LT.lt (OfNat.ofNat 0) D → Eq (k (OfNat.ofNat 0))
+      (OfNat.ofNat 0) →
+  Astra.Square.AddCost k D → Astra.Square.RapidWindows β k → LT.lt (OfNat.ofNat 0) q → LT.lt q
+      (OfNat.ofNat 1) →
+  Astra.Translate.Vertical β k q → Astra.Square.Tidy β k A → Astra.Translate.Cutoff β k A :=
+  _
+
+theorem Astra.Translate.shells :
+  forall {β A L q : Real} {k l : Real → Real} {C D : Real},
+  LT.lt (OfNat.ofNat 1) β → LE.le (OfNat.ofNat 2) (HPow.hPow β (OfNat.ofNat 2)) → Astra.Square.Controls k C →
+  LT.lt (OfNat.ofNat 0) D → Eq (k (OfNat.ofNat 0)) (OfNat.ofNat 0) → Astra.Square.AddCost k D →
+  Astra.Square.RapidWindows β k → Astra.Square.Diverges β k → Astra.Square.Tidy β k A → Function.Even k →
+  Astra.Translate.Align β k A → LT.lt (OfNat.ofNat 0) q → LT.lt q (OfNat.ofNat 1) → Astra.Square.Gentle β l
+      L →
+  LE.le (OfNat.ofNat 0) L → (forall (x : Real), LE.le (l x) (HMul.hMul q (k x))) → Astra.Dyad.Translated β l →
+  Astra.Square.SummableShells β k :=
+  _
+
+theorem Astra.Fibres.beta_counts :
+  forall {β : Real},
+  LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  And (LT.lt (OfNat.ofNat 0) (HSub.hSub (Astra.Fibres.imageEntropy β) (Real.log β)))
+    (And (LE.le (HSub.hSub (Astra.Fibres.imageEntropy β) (Real.log β)) (Astra.Fibres.expansionRate β))
+      (And (LE.le (Astra.Fibres.expansionRate β) (Real.log (HDiv.hDiv (OfNat.ofNat 2) β)))
+        (And
+          (Iff (Eq (Astra.Fibres.expansionRate β) (Real.log (HDiv.hDiv (OfNat.ofNat 2) β)))
+            (LE.le (Real.log β) (Astra.Fibres.fairEntropy β)))
+          (Filter.Eventually
+            (fun (x : Real) =>
+            And
+              (Filter.Tendsto
+                (fun (n : Nat) =>
+                HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaSums β n x)))) (Nat.cast n)) Filter.atTop
+                (nhds (HSub.hSub (Astra.Fibres.imageEntropy β) (Real.log β))))
+              (Filter.Tendsto
+                (fun (n : Nat) =>
+                HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaWords β n x)))) (Nat.cast n)) Filter.atTop
+                (nhds (Astra.Fibres.expansionRate β))))
+            (MeasureTheory.ae
+              (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+                (Set.Icc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub β (OfNat.ofNat 1)))))))))) :=
+  _
+
+theorem Astra.Fibres.beta_gain :
+  forall {β : Real},
+  LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  Iff (LT.lt (HSub.hSub (Astra.Fibres.imageEntropy β) (Real.log β)) (Astra.Fibres.expansionRate β))
+    (Not (Astra.Density.NoOverlap (Inv.inv β))) :=
+  _
+
+theorem Astra.Fibres.beta_distinct :
+  forall {β : Real},
+  LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Astra.Density.NoOverlap
+      (Inv.inv β) →
+  Filter.Eventually
+    (fun (x : Real) =>
+    Filter.Tendsto
+      (fun (n : Nat) => HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaWords β n x)))) (Nat.cast n))
+      Filter.atTop (nhds (Real.log (HDiv.hDiv (OfNat.ofNat 2) β))))
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (Set.Icc (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub β (OfNat.ofNat 1)))))) :=
+  _
+
+theorem Astra.Fibres.pressures :
+  forall {α : Type 0} [inst._@.Renyi.FiNames.3258127790._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiNames.3258127790._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiNames.3258127790._hygCtx._hyg.9 : MeasurableSingletonClass α] (A : Astra.Many.Alphabet α)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  LT.lt (Real.log β) (Astra.Low.rates A l (OfNat.ofNat 0)) → And
+    (LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe MeasureTheory.MeasureSpace.volume (MeasureTheory.Measure.support (Astra.Many.law A l))))
+    (Filter.Eventually
+      (fun (x : Real) =>
+      And
+        (forall (q : Real),
+        LE.le (OfNat.ofNat 0) q → Filter.Tendsto (Astra.Fibres.exponent A l q x) Filter.atTop
+          (nhds (Astra.Fibres.growth A l (Real.log β) q)))
+        (forall (q : Real),
+        Filter.Tendsto (Astra.Fibres.wordExponent A l q x) Filter.atTop
+          (nhds (Astra.Fibres.wordGrowth A l (Real.log β) q))))
+      (MeasureTheory.ae
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+          (MeasureTheory.Measure.support (Astra.Many.law A l))))) :=
+  _
+
+theorem Astra.Fibres.signed_pressures :
+  forall {α : Type 0} [inst._@.Renyi.FiExamples.3292593921._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiExamples.3292593921._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiExamples.3292593921._hygCtx._hyg.9 : MeasurableSingletonClass α] {l β : Real}
+    (A : Astra.Many.Alphabet α),
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Not
+      (Astra.IsPisot β) →
+  Not (Astra.IsSalem β) → And
+    (LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe MeasureTheory.MeasureSpace.volume (MeasureTheory.Measure.support (Astra.Many.law A l))))
+    (Filter.Eventually
+      (fun (x : Real) =>
+      And
+        (forall (q : Real),
+        LE.le (OfNat.ofNat 0) q → Filter.Tendsto (Astra.Fibres.exponent A l q x) Filter.atTop
+          (nhds (Astra.Fibres.growth A l (Real.log β) q)))
+        (forall (q : Real),
+        Filter.Tendsto (Astra.Fibres.wordExponent A l q x) Filter.atTop
+          (nhds (Astra.Fibres.wordGrowth A l (Real.log β) q))))
+      (MeasureTheory.ae
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+          (MeasureTheory.Measure.support (Astra.Many.law A l))))) :=
+  _
+
+theorem Astra.RandomSeries.length_dimension :
+  forall {α : Type 0} [inst._@.Renyi.RVLength.2842952083._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.RVLength.2842952083._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.RVLength.2842952083._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.RVLength.2842952083._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l β : Real},
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  LT.lt (Real.log β) (Astra.RandomSeries.profile p d l (OfNat.ofNat 0)) → And
+    (LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe MeasureTheory.MeasureSpace.volume
+        (MeasureTheory.Measure.support (Astra.RandomSeries.distribution p d l))))
+    (Filter.Eventually
+      (fun (x : Real) =>
+      Membership.mem
+        (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)) x)
+      (MeasureTheory.ae
+        (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+          (MeasureTheory.Measure.support (Astra.RandomSeries.distribution p d l))))) :=
+  _
+
+theorem Astra.Fibres.growth_one :
+  forall {α : Type 0} [inst._@.Renyi.FiOne.4250366774._hygCtx._hyg.3 : Fintype α] {A : Astra.Many.Alphabet α}
+    {l χ : Real},
+  Astra.Multifractal.RegularProfile (Astra.Low.rates A l) χ → LE.le χ (Astra.Low.rates A l (OfNat.ofNat 0)) → Eq
+    (Astra.Fibres.growth A l χ (OfNat.ofNat 1))
+    (HMul.hMul (Neg.neg (Astra.Multifractal.firstSlope (Astra.Multifractal.metricPressure (Astra.Low.rates A l) χ)))
+      χ) :=
+  _
+
+theorem Astra.Fibres.boundary :
+  forall {α : Type 0} [inst._@.Renyi.FiBorder.815271476._hygCtx._hyg.3 : Fintype α] {A : Astra.Many.Alphabet α}
+    {l β : Real} [inst._@.Renyi.FiBorder.815271476._hygCtx._hyg.65 : MeasurableSpace α]
+    [inst._@.Renyi.FiBorder.815271476._hygCtx._hyg.68 : MeasurableSingletonClass α],
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe MeasureTheory.MeasureSpace.volume (MeasureTheory.Measure.support (Astra.Many.law A l))) →
+  And
+    (Iff (Eq (Astra.Low.rates A l (OfNat.ofNat 0)) (Real.log β))
+      (Exists (fun (ρ : Real) => And (LT.lt (OfNat.ofNat 0) ρ) (Astra.Spacing.Gap A β ρ))))
+    (Iff (Eq (Astra.Low.rates A l (OfNat.ofNat 0)) (Real.log β)) (Astra.Fibres.bounded A l)) :=
+  _
+
+theorem Astra.Fibres.count_full :
+  forall {α : Type 0} [inst._@.Renyi.FiBorder.1491781432._hygCtx._hyg.3 : Fintype α] {A : Astra.Many.Alphabet α}
+    {l β : Real} [inst._@.Renyi.FiBorder.1491781432._hygCtx._hyg.65 : MeasurableSpace α]
+    [inst._@.Renyi.FiBorder.1491781432._hygCtx._hyg.68 : MeasurableSingletonClass α],
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  LT.lt (OfNat.ofNat 0)
+      (DFunLike.coe MeasureTheory.MeasureSpace.volume (MeasureTheory.Measure.support (Astra.Many.law A l))) →
+  Filter.Eventually
+    (fun (x : Real) =>
+    Filter.Tendsto
+      (fun (n : Nat) => HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.prefixes A l n x)))) (Nat.cast n))
+      Filter.atTop (nhds (HSub.hSub (Astra.Low.rates A l (OfNat.ofNat 0)) (Real.log β))))
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (MeasureTheory.Measure.support (Astra.Many.law A l)))) :=
+  _
+
+theorem Astra.Fibres.word_iff :
+  forall {α : Type 0} [inst._@.Renyi.FiNames.1810530886._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiNames.1810530886._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiNames.1810530886._hygCtx._hyg.9 : MeasurableSingletonClass α] {A : Astra.Many.Alphabet α}
+    {l : Real} {n : Nat} {x : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → (forall {w : Astra.Many.Word α n},
+  Iff (Membership.mem (Astra.Fibres.words A l n x) w)
+    (Exists
+      (fun («ω» : Nat → α) => And (Eq (Astra.Many.first n «ω») w) (Eq (Astra.Many.series A l «ω») x)))) :=
+  _
+
+theorem Astra.Fibres.miss :
+  forall {α : Type 0} [inst._@.Renyi.FiRank.544976306._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiRank.544976306._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiRank.544976306._hygCtx._hyg.9 : MeasurableSingletonClass α] {l b : Real}
+    (A : Astra.Many.Alphabet α),
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → MeasureTheory.Measure.AbsolutelyContinuous
+      (Astra.Many.law A l) MeasureTheory.MeasureSpace.volume →
+  LT.lt b (HSub.hSub (Astra.Many.rate A l) (Real.log (Inv.inv (abs l)))) → (forall (E : Nat → Real → Set Real),
+  (forall (n : Nat) (v : Real), MeasurableSet (E n v)) → (forall (n : Nat) (x : Real),
+    LE.le
+      (Nat.cast (Finset.card (Finset.filter (fun (v : Real) => Membership.mem (E n v) x) (Astra.Renyi.atoms A l n))))
+      (Real.exp (HMul.hMul b (Nat.cast n)))) →
+  Filter.Eventually
+    (fun («ω» : Nat → α) =>
+    Filter.Eventually
+      (fun (n : Nat) => Not (Membership.mem (E n (Astra.Fibres.read A l n «ω»)) (Astra.Many.series A l «ω»)))
+      Filter.atTop) (MeasureTheory.ae (Astra.Many.seqLaw A))) :=
+  _
+
+theorem Astra.Fibres.many :
+  forall {α : Type 0} [inst._@.Renyi.FiMany.2399437652._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiMany.2399437652._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiMany.2399437652._hygCtx._hyg.9 : MeasurableSingletonClass α] {l b : Real}
+    (A : Astra.Many.Alphabet α),
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → MeasureTheory.Measure.AbsolutelyContinuous
+      (Astra.Many.law A l) MeasureTheory.MeasureSpace.volume →
+  LT.lt b (HSub.hSub (Astra.Many.rate A l) (Real.log (Inv.inv (abs l)))) → (forall (S : Nat → Finset Real),
+  Filter.Eventually
+      (fun («ω» : Nat → α) =>
+      Filter.Eventually (fun (n : Nat) => Membership.mem (S n) (Astra.Fibres.read A l n «ω»)) Filter.atTop)
+      (MeasureTheory.ae (Astra.Many.seqLaw A)) →
+  Filter.Eventually
+    (fun (x : Real) =>
+    Filter.Eventually
+      (fun (n : Nat) =>
+      LT.lt (Real.exp (HMul.hMul b (Nat.cast n)))
+        (Nat.cast
+          (Finset.card
+            (Astra.Fibres.compatible (S n) (MeasureTheory.Measure.support (Astra.Many.law A l)) (HPow.hPow l n) x))))
+      Filter.atTop)
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (MeasureTheory.Measure.support (Astra.Many.law A l))))) :=
+  _
+
+theorem Astra.Fibres.heavy_lower :
+  forall {α : Type 0} [inst._@.Renyi.FiAll.1189939372._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.FiAll.1189939372._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.FiAll.1189939372._hygCtx._hyg.9 : MeasurableSingletonClass α] {l β a b u v : Real}
+    (A : Astra.Many.Alphabet α),
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  (forall (t : Real),
+    LT.lt (OfNat.ofNat 0) t → LE.le b (HAdd.hAdd (Astra.Multifractal.freeEnergy A l t) (HMul.hMul t a))) →
+  LT.lt (Real.log β) b → LT.lt a u → LT.lt v (HSub.hSub b (Real.log β)) → Filter.Eventually
+    (fun (x : Real) =>
+    Filter.Eventually
+      (fun (n : Nat) =>
+      LT.lt (Real.exp (HMul.hMul v (Nat.cast n)))
+        (Nat.cast (Finset.card (Astra.Fibres.heavy A l n (Real.exp (HMul.hMul (Neg.neg u) (Nat.cast n))) x))))
+      Filter.atTop)
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (MeasureTheory.Measure.support (Astra.Many.law A l)))) :=
+  _
+
+theorem Astra.Fibres.multiplicity_bound :
+  forall {α : Type 0} [inst._@.Renyi.FiGain.4285199819._hygCtx._hyg.3 : Fintype α] {l β : Real}
+    (A : Astra.Many.Alphabet α),
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → LT.lt (Real.log β) (Astra.Low.rates A l (OfNat.ofNat 0)) →
+  (forall {s : Real},
+  LE.le s (Real.log β) → LE.le s (Astra.Many.rate (Astra.Fibres.escort A (OfNat.ofNat 0)) l) → LE.le
+    (HMul.hMul (HSub.hSub (Astra.Low.rates A l (OfNat.ofNat 0)) (Real.log β))
+      (HSub.hSub (Real.log (Nat.cast (Fintype.card α))) s))
+    (HMul.hMul (Astra.Fibres.wordRate A l (Real.log β)) (HSub.hSub (Astra.Low.rates A l (OfNat.ofNat 0)) s))) :=
+  _
+
+theorem Astra.Many.persistent :
+  forall {α : Type 0} [inst._@.Many.Classification.764715425._hygCtx._hyg.3 : Fintype α] (A : Astra.Many.Alphabet α)
+    {a : Real},
+  LT.lt (OfNat.ofNat 1) a → LT.lt a (OfNat.ofNat 2) → IsAlgebraic Rat a → Not (Astra.IsPisot a) → Not
+      (Astra.IsSalem a) →
+  Astra.Many.Persistent A (Inv.inv a) :=
+  _
+
+theorem Astra.Fibres.interval_surplus :
+  forall {α : Type 0} [inst._@.Renyi.FiMeet.232797341._hygCtx._hyg.3 : Fintype α] {β : Real}
+    (A : Astra.Many.Alphabet α),
+  LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Not (Astra.IsPisot β) → Not
+      (Astra.IsSalem β) →
+  LT.lt (Real.log β) (Astra.Low.rates A (Inv.inv β) (OfNat.ofNat 0)) :=
+  _
+
+theorem Astra.Fibres.signed_surplus :
+  forall {α : Type 0} [inst._@.Renyi.FiSigned.2201552296._hygCtx._hyg.3 : Fintype α] {l β : Real}
+    (A : Astra.Many.Alphabet α),
+  Eq (abs l) (Inv.inv β) → LT.lt (OfNat.ofNat 1) β → LT.lt β (OfNat.ofNat 2) → IsAlgebraic Rat β → Not
+      (Astra.IsPisot β) →
+  Not (Astra.IsSalem β) → LT.lt (Real.log β) (Astra.Low.rates A l (OfNat.ofNat 0)) :=
+  _
+
+theorem Astra.Fibres.three_halves :
+  Filter.Eventually
+    (fun (x : Real) =>
+    Filter.Tendsto
+      (fun (n : Nat) =>
+      HDiv.hDiv
+        (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaWords (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) n x))))
+        (Nat.cast n)) Filter.atTop (nhds (Real.log (HDiv.hDiv (OfNat.ofNat 4) (OfNat.ofNat 3)))))
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 2)))) :=
+  _
+
+theorem Astra.Fibres.TestCase.two_rates :
+  And (Not (Astra.Density.NoOverlap (Inv.inv Astra.Fibres.TestCase.b)))
+    (And (LT.lt (OfNat.ofNat 0) (Real.log Astra.Fibres.TestCase.b))
+      (And (LT.lt (Real.log Astra.Fibres.TestCase.b) (Real.log (HDiv.hDiv (OfNat.ofNat 2) Astra.Fibres.TestCase.b)))
+        (Filter.Eventually
+          (fun (x : Real) =>
+          And
+            (Filter.Tendsto
+              (fun (n : Nat) =>
+              HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaSums Astra.Fibres.TestCase.b n x))))
+                (Nat.cast n)) Filter.atTop (nhds (Real.log Astra.Fibres.TestCase.b)))
+            (Filter.Tendsto
+              (fun (n : Nat) =>
+              HDiv.hDiv (Real.log (Nat.cast (Finset.card (Astra.Fibres.betaWords Astra.Fibres.TestCase.b n x))))
+                (Nat.cast n)) Filter.atTop (nhds (Real.log (HDiv.hDiv (OfNat.ofNat 2) Astra.Fibres.TestCase.b)))))
+          (MeasureTheory.ae
+            (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+              (Set.Icc (OfNat.ofNat 0)
+                (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub Astra.Fibres.TestCase.b (OfNat.ofNat 1))))))))) :=
+  _
+
+theorem Astra.Scenery.biased_length :
+  forall {p r l : Real},
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) l → LT.lt l (OfNat.ofNat 1) → IsAlgebraic Rat l →
+  Astra.Density.NoOverlap l → LT.lt (OfNat.ofNat 0) p → LT.lt p (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) r →
+  LT.lt r (OfNat.ofNat 1) → Or (And (LE.le p r) (LT.lt r (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+      (And (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) r) (LE.le r p)) →
+  Eq (Real.binEntropy r) (Real.log (Inv.inv l)) → Filter.Eventually
+    (fun (x : Real) =>
+    Membership.mem
+      (Astra.Multifractal.level (Astra.Density.bernoulliConv l p)
+        (HDiv.hDiv (Astra.Scenery.crossEntropy r p) (Real.log (Inv.inv l)))) x)
+    (MeasureTheory.ae
+      (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume
+        (Set.Ioo (OfNat.ofNat 0) (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) l))))) :=
+  _
+
+theorem Astra.Scenery.five_sixths : Astra.Scenery.StrictWindow (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 6)) := _
+
+theorem Astra.Scenery.strict_window :
+  forall {l : Real},
+  LT.lt (HDiv.hDiv (OfNat.ofNat 65) (OfNat.ofNat 81)) l → LT.lt l
+      (HDiv.hDiv (OfNat.ofNat 4225) (OfNat.ofNat 4913)) →
+  IsAlgebraic Rat l → Astra.Density.NoOverlap l → Astra.Scenery.StrictWindow l :=
+  _
+
+theorem Astra.RandomSeries.subcritical_spectrum :
+  forall {α : Type 0} [inst._@.Renyi.MFEndpoints.2689956858._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFEndpoints.2689956858._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFEndpoints.2689956858._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFEndpoints.2689956858._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l a : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → LE.le (Astra.RandomSeries.profile p d l (OfNat.ofNat 1))
+      (Real.log (Inv.inv (abs l))) →
+  LE.le (Astra.RandomSeries.minExponent p d l) a → LE.le a (Astra.RandomSeries.supportExponent p d l) →
+  Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) a
+    (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a) :=
+  _
+
+theorem Astra.RandomSeries.spectrum_or_interior :
+  forall {α : Type 0} [inst._@.Renyi.MFEndpoints.1523462942._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFEndpoints.1523462942._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFEndpoints.1523462942._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFEndpoints.1523462942._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l a : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → LE.le (Astra.RandomSeries.minExponent p d l) a → LE.le a
+      (Astra.RandomSeries.supportExponent p d l) →
+  Or
+    (Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) a
+      (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a))
+    (And (LT.lt (Astra.RandomSeries.minExponent p d l) a)
+      (And (LT.lt a (Astra.RandomSeries.supportExponent p d l))
+        (Exists
+          (fun (q : Real) =>
+          And (LT.lt (OfNat.ofNat 1) q)
+            (And (Astra.Multifractal.InteriorSlope (Astra.RandomSeries.pressure p d l) q a)
+              (And (Eq (Astra.RandomSeries.profile p d l (ENNReal.ofReal q)) (Real.log (Inv.inv (abs l))))
+                (And (LT.lt (Real.log (Inv.inv (abs l))) (Astra.RandomSeries.profile p d l (OfNat.ofNat 1)))
+                  (And (LT.lt a (OfNat.ofNat 1))
+                    (And
+                      (Eq (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) a)
+                        (HAdd.hAdd (HMul.hMul a q) (HSub.hSub (OfNat.ofNat 1) q)))
+                      (Not (DifferentiableAt Real (Astra.RandomSeries.pressure p d l) q))))))))))) :=
+  _
+
+theorem Astra.RandomSeries.at_most_one_exception :
+  forall {α : Type 0} [inst._@.Renyi.MFUniqueOrder.665658327._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFUniqueOrder.665658327._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFUniqueOrder.665658327._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFUniqueOrder.665658327._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Set.Subsingleton
+    (Set.ofPred (fun (t : Real) => Astra.RandomSeries.exceptionalOrder p d l t)) :=
+  _
+
+theorem Astra.RandomSeries.empty_below_minimum :
+  forall {α : Type 0} [inst._@.Renyi.MFEndpoints.554811453._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFEndpoints.554811453._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFEndpoints.554811453._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFEndpoints.554811453._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l a : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → LT.lt a (Astra.RandomSeries.minExponent p d l) → Eq
+    (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) a) EmptyCollection.emptyCollection :=
+  _
+
+theorem Astra.RandomSeries.minimum_level :
+  forall {α : Type 0} [inst._@.Renyi.MFEndpoints.3516388448._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFEndpoints.3516388448._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFEndpoints.3516388448._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFEndpoints.3516388448._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → And
+    (Astra.RandomSeries.realizes (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.minExponent p d l)
+      (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l) (Astra.RandomSeries.minExponent p d l)))
+    (Filter.Tendsto
+      (fun (t : Real) =>
+      HAdd.hAdd (HMul.hMul (Astra.RandomSeries.minExponent p d l) t) (Astra.RandomSeries.pressure p d l t)) Filter.atTop
+      (nhds
+        (Astra.Multifractal.spectrumValue (Astra.RandomSeries.pressure p d l)
+          (Astra.RandomSeries.minExponent p d l)))) :=
+  _
+
+theorem Astra.RandomSeries.support_level :
+  forall {α : Type 0} [inst._@.Renyi.MFEndpoints.4252274042._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFEndpoints.4252274042._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFEndpoints.4252274042._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFEndpoints.4252274042._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Astra.RandomSeries.realizes
+    (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)
+    (Astra.RandomSeries.pressure p d l (OfNat.ofNat 0)) :=
+  _
+
+theorem Astra.RandomSeries.full_size_level :
+  forall {α : Type 0} [inst._@.Renyi.RVSupportLevel.2739658981._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.RVSupportLevel.2739658981._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.RVSupportLevel.2739658981._hygCtx._hyg.9 : MeasurableSingletonClass α]
+    (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.RVSupportLevel.2739658981._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Eq
+    (dimH (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) (Astra.RandomSeries.supportExponent p d l)))
+    (dimH (MeasureTheory.Measure.support (Astra.RandomSeries.distribution p d l))) :=
+  _
+
+theorem Astra.RandomSeries.support_dimension :
+  forall {α : Type 0} [inst._@.Renyi.RVSupportLevel.1211736681._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.RVSupportLevel.1211736681._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.RVSupportLevel.1211736681._hygCtx._hyg.9 : MeasurableSingletonClass α]
+    (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.RVSupportLevel.1211736681._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Eq
+    (dimH (MeasureTheory.Measure.support (Astra.RandomSeries.distribution p d l)))
+    (ENNReal.ofReal
+      (Min.min (OfNat.ofNat 1)
+        (HDiv.hDiv (Astra.RandomSeries.profile p d l (OfNat.ofNat 0)) (Real.log (Inv.inv (abs l)))))) :=
+  _
+
+theorem Astra.RandomSeries.level_witness :
+  forall {α : Type 0} [inst._@.Renyi.MFPublic.1107546419._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFPublic.1107546419._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFPublic.1107546419._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFPublic.1107546419._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l a b : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → Astra.Multifractal.admissible
+      (Astra.RandomSeries.profile p d l) (Real.log (Inv.inv (abs l))) a b →
+  Astra.Multifractal.Witness (Astra.RandomSeries.distribution p d l) a b :=
+  _
+
+theorem Astra.RandomSeries.level_upper :
+  forall {α : Type 0} [inst._@.Renyi.MFPublic.2659160455._hygCtx._hyg.3 : Fintype α]
+    [inst._@.Renyi.MFPublic.2659160455._hygCtx._hyg.6 : MeasurableSpace α]
+    [inst._@.Renyi.MFPublic.2659160455._hygCtx._hyg.9 : MeasurableSingletonClass α] (p : MeasureTheory.Measure α)
+    [inst._@.Renyi.MFPublic.2659160455._hygCtx._hyg.14 : MeasureTheory.IsProbabilityMeasure p] (d : α → Real)
+    {l q : Real},
+  Ne l (OfNat.ofNat 0) → LT.lt (abs l) (OfNat.ofNat 1) → LE.le (OfNat.ofNat 0) q → (forall (a : Real),
+  LE.le (dimH (Astra.Multifractal.level (Astra.RandomSeries.distribution p d l) a))
+    (ENNReal.ofReal
+      (HAdd.hAdd (HMul.hMul a q)
+        (HMul.hMul (HSub.hSub (OfNat.ofNat 1) q)
+          (Astra.RandomSeries.transform (Astra.RandomSeries.profile p d l) (Real.log (Inv.inv (abs l)))
+            (ENNReal.ofReal q)))))) :=
+  _
+
+theorem Astra.Stationary.pointwise :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MSigned.2493241031._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {P : MeasureTheory.Measure «Ω»} {d : «Ω» → Real} {l : Real}
+    [inst._@.Renyi.MSigned.2493241031._hygCtx._hyg.19 : MeasureTheory.IsProbabilityMeasure P],
+  MeasureTheory.MeasurePreserving T P P → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → LT.lt
+      (abs l) (OfNat.ofNat 1) →
+  Astra.Stationary.PointwiseFormula P T d l :=
+  _
+
+theorem Astra.Stationary.mean :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MMean.2963613998._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.MMean.2963613998._hygCtx._hyg.11 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real}
+    {l : Real},
+  MeasureTheory.MeasurePreserving T P P → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) →
+  Astra.Stationary.MeanFormula P T d l :=
+  _
+
+theorem Astra.Stationary.ergodic :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MErgodic.2388739140._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.MErgodic.2388739140._hygCtx._hyg.11 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real}
+    {l : Real},
+  Ergodic T P → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → LT.lt (abs l)
+      (OfNat.ofNat 1) →
+  Astra.Stationary.ErgodicFormula P T d l :=
+  _
+
+theorem Astra.Stationary.rate_infimum :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MCertificate.2697191280._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.MCertificate.2697191280._hygCtx._hyg.11 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real}
+    {l : Real},
+  MeasureTheory.MeasurePreserving T P P → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → Eq
+    (Astra.Stationary.entropyRate P T d l)
+    (iInf
+      (fun (n : Nat) =>
+      HDiv.hDiv (Astra.Stationary.entropy P T d l (HAdd.hAdd n (OfNat.ofNat 1)))
+        (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)))) :=
+  _
+
+theorem Astra.Stationary.moments :
+  forall {«Ω» : Type 0} [inst._@.Renyi.NSigned.797765694._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {l q : Real} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.NSigned.797765694._hygCtx._hyg.17 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real},
+  Measurable T → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → LT.lt (abs l)
+      (OfNat.ofNat 1) →
+  Astra.Stationary.LightCuts P T d l → LT.lt (OfNat.ofNat 1) q → Astra.Stationary.DimensionFormula P T d l q :=
+  _
+
+theorem Astra.Stationary.peaks :
+  forall {«Ω» : Type 0} [inst._@.Renyi.NPeak.3332041944._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {l : Real} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.NPeak.3332041944._hygCtx._hyg.17 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real},
+  Measurable T → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → LT.lt (abs l)
+      (OfNat.ofNat 1) →
+  Astra.Stationary.LightCuts P T d l → Astra.Stationary.PeakFormula P T d l :=
+  _
+
+theorem Astra.Stationary.finite_estimate :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MEstimates.2233521224._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.MEstimates.2233521224._hygCtx._hyg.11 : MeasureTheory.IsProbabilityMeasure P] {d : «Ω» → Real}
+    {l : Real},
+  MeasureTheory.MeasurePreserving T P P → Measurable d → Set.Finite (Set.range d) → Ne l (OfNat.ofNat 0) → LT.lt
+      (abs l) (OfNat.ofNat 1) →
+  Exists
+    (fun (E : Real) =>
+    Exists
+      (fun (s : Nat) =>
+      And (LE.le (OfNat.ofNat 0) E)
+        (forall (D : Real),
+        LE.le (OfNat.ofNat 1) D → (forall (m : Nat), Astra.Stationary.CutBound P T d l m D) → (forall (m : Nat),
+        LT.lt (OfNat.ofNat 0) m → And
+          (LE.le (Astra.Stationary.entropyRate P T d l) (HDiv.hDiv (Astra.Stationary.entropy P T d l m) (Nat.cast m)))
+          (LE.le (HDiv.hDiv (Astra.Stationary.entropy P T d l m) (Nat.cast m))
+            (HAdd.hAdd (Astra.Stationary.entropyRate P T d l)
+              (HDiv.hDiv (HAdd.hAdd (HAdd.hAdd E (HMul.hMul (Nat.cast s) (Real.log (Nat.cast m)))) (Real.log D))
+                (Nat.cast m)))))))) :=
+  _
+
+theorem Astra.Stationary.Code.information_limit :
+  forall {«Ω» : Type 0} [inst._@.Renyi.MShannon.3413440060._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {T : «Ω» → «Ω»} (C : Astra.Stationary.Code T) {P : MeasureTheory.Measure «Ω»}
+    [inst._@.Renyi.MShannon.3413440060._hygCtx._hyg.13 : MeasureTheory.IsProbabilityMeasure P],
+  MeasureTheory.MeasurePreserving T P P → Filter.Eventually
+    (fun (x : «Ω») =>
+    Filter.Tendsto (fun (n : Nat) => Astra.Stationary.Code.info C P n x) Filter.atTop
+      (nhds (Astra.Stationary.Code.localRate C P x))) (MeasureTheory.ae P) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 92459 declarations with no errors
+2026-12-18T03:03:12+00:00 nanoda_bin exited with status 0
+2026-12-18T03:03:12+00:00 Checking export with con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 89711 declarations (--verified)
+2026-12-18T03:08:48+00:00 con-ron exited with status 0
+2026-12-18T03:08:48+00:00 Both external checks passed for all project theorem targets.

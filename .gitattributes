@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.gz binary
+*.lean text eol=lf
+*.tex text eol=lf
+*.log text eol=lf
+reports/* linguist-generated=true
+lean/* linguist-generated=false

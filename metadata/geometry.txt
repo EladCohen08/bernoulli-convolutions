@@ -1,0 +1,20 @@
+Title
+Local dimensions and level sets of homogeneous self-similar measures
+
+Abstract
+We study the local dimensions of a self-similar measure on the line whose defining similarities have the same signed ratio $\lambda$. If the Shannon entropy rate of its finite sums is at most $\log(1/|\lambda|)$, the Legendre formula gives the Hausdorff dimension of every level in the range detected by nonnegative moments. At larger entropy the only possible exception is an open interval of slopes at a single corner of the pressure function. Both endpoints of the range are attained, even when a level has Hausdorff dimension zero. The proof selects separated finite sums after changing their probabilities at successive scales.
+
+MSC 2020
+28A80; 28A78, 37A35
+
+Keywords
+Multifractal formalism, local dimension, exact overlaps, self-similar measures
+
+Comments
+7 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.DS
+
+Possible cross-lists for author review
+math.CA

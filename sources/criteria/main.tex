@@ -1,0 +1,1561 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\cn}{\mathcal C}
+\newcommand{\ent}{\operatorname H}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\bH}{\operatorname H_{\rm b}}
+
+\title[Entropy criteria for densities]{Entropy criteria for densities\\ of random series with algebraic contraction}
+\date{18 December 2026}
+\subjclass[2020]{Primary 28A80, 42A38; Secondary 60G50, 11K16}
+\keywords{Bernoulli convolutions, absolute continuity, collision entropy, exact overlaps}
+\hypersetup{pdftitle={Entropy criteria for densities of random series with algebraic contraction}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+Let $X=\sum_{j\ge0}\lambda^j D_j$, where the $D_j$ are independent
+copies of a finitely supported real random variable. Suppose that
+$\beta=1/|\lambda|>1$ is algebraic and is neither Pisot nor Salem.
+We prove that the law of $X$ is absolutely continuous if and only if
+the Shannon entropy rate of its partial sums exceeds $\log\beta$.
+It has a square-integrable density if and only if the collision
+entropy rate exceeds the same threshold. In both tests equality
+is excluded. The entropies are computed after combining the
+probabilities of equal sums. The digit positions may be arbitrary
+real numbers. For any real contraction we show that a density
+in $L^q$ for finite $q\ge1$ belongs to $L^r$ for some $r>q$.
+\end{abstract}
+\maketitle
+
+\section{Two entropy thresholds}\label{sec:intro}
+Two digit strings can give the same partial sum. Combining their
+probabilities changes the entropy, sometimes enough to change the
+prediction of absolute continuity. We give two exact tests based on
+the distribution of the sum, one for the existence of a density and
+one for its square integrability.
+
+Let $D_j$ be independent copies of a real random variable with finite
+support, and let $0<|\lambda|<1$. Write
+\[
+ X_n=\sum_{j=0}^{n-1}\lambda^jD_j,\quad
+ X=\sum_{j\ge0}\lambda^jD_j,\quad
+ P_n=\law(X_n),\quad \nu=\law(X),\quad
+ \beta=|\lambda|^{-1},\quad\chi=\log\beta.
+\]
+We write $\nu\in L^q$ when $\nu$ has a density in $L^q(\R)$ with
+respect to Lebesgue measure. For a finite law $P$ we use
+\[
+ H_q(P)=\frac{\log\sum_{v}P(v)^q}{1-q},\qquad
+ H_1(P)=-\sum_{v}P(v)\log P(v),\qquad
+ h_q=\lim_{n\to\infty}\frac{H_q(P_n)}{n}.
+\]
+The first formula is for $q>1$. We sum over the atoms of $P$. In particular $H_2(P_n)=-\log\Prob(X_n=X'_n)$, where
+the prime indicates an independent copy. Concatenation followed by
+merging can only decrease entropy. The limits therefore exist and equal
+the respective infima. We use natural logarithms.
+
+Call $\beta>1$ \emph{admissible} if it is algebraic and neither
+Pisot nor Salem. We recall the equivalent Mahler measure condition below.
+
+\begin{main}[Density criteria]\label{thm:main}
+For admissible $\beta$, with either sign of the contraction,
+\begin{align*}
+ \nu\ll\Leb^1 &\quad\Longleftrightarrow\quad h_1>\chi,\\
+ \nu\perp\Leb^1 &\quad\Longleftrightarrow\quad h_1\le\chi,\\
+ \nu\in L^2 &\quad\Longleftrightarrow\quad h_2>\chi
+             \quad\Longleftrightarrow\quad
+                \nu\in L^r\text{ for some }r>2 .
+\end{align*}
+When $h_2>\chi$ we have, for every $A>0$,
+\begin{equation}\label{eq:log}
+ \int_\R(1+\log(2+|t|))^A |\widehat\nu(t)|^2\,\dd t<\infty .
+\end{equation}
+\end{main}
+
+The two boundary cases differ. At $h_1=\chi$ the
+measure is singular even though it has dimension one. At $h_2=\chi$
+the density may exist. It then fails to be square-integrable. Both
+phenomena occur already for two digits. Repeated digits are combined
+and letters of probability zero discarded.
+
+For algebraic $\beta>1$, admissibility is equivalent to
+$M(\beta)>\beta$. Here $M(\beta)$ is the absolute leading coefficient
+of the primitive minimal polynomial times the product of the moduli
+of the roots outside the unit circle. Indeed equality forces the
+polynomial to be monic up to sign, with every other root in the closed
+unit disk. The Pisot case has all other roots in the open disk.
+The Salem case has at least one other root on the unit circle.
+
+\begin{main}[Higher integrability]\label{thm:higher}
+For every real contraction as above and every finite $q\ge1$,
+\[
+       \nu\in L^q\quad\Longrightarrow\quad
+       \nu\in L^r\text{ for some }r>q .
+\]
+For admissible $\beta$ the following further statements hold.
+\begin{enumerate}
+\item If $1<q<\infty$ and $\nu\in L^q$, then $h_q>\chi$.
+\item If $2\le q<\infty$ and $q h_2>2(q-1)\chi$, then $\nu\in L^q$.
+\item If $h_2>2\chi$, then $\widehat\nu$ is integrable with every
+logarithmic weight as in \eqref{eq:log}, now to the first power.
+There is a bounded continuous density $f$ satisfying
+\[
+ \sup_{|x-y|\le r}|f(x)-f(y)|
+       \ll_A (\log(2/r))^{-A}\quad(0<r<1,\ A>0).
+\]
+\end{enumerate}
+\end{main}
+
+The general converse to part 1 for $q\ne2$ is left open here. In
+particular, full $L^q$ dimension does not by itself imply
+integrability.
+
+\subsection{The binary case}
+Take $0,1$ with respective probabilities $1-p,p$, $0<p<1$.
+For $1<\beta<2$ algebraic, the two tests in Theorem~\ref{thm:main}
+extend to all non-Salem bases. Indeed for a Pisot base, after
+multiplication by $\beta^{n-1}$ the sums are algebraic integers with
+all other conjugates bounded. The norm bound gives separation
+$\gg\beta^{-n}$ between distinct sums, hence $h_2\le h_1\le\chi$.
+For the fair law the Fourier transform fails to vanish at infinity
+by the Pisot argument in \cite{arithmetic}. The modulus of each
+biased factor dominates the corresponding fair one, since
+$1-4p(1-p)\sin^2 x\ge\cos^2 x$. The measure is therefore singular by
+pure type. These arguments for the binary Pisot case use $\beta<2$.
+The fair dyadic law, with $\beta=2$, is uniform on an interval and
+has $h_1=h_2=\chi$.
+
+If all equal-length strings have distinct values, the tests reduce to
+\[
+  -p\log p-(1-p)\log(1-p)>\chi,\qquad
+                 p^2+(1-p)^2<|\lambda|,
+\]
+respectively. A collision would give an integer polynomial with
+coefficients in $\{0,\pm1\}$ and endpoints $\pm1$ vanishing at $\beta$,
+making $\beta$ an algebraic unit. In particular the simple tests apply
+when $1<\beta<2$ and a positive power of $\beta$ is rational, since a
+rational algebraic unit is $\pm1$. At $\lambda=2/3$ the second test is
+$|p-1/2|<1/(2\sqrt3)$. A companion paper \cite{thirds} gives continuity
+on a smaller interval by using the specific arithmetic of $2/3$.
+
+\subsection{What exact overlaps change}
+Let $\beta=\sqrt{(1+\sqrt5)/2}$ and $\lambda=\beta^{-1}$.
+The identity $1=\lambda^2+\lambda^4$ makes the binary words
+$10000$ and $00101$ indistinguishable as sums. At $p=33/500$
+the entropy of one digit exceeds $\chi$, yet $h_1<\chi$ and
+the law is singular. At $p=1/10$ the law has a density outside
+$L^2$. Section~\ref{sec:examples} gives finite certificates for
+both assertions and deduces the existence of a singular law of
+full dimension between these two biases.
+
+\subsection{Earlier results and proof strategy}
+Solomyak \cite{Sol} proved square integrability of the fair law for
+almost every $\lambda\in(1/2,1)$. Varj\'u \cite{Var} obtained absolute
+continuity for algebraic parameters sufficiently close to one in terms of
+their Mahler measure. A sufficient condition of Kittle \cite{Kit}
+involves entropy, contraction and the separation of partial sums.
+For fair binary digits, the arithmetic criterion of OpenAI
+\cite{OAc} uses clusters of polynomial prefixes and covers all
+$0<\lambda<1$. Paik and Shmalo \cite[Theorem~1]{PS} characterize
+absolute continuity for $1/2<\lambda<1$ by convergence of a series
+of losses at successive scales. The tests here impose an algebraic
+condition on the contraction. They allow arbitrary finite real digit
+laws and distinguish absolute continuity from square integrability
+using the entropies of the exact sums.
+
+The dimension formula of Kittle and Kogler \cite{KKd} and
+OpenAI \cite{OAd} identifies the Shannon threshold for full dimension.
+For $q>1$ compare Shmerkin's theorem under exponential separation
+\cite[Theorem 6.2]{Sh}. We use the dimension estimates from
+\cite{spectrum}. Those estimates are independent of the density tests.
+For the Fourier input from \cite{arithmetic}, Hokanson's correction
+count gives a stronger estimate \cite[Theorem~3.1]{Hok}.
+The gain from $L^1$ to some $L^r$, $r>1$, was obtained by Kittle and
+Kogler \cite{KKi} for self-similar measures in all dimensions.
+We give a tail version for the homogeneous line case and use it at every
+finite exponent.
+
+The proof separates into three parts. Necessity at order one
+(Sections~\ref{sec:openness} and~\ref{sec:strict})
+requires control of overlaps that persist under continuation. For
+sufficiency, information about exact equalities must survive at a
+finite resolution, even with transcendental digits. Finally, dimension
+one permits a subexponential loss at each scale. Sections~\ref{sec:fine}--\ref{sec:analytic}
+remove this loss by finding pairs of well-spaced subwords
+in a random prefix. The proof at order two
+(Sections~\ref{sec:pressure}--\ref{sec:finish}) controls the entropy of
+frequencies on which few Fourier factors contract.
+
+\subsection{Normalizations and inputs}\label{sec:inputs}
+The constant-digit case is immediate. Otherwise an affine change of the
+digits puts the support in $[0,1]$ with both endpoints present and
+positive masses $p_i$ at $d_i$. Such a change rescales and translates
+the series and preserves all the rates. Write
+\[
+ \varphi(t)=\E e^{2\pi i tD_0},\quad
+ \widehat\nu(t)=\E e^{2\pi i t X}=\prod_{j\ge0}\varphi(\lambda^j t),
+ \qquad \|t\|_{\Z}=\dist(t,\Z).
+\]
+In particular $1-|\varphi(t)|^2\gg\|t\|_{\Z}^2$ by the endpoint
+pair. We shall use the following two results with their indicated
+hypotheses.
+
+\begin{enumerate}
+\item For admissible $\beta$, let $H$ be the sum of the absolute
+coefficients of its primitive minimal polynomial. Uniformly in
+$1\le|\xi|\le\beta$,
+\begin{equation}\label{eq:depart}
+ \frac{\#\{0\le j<N:\|\xi\beta^j\|_{\Z}\ge1/H\}}
+      {\log N}\longrightarrow\infty .
+\end{equation}
+This follows from \cite[Theorem~B]{arithmetic} by shifting the index by one. By omitting or
+adding a bounded number of terms it holds on every compact set of
+nonzero starting frequencies. Multiplication of the corresponding
+factors gives
+\begin{equation}\label{eq:rapid}
+    |\widehat\nu(t)|\ll_A(1+\log(2+|t|))^{-A}\qquad(A>0).
+\end{equation}
+\item For every real contraction, write $D_q$ for the metric R\'enyi
+dimension, using cells of mesh $r$ or balls of radius $r$. We use
+\cite[Theorem~A]{spectrum} at orders $1\le q\le\infty$ in the form
+\[
+            D_q=\min(1,h_q/\chi),\qquad
+ h_\infty=\lim_{n\to\infty}-n^{-1}\log\max_v P_n(v).
+\]
+At order one this controls the entropy of a uniform grid, and at
+infinity it controls the maximum mass of an interval of length $r$.
+The same limits hold for $P_n$ at mesh $|\lambda|^n$ since the
+remaining tail has diameter $O(|\lambda|^n)$.
+\end{enumerate}
+
+We use pure type repeatedly. The affine averaging operator defining
+the law preserves absolutely continuous measures and singular
+measures separately. Uniqueness of the Lebesgue decomposition makes
+each part stationary. A nonzero part, after normalization, must equal
+the unique stationary probability (iterate the contraction and let
+the initial term tend to zero). Thus the two parts cannot both occur.
+
+\section{A multiplicative bound on density tails}\label{sec:openness}
+This step works without algebraicity. Suppose $\nu=f\,\dd x$ and set
+$F(t)=\nu\{f>t\}$. We use a stopping argument related to that of
+Kittle and Kogler \cite{KKi}. Keeping the truncation level free gives
+an inequality at two independent thresholds.
+
+\begin{lemma}\label{lem:tail}
+There are $C,D\ge1$ such that
+\[
+                          F(Cvt)\le D F(v)F(t) \qquad(t,v\ge1).
+\]
+Consequently for every $1\le q<\infty$,
+\[
+ \nu\in L^q\quad\Longleftrightarrow\quad
+          D F(v)(Cv)^{q-1}<1\quad\text{for some }v>1 .
+\]
+\end{lemma}
+\begin{proof}
+Choose $A\ge1$ bounding the diameter of the support, and $k$ with
+$|\lambda|^k<1/6$. Set $D=4|\lambda|^{-k}$ and $C=2DA$.
+At almost every $x$ with $f(x)>Cvt$ choose the first radius
+$r=A|\lambda|^m$ in the sequence $m=0,k,2k,\ldots$ such that
+$\nu B(x,r)>4tr$. This is possible by differentiation. The radius at
+$m=0$ fails the test. The preceding radius gives
+$\nu B(x,6r)\le Dtr$.
+
+Let $E=B(x,4r)\cap\{f>Cvt\}$. Every cylinder of depth $m$ meeting
+$E$ lies in $B(x,6r)$, so the sum of its word weights over all such
+cylinders is at most $Dtr$. In any cylinder the conditional mass of
+$E$ is at most $v|\lambda|^{-m}|E|+F(v)$, by pulling back and
+splitting at height $v$. Therefore
+\[
+ \nu E\le DAtv|E|+Dtr F(v)
+        \le\tfrac12\nu E+Dtr F(v).
+\]
+Also $\nu(B(x,r)\cap\{f>t\})>2tr$. Take a disjoint subfamily of
+the stopping balls whose fourfold dilates cover the chosen centres.
+One can take maximal disjoint families in order of decreasing radii,
+discarding balls that meet earlier ones. The last two estimates sum
+to the claimed bound.
+
+If $f\in L^q$, then $v^{q-1}F(v)\to0$ by the integral of $f^q$ above
+$v$. Conversely take $v$ satisfying the strict test. Iteration gives
+$F((Cv)^n)\le (D F(v))^n$. Summation on geometric level sets gives
+$\int f^{r-1}\,\dd\nu<\infty$ even for some $r>q$, since the strict
+test persists at nearby exponents.
+\end{proof}
+
+This proves the openness assertion in Theorem~\ref{thm:higher}.
+If $\nu\in L^r$ for $r>1$, the density equation at depth $n$ gives
+\[
+ \int f^r\ge|\lambda|^{-n(r-1)}\sum_v P_n(v)^r\int f^r .
+\]
+Here we first combine cylinders with equal translations and then
+keep each summand's $r$-th power. Thus $h_r\ge\chi$. To make this
+strict at an arbitrary $q>1$ with $\nu\in L^q$, take $r>q$ by
+Lemma~\ref{lem:tail}. For $1<u<q$, H\"older's inequality gives
+\[
+ (q-1)(h_q-\chi)\ \ge\
+ \frac{r-q}{r-u}(u-1)(h_u-\chi)
+   +\frac{q-u}{r-u}(r-1)(h_r-\chi).
+\]
+The continuity $h_u\to h_1$ as $u\downarrow1$ follows from the
+uniform approximation in \cite{spectrum}. Once $h_1>\chi$ is
+established, choosing $u$ close to one proves $h_q>\chi$.
+
+\section{Strictness at order one}\label{sec:strict}
+For the remainder of this section assume that $\beta$ is admissible.
+Let $\mathcal V_n$ be the support of $P_n$. Call the sums
+\emph{uniformly spaced at the contraction scale} if some $\rho>0$
+satisfies
+\begin{equation}\label{eq:spacing}
+ |u-v|\ge\rho\beta^{-n}
+       \qquad(n\ge1,\ u\ne v,\ u,v\in\mathcal V_n).
+\end{equation}
+This is the weak separation condition in the present homogeneous
+setting. We first show that it forces an entropy deficit.
+
+\begin{lemma}\label{lem:peak}
+If $\#\mathcal V_n\le K\beta^n$ for all $n$, where $K\ge1$, and
+$h_1\ge\chi$, then $\max_v P_n(v)\le e^{16K}\beta^{-n}$ for all $n$.
+\end{lemma}
+\begin{proof}
+On a word of length $n$ put $U_n=\log P_n(X_n)+n\chi$, including
+$U_0=0$. Then $U_{n+m}(xy)\ge U_n(x)+U_m(y)$ by concatenation.
+We have $\E U_n\le0$ and $\E e^{-U_n}\le K$, so
+$\E U_n^+\le\E U_n^-\le K$. Let
+$V_{n,t}=\E[U_{n+t}\mid D_0,\ldots,D_{n-1}]$.
+Thus $V_{n,t}\ge U_n-K$ and $\E V_{n,t}^+\le K$.
+For $R(n,t)=\E(V_{n,t}-8K)^+$, the tower property and convexity give
+$R(n,m+t)\le R(n+m,t)\le K$.
+
+Suppose a word $w$ of length $m$ and probability $b>0$ has
+$U_m(w)>16K$. The event
+$\{U_n\ge-4K,\ V_{n,m+t}\le8K\}$ has probability at least $1/2$ by
+the preceding first-moment bounds. On this event the initial excess
+is zero, whereas the continuation $w$ gives
+$V_{n+m,t}\ge U_n+U_m(w)-K>11K$.
+On all other prefixes conditional Jensen still applies. Hence
+$R(n+m,t)\ge R(n,m+t)+bK/2$. Iteration at fixed total length $jm$
+gives $R(jm,0)\ge jbK/2$, which contradicts the uniform bound.
+\end{proof}
+
+\begin{proposition}\label{prop:space}
+Condition \eqref{eq:spacing} implies $h_1<\chi$.
+\end{proposition}
+\begin{proof}
+Compact support and spacing give $\#\mathcal V_n\le K\beta^n$.
+Suppose $h_1\ge\chi$. By Lemma~\ref{lem:peak}, every interval of
+length $\beta^{-n}$ has $\nu$-mass $O(\beta^{-n})$, since only
+boundedly many prefix values can contribute. Thus $\nu$ has a bounded
+density and $|\widehat\nu|^2$ is integrable.
+
+Write $B_n=\beta^n$ and $f_n=|\widehat P_n|^2$. We claim
+\begin{align}
+ \int_J f_n(t)\,\dd t&\le C
+       &&(|J|\le B_n),\label{eq:loc}\\
+ \int_{-R B_n}^{R B_n} f_n(t)\,\dd t&\ge R/K
+       &&(R\ge1).\label{eq:big}
+\end{align}
+For the first bound majorize the interval by twice a centred translate
+of $(1-|t|/B_n)_+$. Its Fourier transform has modulus at most
+$C B_n(1+B_n|x|)^{-2}$. For any fixed atom $v$ the sum of
+$(1+B_n|v-w|)^{-2}$ over atoms $w$ is bounded by spacing.
+Now use the maximum atom bound and sum the weights at $v$. For the
+second bound integrate against the triangle of radius $R B_n$.
+Its transform is nonnegative and the diagonal gives at least
+$R B_n\sum_v P_n(v)^2\ge R/K$.
+
+In the annulus $1\le|u|=|t|/B_n\le R$, the identity
+$|\widehat\nu(t)|^2=f_n(t)|\widehat\nu(u)|^2$ shows that the integral
+of $f_n$ away from fixed neighbourhoods of the zeros of
+$\widehat\nu(u)$ tends to zero. There are only finitely many such
+zeros since the transform is entire and nonzero at the origin.
+At any one of them, say $u_0$, choose $k$ so that
+$\prod_{j=1}^k|\varphi(\beta^j u_0)|^2<\eps$ by \eqref{eq:depart}.
+In a sufficiently small interval about $u_0$ of length at most
+$\beta^{-k}$ this product is at most $2\eps$. It is exactly the
+contribution of the last $k$ factors of $f_n(B_nu)$ in modulus,
+also for negative $\lambda$. The preceding factors have integral at
+most $C$ there in the $t$ variable by \eqref{eq:loc} at $n-k$.
+Letting $\eps\downarrow0$ proves that the annular integral tends to
+zero. Equations \eqref{eq:loc} and \eqref{eq:big} now contradict each
+other for $R>2CK$.
+\end{proof}
+
+\subsection{Small offsets that persist}\label{sec:offsets}
+Two values $u,v\in\mathcal V_m$ are \emph{apart} if
+$(u+\lambda^m\mathcal V_k)\cap(v+\lambda^m\mathcal V_k)=\varnothing$
+for every $k\ge0$, with $\mathcal V_0=\{0\}$.
+Their normalized offset is $\lambda^{-m}(u-v)$. The set of offsets
+at all depths is
+\[
+ \mathcal O=\bigcup_{m\ge0}\left\{\sum_{j=1}^m\beta^j a_j:
+                     a_j\in\Delta\right\},\qquad
+ \Delta=\{d_i-d_j:i,j\}.
+\]
+Since $\Delta$ is symmetric this equality holds for either sign.
+An offset comes from an apart pair precisely when it does not belong
+to $\bigcup_{k\ge0}(\mathcal V_k-\mathcal V_k)$.
+
+\begin{lemma}[Small offsets]\label{lem:small}
+If \eqref{eq:spacing} fails, then for every $\delta>0$ there are
+apart nodes of the same positive depth $m$ with
+$|u-v|<\delta|\lambda|^m$.
+\end{lemma}
+\begin{proof}
+Put $F=\Q(\beta)$ and choose an $F$-linear projection $L$ from the
+$F$-span of the digits to $F$ with $L(1)=1$. The normalization of the
+digits guarantees that $1$ belongs to this space. For a finite place
+of $F$ with $|\beta|_v>1$, the quantities $|L(t)|_v$ for suffix
+differences $t\in\mathcal V_k-\mathcal V_k$ are uniformly bounded by
+the ultrametric inequality. For an embedding $\sigma:F\to\C$ with
+$z=\sigma(\beta)\ne\beta$ and $|z|>1$, the quantities
+$|g(t)|$, $g=\sigma L$, are likewise bounded, by a geometric series.
+At least one of these two kinds of expansion exists by admissibility.
+
+Suppose all offsets of absolute value less than $\delta$ are suffix
+differences. Let $M$ be the corresponding bound at the expanding
+place. Since spacing fails, for every $N$ we can find an offset
+\[
+      s_N\in[\delta/(2\beta),\delta/2]
+\]
+with a representation using only powers above $N$. Indeed start
+with an arbitrarily small positive offset and multiply by a suitable
+power of $\beta$, at least $\beta^N$. Given an offset $t$ supported
+on powers up to $N$, the sums $t\pm s_N$ and $t\pm\beta s_N$ are
+offsets, by disjointness of the powers.
+
+At a finite place start with $t=\beta^m$ with $|L(t)|_v>M$, using
+$1\in\Delta$. Whenever $|t|\ge\delta$, subtract a suitably signed
+$s_N$ above its current powers. The real absolute value decreases by
+at least $\delta/(2\beta)$ and $|L(t)|_v$ stays unchanged. Eventually
+this contradicts the bound on small offsets.
+
+In the complex case take a subsequence on which
+$(s_N,g(s_N))\to(w,b)$, with $w>0$. Call $(x,y)\in\R\times\C$
+permissible if
+\[
+     t\in\mathcal O,\quad |t+x|<\delta
+              \quad\Longrightarrow\quad |g(t)+y|\le M .
+\]
+The pair $(0,0)$ is permissible. Permissibility is preserved by
+adding or subtracting $(w,b)$ or $(\beta w,zb)$, by using the sums
+above for each fixed $t$ and passing to the limit. Taking $t=0$ and
+the combination $n(\beta w,zb)-\lfloor n\beta\rfloor(w,b)$ gives
+$|(nz-\lfloor n\beta\rfloor)b|\le M$ for every $n$. Thus $b=0$.
+An integer multiple of $w$ brings any real number to within $\delta$
+of zero. It follows that $|g(t)|\le M$ for all offsets, contradicting
+$g(\beta^m)=z^m$.
+\end{proof}
+
+\subsection{Information lost in the infinite observation}
+Suppose $\nu=f\,\dd x$ and put $V_n=\lfloor\beta^n X\rfloor$.
+Then $H_1(V_n)=n\chi+o(n)$, writing entropies also for random
+variables. For the lower bound restrict to $\{f(X)\le M\}$ of
+probability $a>0$. The conditional cell probabilities are at most
+$M\beta^{-n}/a$, so $H_1(V_n)\ge a(n\chi-\log(M/a))$.
+Let $M\to\infty$. The upper bound is immediate from compact support.
+Since $H_1(V_n\mid X_n)=O(1)$, this already gives $h_1\ge\chi$.
+By Proposition~\ref{prop:space}, spacing must fail.
+
+Translation is continuous in $L^1$, so $\int\min(f(x),f(x-t))\,\dd x$
+is positive for all sufficiently small $t$. Choose an apart pair as
+in Lemma~\ref{lem:small} with offset in this range. Represent it by
+two fixed words of length $m$. Let $W$ be the initial $m$ letters
+and $A$ the event that $W$ is one of these two words. The two
+conditional densities of $X$ then have positive common mass after
+pulling back by the first cylinder map. Consequently
+\[
+                    c=\Prob(A)H_1(W\mid X,A=1)>0 .
+\]
+On $A$, the sum $X_N$ determines $W$ for every $N\ge m$ by apartness.
+Decomposing conditional mutual information first by the indicator of
+$A$ gives $I(W;X_N\mid X)\ge c$.
+
+For consecutive disjoint blocks $W_i$ of length $m$, subtract the
+earlier prefix and divide both observations by $\lambda^{(i-1)m}$.
+Independence gives the same experiment with $N=n-(i-1)m$. Hence
+\[
+ H_1(X_n\mid X)\ \ge\
+ \sum_{i=1}^{\lfloor n/m\rfloor} I(W_i;X_n\mid X,W_1,\ldots,W_{i-1})
+       \ \ge\ c\lfloor n/m\rfloor.
+\]
+The entropy chain rule and conditioning therefore yield
+\[
+ H_1(X_n)=H_1(V_n)-H_1(V_n\mid X_n)+H_1(X_n\mid V_n)
+                  \ge n\chi+c\lfloor n/m\rfloor-o(n).
+\]
+Thus $h_1>\chi$. Together with Section~\ref{sec:openness}, this proves
+all necessary conditions in Theorems~\ref{thm:main} and \ref{thm:higher}.
+
+\section{Detecting a Shannon surplus on an exponential grid}\label{sec:fine}
+For $t\ge0$ write $[Y]_t=\lfloor2^tY\rfloor$ and $H(Y)=H_1(\law Y)$.
+The following step is needed because two different sums of real
+digits can be much closer than any a priori exponential scale.
+
+\begin{proposition}\label{prop:fine}
+Suppose $\beta$ is admissible and $h_1>\chi$. There are $C,\eta>0$
+such that for all sufficiently large $\ell$ and all integers $t\ge C\ell$,
+\[
+                  H([X_\ell]_t)\ge(\chi+\eta)\ell .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{A separated auxiliary alphabet.}
+Choose an arbitrarily large $L$ with $B=\beta^L>2$. If $\beta$ is an
+algebraic integer, choose an expanding conjugate $z\ne\beta$ and
+take $L$ with $|z|^L\ge4$ and $z^L\ne B$. At least one of any two
+successive large integers works. Put $K=\lfloor B\rfloor+1$.
+All sums of length $n$ with ratio $\lambda^L$ and digits
+$0,\dots,K-1$ are distinct. Otherwise, clearing powers and changing
+alternating signs if needed, we obtain a polynomial
+$P(B)=0$ with integer coefficients of modulus at most $K-1$.
+Its leading coefficient is at most $(K-1)/(B-1)<2$ in modulus,
+so up to sign $P$ is monic. This makes $\beta$ an algebraic integer
+by $P(\beta^L)=0$. Division by $X-B$ gives a monic quotient all of
+whose coefficients have modulus at most $(K-1)/(B-1)$, by solving
+recursively from the constant term. This quotient cannot vanish at
+$z^L$ by the geometric series bound. But $P(z^L)=0$ and $z^L\ne B$,
+a contradiction.
+
+The separation between any two such sums is at least $e^{-c n}$
+for a fixed $c$. Indeed, multiplication by $b^n$ for a fixed integer
+$b\ge1$ clearing denominators of $\lambda^L$ turns their difference
+into a nonzero algebraic integer in a fixed field. The other
+conjugates are bounded by a fixed exponential, so the norm inequality
+gives the claim. Only this auxiliary alphabet needs separation.
+
+\emph{A reserved coordinate.}
+Write $X_{Ln}=U_n+Y_n$, where $Y_n$ uses the first digit of each
+$L$-block and $U_n$ uses the remaining digits. The two sums are
+independent. The Shannon rate per block of $U_n$ is at least
+$Lh_1-H(D_0)>\log B$ once $L$ is large. The dimension input in
+Section~\ref{sec:inputs}, applied at ratio $\lambda^L$ to the block
+law, gives
+\[
+           H([U_n]_t)\ge n\log B-o(n)
+                     \qquad(2^t\ge B^n).
+\]
+Indeed this holds at the nearest coarser dyadic scale and the grids
+are nested.
+
+\emph{Many copies of the reserved coordinate.}
+Let $Z_m$ be a sum of $m$ independent digits. For every nonnegative
+function $g$ with $\sum_{i=0}^{K-1}g(x+i)\le D$ for all $x$, we have
+\[
+                   \sup_x\E g(x+Z_m)\le r_m D
+\]
+for $m$ a multiple of $K$, where $r_0=1$ and
+$r_{m+K}=a+(1-Ka)r_m$. Here $a>0$ is a common lower bound for the
+masses of $Z_K$ at $0,\ldots,K-1$, using only the two endpoints.
+To see the recurrence, split off mass $a$ at each integer. The sum
+of the corresponding translates of the averaged function is at
+most $D$, and its supremum is at most $r_m D$. Thus
+$r_m\to1/K<1/B$. Fix $m$ with $r_m<1/B$.
+
+For any interval $I$ shorter than $e^{-cn}$, the sum of $\1_I$ over
+every translate of the $K^n$ auxiliary sums is at most one.
+Applying the preceding estimate one coordinate at a time gives
+\[
+     \Prob(Y_n^{(1)}+\cdots+Y_n^{(m)}\in I)\le r_m^n
+\]
+for independent copies. More explicitly, the operation
+$g(x)\mapsto\E g(x+\lambda^{Lj}Z_m)$ on nonnegative functions
+has supremum bounded by $r_m$ times the supremum of
+$\sum_{i<K}g(x+\lambda^{Lj}i)$. All averaging and translation-sum
+operators for different $j$ commute, so one can replace the operators
+successively. For $m2^{-t}<e^{-cn}$ each value of
+$\sum_{i=1}^m[Y_n^{(i)}]_t$ confines the unrounded sum to such an
+interval. Its discrete entropy is therefore at least $-n\log r_m$.
+
+\emph{Transferring the gain.}
+For independent discrete $U,V_1,\dots,V_m$, with the $V_i$ identically
+distributed, the information inequality
+\[
+ H\Big(\sum_i V_i\Big)\le H\Big(U+\sum_i V_i\Big)
+             \le H(U)+m\big(H(U+V_1)-H(U)\big)
+\]
+follows by conditioning for the first inequality and by data processing
+for the second. The gain on adding $V_i$ equals its mutual information
+with the new sum, and this can only decrease when independent noise
+is added to $U+V_i$. Apply this with $U=[U_n]_t$ and
+$V_i=[Y_n^{(i)}]_t$. Rounding after addition changes entropy by at
+most $\log2$ because of the carry. Thus for $t\ge C' n$,
+\[
+       H([X_{Ln}]_t)\ge
+       n\log B+\frac{n}{m}\log\frac1{B r_m}-o(n).
+\]
+An extra independent final block of fewer than $L$ letters costs
+at most $\log2$ by the same carry bound. This proves the proposition.
+\end{proof}
+
+\section{Finding independent pairs at a prescribed scale}
+Assume the conclusion of Proposition~\ref{prop:fine}. We first
+derive a variance estimate for several refinements of a partition.
+For a finite-valued observation $c$ write $J_c$ for the negative
+logarithm of the probability of the observed cell. In particular
+$\E J_c=H(c)$.
+
+\begin{lemma}\label{lem:variance}
+Let $Z=\sum_{i=1}^\ell f_i(W_i)$ for independent letters with at
+most $a$ possible values each. At nonnegative integer levels
+$t_0\le\cdots\le t_N$ put $J_j=J_{[Z]_{t_j}}$. Then
+\[
+           \sum_{j<N}\Var(J_{j+1}-J_j)
+                    \le2\ell(2+\log a)^2+64N .
+\]
+\end{lemma}
+\begin{proof}
+For a nested sequence of observations let $\pi_j$ be the posterior
+mass of the actual value of a particular letter at stage $j$. Then
+\begin{equation}\label{eq:posterior}
+                 \sum_{j<N}\E\log^2(\pi_{j+1}/\pi_j)
+                              \le(2+\log a)^2 .
+\end{equation}
+In fact $F(x)=x(2-\log x)^2$, continuously extended at zero, is
+concave on $[0,1]$ and
+\[
+ y\log^2(y/x)\le F(x)+F'(x)(y-x)-F(y)
+                \qquad(0<x\le1,\ 0\le y\le1).
+\]
+For $y>0$, put $v=\log(y/x)$ and $d=2-\log x$. The difference of
+the right and left sides is $2y[d(v-1+e^{-v})-v^2]$. For $v\le0$
+use $d\ge2$ and the quadratic lower bound on $e^{-v}$, and for
+$v>0$ use $d\ge2+v$ and $v-2+(2+v)e^{-v}\ge0$, by differentiation.
+Apply the inequality to each coordinate of the posterior vector at
+two successive stages. The linear terms have mean zero by conditional
+expectation. Coordinates equal to zero stay zero almost surely.
+Summing and telescoping gives \eqref{eq:posterior}, since the initial
+sum of potentials is at most $aF(1/a)$.
+
+Translate all grids by adding $u\in[0,1)$ to $Z$. Use a superscript
+$u$ for the new information variables, let $I_j^u=J_{j+1}^u-J_j^u$
+and put $\overline I_j=\int_0^1 I_j^u\,\dd u$. Delete letter $i$,
+and let $m_j(x,y)$ be the mass of the cell containing the remaining
+sum for outcome $x$ after translation by $y$. Bayes' rule at fixed
+$u$ gives
+\[
+ I_j^u(x)=\log\frac{\pi_{j+1}^{i,u}(x)}{\pi_j^{i,u}(x)}
+       +\log\frac{m_j(x,u+f_i(x_i))}{m_{j+1}(x,u+f_i(x_i))}.
+\]
+The average of the last term does not depend on $x_i$ by periodicity.
+The Efron--Stein variance bound, in the form
+$\Var G\le\sum_i\E(G-G_i)^2$ for $G_i$ independent of coordinate $i$
+as functions of the other coordinates, now gives
+$\sum_j\Var\overline I_j\le\ell(2+\log a)^2$
+by Jensen and \eqref{eq:posterior}.
+
+At the same level each translated cell meets at most two original
+cells and conversely. Hence $\E\exp(\pm(J_j^u-J_j))\le2$ by summing
+over intersections and bounding their masses by either marginal.
+In particular $\E(J_j^u-J_j)^2\le8$. Thus
+$\E(\overline I_j-I_j^0)^2\le32$. The conclusion follows from
+$\Var I_j^0\le2\Var\overline I_j+64$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+There are $\gamma,D>0$ with $\gamma\log2>\chi$ such that the
+following holds for every $\eps>0$. There is an integer $m\ge1$
+such that for each sufficiently large $\ell$ one can select an
+integer $v\in[\gamma\ell,D\ell]$ and split the law of the
+$\ell$-letter word into an exceptional part of mass $\le\eps$ and a
+positive combination of fair pairs of words whose sums differ in
+absolute value by an amount in $(2^{-v-m},2^{-v})$.
+\end{lemma}
+\begin{proof}
+Choose $\chi<\gamma\log2<\chi+\eta$ with $\eta$ from
+Proposition~\ref{prop:fine}. Fix an integer $d>C+1$ and take
+$t_j=\lceil\gamma\ell\rceil+mj$, $0\le j\le N=\lceil d\ell/m\rceil$.
+The fine entropy at $t_N$ exceeds the coarse entropy at $t_0$ by
+at least $c\ell$ for some $c>0$ and all large $\ell$, since the
+latter is at most $\gamma\ell\log2+O(1)$. For $\ell\ge m$, the
+increments $g_j=J_{j+1}-J_j$ of Lemma~\ref{lem:variance} satisfy
+\[
+ \sum_{j<N}\E g_j\ge3uN,\qquad
+ \sum_{j<N}\Var g_j\le C_1\ell,\qquad
+ u=\frac{cm}{3(d+1)} .
+\]
+Some $j$ satisfies $\Prob(g_j<u)\le C_1\ell/(u^2N)\ll 1/m$.
+Indeed, for every $j$ with $\E g_j>2u$, Chebyshev gives
+$\Var g_j\ge\Prob(g_j<u)u(\E g_j-2u)$. The positive differences
+$\E g_j-2u$ sum to at least $uN$.
+
+Set $v=t_j$. Within each level-$v$ cell repeatedly pair equal
+amounts of mass from two words whose level-$(v+m)$ cell indices
+differ by at least two, exhausting one word at each step. The
+remaining mass in each coarse cell is confined to at most two
+adjacent fine cells. A fine cell containing a word with $g_j\ge u$
+has original mass at most $e^{-u}$ times its coarse cell mass.
+Thus the total residual is $O(1/m)+2e^{-u}$, less than $\eps$ for
+large $m$. The paired sums have the claimed distances by the grid
+geometry, and $D=\gamma+d+2$ suffices.
+\end{proof}
+
+\begin{proposition}\label{prop:pairs}
+For some $c>0$, for every $R>0$ there is $a\in(0,1/64)$ such that
+for all large $n$, uniformly for
+\[
+                 |\lambda|^ne^{-\sqrt n}\le s\le|\lambda|^n,
+\]
+$P_n$ is a sum of a positive measure of mass at most $n^{-R}$ and
+a positive combination of laws
+\begin{equation}\label{eq:pairs}
+       x+\sum_{i=1}^q d'_i B_i,\qquad
+       as\le |d'_i|\le s/64,\qquad q=\lfloor c\log n\rfloor ,
+\end{equation}
+where the $B_i$ are independent fair bits.
+\end{proposition}
+\begin{proof}
+Set $b=1/64$. Choose integers $C_2\ge1$ and $B_0\ge2$ so that
+\[
+ (\gamma\log2-\chi)C_2\ge\chi+2,\qquad
+                  DC_2\log2\le B_0\chi .
+\]
+Put $c_0=1/(4\log B_0)$, $c=c_0/4$. Choose $\eps$ so small that
+$2\sqrt\eps<e^{-2R/c_0}$ and use $m$ from Lemma~\ref{lem:block}.
+Set $a=b|\lambda|2^{-m}$.
+
+For an integer $r\ge\sqrt n$ with $B_0r\le n$, put $\ell=C_2r$
+and use $v$ from that lemma at length $\ell$. Write
+$\delta=\log(|\lambda|^n/(bs))\in[0,2r]$ for large $n$. Set
+\[
+                    i=\lfloor(v\log2-\delta)/\chi\rfloor .
+\]
+Then $(C_2+1)r\le i\le B_0r$. Place the $\ell$-block beginning at
+$n-i$. Its indices lie in $[n-B_0r,n-r)$. Multiplication by
+$\lambda^{n-i}$ takes the absolute difference of each pair to
+$(as,bs)$ by the defining inequalities for $i$. Except for mass
+$\eps$, this block therefore contributes a mixture of single fair
+steps of the required size.
+
+Take $g=\lfloor c_0\log n\rfloor$ and
+$r=B_0^j\lceil\sqrt n\rceil$ for $0\le j<g$. These blocks are
+disjoint and fit since $B_0^g\le n^{1/4}$. Expand the convolution of
+the block laws. Terms with fewer than $q$ successful blocks have
+total mass at most $2^g\eps^{g/2}\le n^{-R}$ for large $n$.
+Condition on all extra steps and all unused letters in the other
+terms to obtain \eqref{eq:pairs}.
+\end{proof}
+
+\section{From pairs to a density}\label{sec:analytic}
+We prove that Proposition~\ref{prop:pairs} and \eqref{eq:rapid}
+together suffice for absolute continuity. The argument uses cancellation
+in a short range of scales followed by a Fourier estimate on the
+independent tail.
+
+Let $\kappa$ be even, smooth, valued in $[0,1]$, equal to one on
+$[-1,1]$ and zero outside $(-2,2)$. Write $\Phi$ for its inverse
+Fourier transform, $\psi(x)=2\Phi(2x)-\Phi(x)$ and $k(x)=(1+x^2)^{-1}$.
+Use $g_s(x)=s^{-1}g(x/s)$ for dilates. Then
+$\psi_s=\Phi_{s/2}-\Phi_s$, $\int\Phi=1$, and $\widehat\psi$ vanishes
+unless $1<|t|<4$. We shall use
+\[
+ |\Phi|+|\psi|\ll k^2,\quad k(x-y)\le(2+2y^2)k(x),\quad
+ k_s*k_t=\pi k_{s+t}\le\pi(1+s/t)k_t .
+\]
+The last identity is the Cauchy convolution formula. For a fixed
+sufficiently large $A\ge1$ we also have
+\begin{equation}\label{eq:minor}
+                       k_s\le 2A\,k_{As}*\Phi_s .
+\end{equation}
+Indeed $|k(x-y)-k(x)|\le(|y|+y^2)k(x)$ by subtraction. Thus
+$|k_A*\Phi-k_A|\le A^{-1}k_A\int(|y|+y^2)|\Phi(y)|\,\dd y$.
+Use $k\le Ak_A$ and rescale.
+
+\subsection{A bound throughout a range of scales}
+Fix $R>0$. For each $s$ in Proposition~\ref{prop:pairs} let $H_s$
+denote the exceptional part. For some $\epsilon>0$ depending on $R$,
+\begin{equation}\label{eq:onescale}
+       |\psi_s*P_n|\le n^{-\epsilon}k_s*P_n+C k_s*H_s .
+\end{equation}
+To prove this, rescale one component $\rho$ of \eqref{eq:pairs}
+to $s=1$. Each fair factor has modulus $|\cos(\pi td'_i)|$ at most
+$\theta=\cos(\pi a)<1$ on the Fourier support of $\psi$.
+Fourier inversion gives $|\psi*\rho|\ll\theta^q$. The spatial bound
+at $y$ is $C\max_{z\in\supp\rho} k(y-z)^2$. The geometric mean of
+these two bounds is at most $C\theta^{q/2}(1+q^2)(k*\rho)(y)$,
+by the diameter bound $q$ and the translation estimate for $k$.
+This gives the required power of $n$ after scaling and adding the
+components. For $H_s$ use $|\psi|\ll k$.
+
+Take $s_i=2^i r$ for $0\le i\le L$ within the same range, and
+$S=s_L$. If $L\le n^{\epsilon/2}$ then
+\begin{equation}\label{eq:clip}
+ \psi_r*P_n=u+v,\qquad |u|\ll k_S*P_n,\qquad
+                       \|v\|_1\ll L n^{-R}.
+\end{equation}
+Indeed, telescope $\Phi_{s_i}*P_n$ from the coarsest scale, using
+\eqref{eq:onescale} for the differences. Convolve with $k_{As_i}$
+and use \eqref{eq:minor} and $k_{As_i}*k_{s_j}\ll k_{s_j}$ for
+$j\ge i$. Taking the pointwise maximum $M=\max_{0\le i\le L}k_{s_i}*P_n$
+gives
+\[
+ M\ll k_S*P_n+L n^{-\epsilon} M+\sum_{j=1}^L k_{s_j}*H_{s_j}.
+\]
+Absorb the middle term for large $n$. Since $|\psi_r*P_n|\ll M$,
+truncate this real function at the positive and negative of a
+sufficiently large multiple of $k_S*P_n$. The discarded part is
+bounded in absolute value by a constant times the last sum, whose
+integral is at most $\pi L n^{-R}$.
+
+\subsection{The independent tail}
+Fix $k_0\ge2$, take $R=k_0+2$, and choose
+$0<d<\min(\epsilon/2,1/2)$. For $r=2^{-j}$ put
+$L=\lfloor j^d\rfloor$, $S=2^Lr$ and let $n$ be the largest integer
+with $|\lambda|^n\ge S$. Thus $n\asymp j$ and
+$S\le|\lambda|^n<\beta S$. Since $L=o(\sqrt n)$, all the scales
+in \eqref{eq:clip} lie in the required range for large $j$.
+
+Write $\sigma=\law(\lambda^n X)$ and
+$Tg=(g-\Phi_{2r}*g)*\sigma$. The multiplier vanishes on
+$|2rt|\le1$, and elsewhere it is $O(j^{-2k_0})$ by
+\eqref{eq:rapid}, since $|\lambda|^n|t|>2^{L-1}$. Hence
+$\|Tg\|_2\ll j^{-2k_0}\|g\|_2$ by Plancherel. Its $L^1$ operator norm
+is bounded by $1+\|\Phi\|_1$. Directly from the Fourier support,
+$T(\psi_r*P_n)=\psi_r*\nu$. For $v$ in \eqref{eq:clip} the $L^1$
+bound suffices.
+
+For $u$ write $m=u/(k_S*P_n)$, a bounded function. Thus $u$ is an
+average over $y\sim P_n$ of $g_y=m\,k_S(\cdot-y)$. For each $y$,
+\[
+ |Tg_y|\ll k_S(\cdot-y),\qquad
+ \|Tg_y\|_2\ll j^{-2k_0}S^{-1/2}.
+\]
+The first estimate uses $r\le S$, rapid decay of $\Phi$, the
+translation bound on $k$ and $\supp\sigma\subset[-C S,C S]$.
+Integrate within $j^{k_0}S$ of $y$ by Cauchy--Schwarz and outside
+by the first estimate. The result is $\|Tg_y\|_1\ll j^{-k_0}$,
+uniformly in $y$. Averaging and adding the discarded term gives
+\[
+                         \|\psi_{2^{-j}}*\nu\|_1\ll_{k_0} j^{-k_0}.
+\]
+It follows by telescoping that $\Phi_{2^{-j}}*\nu$ converges in
+$L^1$. Its weak limit is $\nu$ by the approximate identity property.
+This proves the sufficient Shannon condition in Theorem~\ref{thm:main}.
+
+\section{Fourier weights for the collision test}\label{sec:pressure}
+Suppose $h_2>\chi$. We shall show \eqref{eq:log}. In this proof
+the sign of the contraction may be taken positive. Indeed the
+difference of two independent digits is symmetric, so changing
+alternating signs preserves the distribution of $X_n-X'_n$. It
+also preserves $|\widehat\nu|$. This symmetry is specific to the
+quantities used in the square test.
+
+\subsection{A comparison at one scale}
+Write $\cn_r(\rho)=\Prob(|Y-Y'|\le r)$ for $Y,Y'$ independent
+with law $\rho$. The constants in the next comparison are uniform
+over measures on a fixed bounded interval.
+\begin{lemma}\label{lem:compare}
+For a probability $\rho$ on a fixed bounded interval, $T\ge1$,
+\[
+ \int_{-T}^T|\widehat\rho(t)|^2\,\dd t\asymp T\cn_{1/T}(\rho).
+\]
+The same comparison holds for the sum at $t=hj$, $|hj|\le T$, with a fixed sufficiently small $h>0$. An interval of length $2T$ with arbitrary centre has the same upper bound in both estimates.
+\end{lemma}
+\begin{proof}
+The triangular weight $(1-|t|/T)_+$ has Fourier transform $T(\sin(\pi T x)/(\pi T x))^2$. It gives the lower bound at $|x|\le 1/(2T)$. For the upper bound use twice the weight of width $2T$, shifted to the prescribed centre. Take absolute values after transformation. In a grid of mesh $r$, write $m_j$ for cell masses. Then $\sum m_j^2\le\cn_r(\rho)$ and the probability of a difference in any interval of length $r$ is at most $3\sum m_j^2$ by Cauchy--Schwarz over neighbouring shifts. Summing the inverse-square majorant proves the upper bound and also the comparison between radii differing by a fixed factor. In the discrete case the triangular weights $(1-|j|/M)_+$ have transform
+\[
+ M^{-1}\left|\sum_{j=0}^{M-1}\exp(2\pi i h jx)\right|^2.
+\]
+Take $M$ comparable to $T/h$ and use the same estimates, since we can ensure $h|x|<1/4$ on all possible differences. For a translated interval use a nearest integer centre and enlarge the width by a fixed factor.
+\end{proof}
+
+\subsection{A small random deletion}
+Set
+\[
+ a(t)=1-|\varphi(t)|^2
+   =\sum_{i,j}p_i p_j[1-\cos(2\pi(d_i-d_j)t)]\gg\|t\|^2 ,
+       \qquad \|t\|=\dist(t,\Z).
+\]
+For $0<u<1$ put
+\[
+ \begin{split}
+  g_u(t)&=1-u a(t),\quad k_u(t)=-\theta\log g_u(t),\\
+  K_{u,n}(t)&=\sum_{i=0}^{n-1} k_u(\beta^{-i}t),\qquad
+  G_{u,n}(t)=\exp(-K_{u,n}(t)).
+ \end{split}
+\]
+Take $\theta=1$ for the collision test. We allow a fixed
+$\theta>0$ in the subsequent frequency estimates for use in
+\cite{thirds}. The limits $K_{u,\infty},G_{u,\infty}$ exist since
+$k_u(t)\asymp_{u,\theta} a(t)\ll t^2$. On $|t|\le C\beta^n$ the
+tail of $K$ past $n$ is bounded by a constant depending on $C,u,\theta$.
+The derivatives of all $K_{u,n}$ are uniformly bounded for fixed
+$u,\theta$ since $g_u\ge1-u$. We have
+\begin{equation}\label{eq:slack}
+                   k_u(t)\le(u/v)k_v(t)\qquad(0<u<v<1)
+\end{equation}
+by convexity in the parameter.
+
+Choose a fixed sufficiently small $h>0$ in Lemma~\ref{lem:compare}
+for the prefix laws and all their deletions. Put
+\[
+ I_u(n)=\sum_{|hj|\le\beta^n}G_{u,n}(hj),\qquad
+ S_u(n)=\sum_{|hj|\le\beta^n}G_{u,\infty}(hj),\qquad j\in\Z .
+\]
+The two sums are comparable by the bounded tail, and $S_u(n)$
+is increasing.
+
+\begin{proposition}\label{prop:zero}
+For $\theta=1$ and $u$ sufficiently close to one,
+$\log I_u(n)=o(n)$. The sum of $G_{u,n}$ on the grid $h\Z$ in
+\emph{any} interval of length $\beta^n$ is $O(I_u(n))$.
+\end{proposition}
+\begin{proof}
+Independently retain each digit with probability $u$ and replace
+the others by zero. Conditional on the mask $\omega$, write
+$\rho_n^\omega$ for the law of the resulting prefix. Then
+\[
+               G_{u,n}(t)=\E_\omega|\widehat{\rho_n^\omega}(t)|^2 .
+\]
+The two samples in the square use the same mask. Lemma~\ref{lem:compare}
+proves the translated bound and gives
+$I_u(n)\asymp\beta^n\E_\omega\cn_{\beta^{-n}}(\rho_n^\omega)$.
+
+Consider the homogeneous series with digit distribution
+$(1-u)\delta_0+u\,\law(D_0-D'_0)$. Its $n$-th prefix is the difference
+of the two thinned samples. Its maximum atom occurs at zero, since for
+each mask a difference probability is bounded by the collision
+probability by Cauchy--Schwarz. For $s=\sum_i p_i^2$ and a fixed mask
+deleting $d$ letters, the collision probability of the thinned prefix
+is at most $s^{-d}\Prob(X_n=X'_n)$, by requiring agreement at the
+deleted positions. The maximum atom in the averaged law is therefore
+at most
+\[
+                 (u+(1-u)/s)^n\exp(-nh_2).
+\]
+For $u$ sufficiently near one this makes its rate at infinity strictly
+larger than $\chi$. Section~\ref{sec:inputs} applied to the difference
+series gives maximum mass $\le\beta^{-n}\exp(o(n))$ in an interval
+of length $2\beta^{-n}$, also for its prefix. At the origin this is
+the required estimate for the averaged $\cn_{\beta^{-n}}$. Finally
+$I_u(n)\ge1$.
+\end{proof}
+
+The next two sections use only admissibility of $\beta$ and the form
+of the digit cost, with arbitrary fixed $\theta>0$. We then combine
+them with Proposition~\ref{prop:zero} to prove summability.
+\section{The information in rare transitions}\label{sec:rare}
+Fix $0<u<v<1$ and write $k=k_v$. In this section and the next, all constants may depend on $v$, the digit law and $\beta$. Let $X_0,\ldots,X_n$ now denote a frequency trajectory, with $X_j=\beta^j X_0$ and $|X_0|\le 1$. This notation is local to the frequency argument.
+
+\begin{lemma}[Arithmetic windows]\label{lem:windows}
+Given $0<b<B$, there is $d>0$ such that for every integer $m\ge1$ there is an integer $\Lambda\ge4$, $\Lambda\ll m+1$, with the following property. For all sufficiently large integers $l$, uniformly in $b\le|z|\le B$, there are at least $m$ integers $i\in[\Lambda^l,\Lambda^{l+1})$ with $\|\beta^i z\|\ge d$.
+\end{lemma}
+\begin{proof}
+Use the window proposition of~\cite{arithmetic} for $\beta$, with threshold $d$ the reciprocal of the coefficient length of its minimal polynomial. It gives $\rho>0$ such that, writing $\rho_1=\min(1,\rho/(m+1))$, for all sufficiently large integer $L$ and every $1\le\xi\le\beta$ there are more than $m$ deviations of $\beta^i\xi$ at indices in
+\[
+ [s,s+L+d_0),\qquad s=\floor{\rho_1 L/4},
+\]
+where $d_0$ is fixed. Write $|z|=\beta^t\xi$ with $t$ a bounded integer. Use $L=\lceil 8\Lambda^l/\rho_1\rceil$, $\Lambda=\lceil32/\rho_1\rceil+4$. The indicated interval shifted by $-t$ lies inside the desired interval for all sufficiently large $l$.
+\end{proof}
+In particular, for trajectories $x,y$ with $1/8\le|x_j-y_j|\le 2\beta$,
+\begin{equation}\label{eq:pair}
+ \sum_{i\in[\Lambda^l,\Lambda^{l+1})}(k(x_{j+i})+k(y_{j+i}))\ge c m
+\end{equation}
+whenever the indicated indices are available and $l$ is large. Indeed use the triangle inequality for distance to the integers and $k(t)\ge c'\|t\|^2$. The constant $c>0$ is independent of $m$. Taking $y=0$ and adjusting the compact range in Lemma~\ref{lem:windows}, we also have
+\begin{equation}\label{eq:forced}
+ \lim_{r\to\infty}\ \inf_{1/\beta\le |x_0|\le 1}
+        \frac{\sum_{j=1}^r k(x_j)}{\log r}=+\infty.
+\end{equation}
+Indeed the lower limit is at least $c m/\log\Lambda$ for every $m$.
+
+For $1/4\le a\le 3/4$ define an odd rounding function
+\[
+ B_a(t)=\operatorname{sgn}(t)\floor{|t|+a}.
+\]
+It makes an error of at most $3/4$, and at distance less than $1/4$ from an integer it returns that integer. Its discontinuities are at distance at least $1/4$ from every integer. For arbitrary fixed offsets $a_j$ set $b_j=B_{a_j}(X_j)$. There are at most three choices for $b_0$, and given $b_{j-1}$ at most $M_0$ choices for $b_j$, for a constant $M_0$ depending only on $\beta$. Suppose $X_0$ has finite support. Let $p_j$ be the conditional probability of the realized symbol $b_j$ given $b_0,\dots,b_{j-1}$. Write $W=\sum_{j=0}^n\E k(X_j)$.
+
+\begin{lemma}[Rare transitions]\label{lem:rare}
+For every $\eps>0$ there exist $\tau\in(0,1/2)$ and $C$ independent of $n$, the offsets and the distribution, such that
+\[
+ \sum_{j=1}^n \E\big[\one_{\{p_j<\tau\}}\log(1/p_j)\big]\le\eps W+C .
+\]
+\end{lemma}
+\begin{proof}
+Fix $m$ in \eqref{eq:pair}, to be chosen large. Let $s_j=\floor{\log(1/p_j)}$, and call a time rare if $s_j\ge S$, for a large integer $S$ to be chosen after $m$. The desired sum for $\tau=\exp(-S)$ is bounded by the expected total surprise $\log(1/p_j)$ at rare times. At any history
+\begin{equation}\label{eq:rarity}
+ \Prob(s_j\ge s\mid b_0,\dots,b_{j-1})\le M_0 e^{-s}.
+\end{equation}
+Set $R_s=\floor{\exp(s/4)}$. At a rare time $j$ of severity $s=s_j$, discard the occurrence if $j+R_s>n$. By \eqref{eq:rarity} these terminal occurrences have expected total surprise bounded by $\sum_{s\ge S} M_0(s+1)e^{-s}R_s<\infty$. Also discard it if some $i\in(j,j+R_s]$ has $s_i\ge s/2$. Given the history through $j$, the latter event has probability at most $M_0R_se^{-s/2}\le1/4$, by conditional expectation. Thus if $U$ is the total rare surprise, and $\mathcal J$ the set of remaining times, we have
+\begin{equation}\label{eq:good}
+ \tfrac34\E U\le O_S(1)+\E\sum_{j\in\mathcal J}(s_j+1).
+\end{equation}
+
+\paragraph{Disjoint bins.}
+On a fixed realization attach to each $j\in\mathcal J$ the closed real interval $I_j=[j,j+R_s]$. A later start in $I_j$ has radius at most $2\sqrt{R_s}$ and hence at most $R_s/2$ for large $S$. Consider all bins
+\[
+ j+[\Lambda^l,\Lambda^{l+1})\ \subseteq\ [j+R_s^{3/4},j+R_s].
+\]
+For large $S$ the number of bins lies between $s/(32\log\Lambda)$ and $s$, and all are covered by \eqref{eq:pair}. Discard any bin meeting any later interval $I_i$, $i\in\mathcal J$. Write $b_j^*$ for the number of retained bins and $D_j$ for their union intersected with the integers.
+
+Here is a bound on all deletions at once. For a fixed $j$, take the components of the union of the later intervals starting in $I_j$. Each component has length at most $4\sqrt{R_s}$. Indeed, start with its leftmost interval and read the others in order of their starts, retaining only those extending the rightmost endpoint. Each extender starts in the last retained interval and has at most half its radius. Sum the geometric series. Each component therefore meets at most two of the displayed bins, since their widths exceed $4\sqrt{R_s}$. Charge these deletions to the leftmost start $i$ of that component. Then $j$ is the largest start less than $i$ whose interval contains $i$. Any intermediate such start would belong to this same component, contrary to the choice of $i$. Hence each $i$ receives at most one charge over all $j$. At most $2|\mathcal J|$ bins are lost. In particular the $D_j$ are pairwise disjoint and, increasing $S$ again,
+\begin{equation}\label{eq:packing}
+ \sum_{j\in\mathcal J} b_j^*\ge
+ \frac1{64\log\Lambda}\sum_{j\in\mathcal J}s_j.
+\end{equation}
+
+\paragraph{A second path.}
+Fix a realization and $j\in\mathcal J$. Draw an independent trajectory $Y$ with the conditional law given only the realized history through $j-1$. Its time-$j$ symbol differs from the realized symbol with probability $1-p_j\ge1/2$. The common previous symbol gives $|X_j-Y_j|\le 3\beta/2$. On a difference of symbols, if $|X_j-Y_j|<1/8$, then $Y_j$ is within $1/8$ of a rounding boundary. In that case $k(Y_j)\ge c_0>0$. In the other case apply \eqref{eq:pair} on each retained bin. Consequently, writing $\E_j$ for expectation over this alternative,
+\[
+ \frac{cm}{2}b_j^*
+ \le\sum_{i\in D_j} k(X_i)
+   +\E_j\sum_{i=j+1}^{j+R_s} k(Y_i)
+   + C_0 m s\,\E_j k(Y_j)
+\]
+with $C_0$ independent of $m,S$. Take expectations and sum over remaining times. The first term contributes at most $W$. For the other terms keep only the conditions $s_j=s$ and $j+R_s\le n$. The conditional expectations on the right now depend only on the earlier history and $s$, so \eqref{eq:rarity} bounds their total contribution by
+\[
+ W\sum_{s\ge S}M_0e^{-s}(R_s+C_0m s)\le W
+\]
+for sufficiently large $S$. Combining this estimate with \eqref{eq:packing} and \eqref{eq:good} gives $\E U\le C_1(\log\Lambda/m)W+O_S(1)$ with $C_1$ independent of $m$. Choose $m$ sufficiently large and then $S$ as above.
+\end{proof}
+
+\section{Adding independent sparse frequencies}\label{sec:add}
+We use discrete Shannon entropy $\ent$. Let $(X_i,P_i)$, $1\le i\le m$, be independent pairs of finite-valued random variables. Each $X_i$ has a symmetric real law and $|X_i|\le\beta^n$. The auxiliary variable $P_i$ can depend on $X_i$. Here $P_i$ is local notation, unrelated to the earlier prefix laws. No symmetry conditional on $P_i$ is assumed. Write
+\[
+ X_{ij}=\beta^{j-n}X_i,\quad W_j=\sum_i \E k(X_{ij}),\quad
+ W=\sum_{j=0}^n W_j,\quad Z=\sum_i X_i .
+\]
+
+\begin{prop}[Information retained by addition]\label{prop:add}
+For every $\eps>0$ there are $w,\delta>0$ and $C<\infty$ such that if $W_j\le\delta$ for all $0\le j\le n$, then
+\begin{equation}\label{eq:add}
+ \ent(\floor{Z/w})\ge \sum_i\ent(\floor{X_i}\mid P_i)-\eps W-Cm .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use offsets $a_{ij}$ independent and uniform in $[1/4,3/4]$, independent of the pairs. All the following entropy calculations can be performed for fixed offsets and then averaged. The entropies concern only finite-valued variables. Let $b_{ij}=B_{a_{ij}}(X_{ij})$. Given all the parameters, the $m$ symbol sequences are independent. Their joint conditional entropy is at least the sum on the right of \eqref{eq:add} minus $m\log3$, since $b_{in}$ determines $\floor{X_i}$ up to at most three choices. We bound the entropy still needed to reveal the symbols given the observation $\floor{Z/w}$, the parameters and the offsets.
+
+Reveal the symbols in order of $j$, starting with $j=0$ at cost at most $m\log3$. At later times consider the child probabilities for each history using only its own parameter and preceding symbols. Fix a small $\tau>0$ from Lemma~\ref{lem:rare}. First reveal for each component the symbol if its child probability is less than $\tau$, and a common mark otherwise. At each history the entropy of this tag is bounded by
+\[
+ (1+1/\log(1/\tau))\sum_{p<\tau} p\log(1/p),
+\]
+since $-(1-r)\log(1-r)\le r$ for the total rare probability $r$. Conditioning on additional information can only reduce the average entropy. Thus by Lemma~\ref{lem:rare}, also conditioning on each fixed value of the individual parameter, the total tag cost is at most $\eps W/4+O_\eps(m)$ for suitable $\tau$.
+
+Call a component active if at least two children have probabilities at least $\tau$. This event is determined by its history, parameter and offsets. For $c=1/(10(\beta+1))$, if both $\|X_{i,j-1}\|$ and $\|X_{ij}\|$ are at most $c$, the next symbol is the unique nearest integer to $\beta b_{i,j-1}$. On an active history the conditional probability of failure of this deterministic prediction is at least $\tau$. Since $k(t)\gg\|t\|^2$, the sum $A_j$ of probabilities of activity at step $j$ satisfies
+\begin{equation}\label{eq:active}
+ A_j\le C_\tau(W_j+W_{j-1}).
+\end{equation}
+When at least two components are active reveal all their symbols. By independence of the activity indicators, the expected number revealed this way is at most $A_j^2$. Hence the cost of these steps is at most $\sum_j A_j^2\log M_0\ll_\tau\delta W$.
+
+In the remaining case, if any symbol still needs to be specified, its index $i$ is known and all other symbols are known. Predict it by applying $B_{a_{ij}}$ to
+\[
+ \beta^{j-n} w\floor{Z/w}-\sum_{l\ne i} b_{lj}.
+\]
+This differs from the correct symbol only if
+\[
+ \left|\sum_{l\ne i}(X_{lj}-b_{lj})\right|>w
+ \quad\text{or}\quad
+ X_{ij}\text{ is within }2w\text{ of a boundary of }B_{a_{ij}} .
+\]
+For any fixed offsets each error $X_{lj}-b_{lj}$ has unconditional mean zero by oddness and symmetry. Its square is bounded by $C k(X_{lj})$ because the error is at most $3\|X_{lj}\|$. These errors are independent across $l\ne i$ and independent of the activity of $i$. The expected number of errors of the first kind at this step is thus at most $C A_j\delta/w^2$ by Chebyshev, dropping all requirements except activity of $i$. For the second kind drop even that requirement. For fixed $X_{ij}$ the probability over the offset is $O(w)$, and vanishes unless $\|X_{ij}\|\ge1/8$ for $w<1/16$. This gives a bound $Cw W_j$ after summing over $i$ and averaging.
+
+For completeness, a prediction of a symbol among at most $M_0$ possibilities costs at most $\eta$ plus $C_\eta$ times its conditional error probability, for any $\eta>0$. Use the entropy upper bound given by the cross entropy with a law assigning mass at least $\exp(-\eta)$ to the predicted symbol and at least $(1-\exp(-\eta))/M_0$ to each possibility. If a prediction is impossible, replace it by a possible one. The decision to make a prediction uses only revealed data. Thus the additional cost is at most
+\[
+ \sum_{j=1}^n\big(\eta A_j+C_\eta C(A_j\delta/w^2+w W_j)\big).
+\]
+Choose $\eta$ small depending on $\eps,\tau$, then $w$ sufficiently small, and finally $\delta$ sufficiently small. By \eqref{eq:active} the total conditional cost is at most $\eps W+O_\eps(m)$. The chain rule and the fact that conditioning only reduces the entropy of the observation prove \eqref{eq:add}.
+\end{proof}
+
+\begin{lemma}[Cost of addition]\label{lem:cost}
+With the same hypotheses and $W_j\le\delta$,
+\[
+ \E K_{v,n}(Z)\le (1+C\delta)W ,
+\]
+where $C$ is independent of $m,n,\delta$.
+\end{lemma}
+\begin{proof}
+The cosine formula for $a$ gives
+\[
+ a(x\pm y)=a(x)+a(y)-D\pm E,\quad
+ 0\le D\le C a(x)a(y),\quad |E|^2\le4a(x)a(y).
+\]
+Indeed $D$ is the weighted sum of the products of the two $1-\cos$ terms for the same digit pair. Each term at $x$ is at most $a(x)/\min_{i,j}p_i p_j$. The sine products are bounded by Cauchy--Schwarz and $\sin^2 t\le2(1-\cos t)$. Thus the mean of $a(x+y),a(x-y)$ is at most $a(x)+a(y)$, and
+\[
+ \left|g_v(x+y)g_v(x-y)-g_v(x)^2g_v(y)^2\right|\le C a(x)a(y).
+\]
+All factors are bounded away from zero, so taking logarithms and multiplying by $\theta$ gives
+\[
+ \tfrac12(k(x+y)+k(x-y))\le k(x)+k(y)+C a(x)a(y).
+\]
+Add the independent symmetric terms at time $j$ in order. The expected $a$ of a partial sum is at most the sum of the expected $a$'s. Hence the expected $k$ of the full sum is at most $W_j+C W_j^2$ since $a\ll k$. Sum over $j=1,\ldots,n$.
+\end{proof}
+
+\begin{remark}\label{rem:shift}
+The rare-transition estimate is unchanged when the initial variable
+$X_0$ ranges over an arbitrary translate of an interval of length one.
+Only differences of two paths with the same preceding symbol were
+used. Likewise in Proposition~\ref{prop:add} we may allow each
+$\beta^{-n}X_i$, conditional on $P_i$, to be in a translated interval
+of length one, with the translate depending on $P_i$. The initial
+symbol still has at most three choices given the parameter.
+Unconditional symmetry is still required for the rounding errors.
+\end{remark}
+
+\section{Summability on geometric shells}\label{sec:finish}
+The argument below isolates the estimate also used in \cite{thirds}.
+For a fixed mesh $h>0$ put
+\[
+ A_u(n)=\sup_{J:\,|J|=\beta^n}\
+                      \sum_{hj\in J}G_{u,n}(hj).
+\]
+Assume for some $0<u<v<1$ that
+\begin{equation}\label{eq:transbound}
+                            \log A_u(n)=o(n).
+\end{equation}
+For $0<w\le1$ and a finite-valued variable $Y$ supported in a union
+of $b$ intervals of length $\le m\beta^r$, $m\ge1$, we have
+\begin{equation}\label{eq:upper}
+ \ent(\floor{Y/w})\le\frac uv\E K_{v,r}(Y)+\log A_u(r)
+                         +\log(b(m+1))+O_w(1).
+\end{equation}
+Indeed assign each occupied cell the supremum of $G_{u,r}$ on it.
+The sum of the suprema is $O_w(b(m+1)A_u(r))$ by the uniform bound
+on the logarithmic derivative, comparing cells with the nearest grid
+points. Use the entropy upper bound from the probability vector
+proportional to these weights and \eqref{eq:slack}.
+
+\begin{lemma}\label{lem:profile}
+Under \eqref{eq:transbound} there is no sequence of integers
+$N\to\infty$ and finite-valued random variables $T$ for which the
+following hold with uniform constants. Write
+$T_j=\beta^{j-N}T$ for $-N\le j\le N$ and
+$L(r)=\sum_{j=1}^r\E k_v(T_j)=\E K_{v,r}(T_r)$. Assume
+\begin{equation}\label{eq:starting}
+ \diam\supp(\law T_0)\le1,\qquad
+                   \sum_{j=-N}^0\E k_v(T_j)=O(1),
+\end{equation}
+and
+\begin{equation}\label{eq:nearoptimal}
+ \ent(\floor{T_r})\ge L(r)-O(\log N)\quad(1\le r\le N),
+ \qquad L(\lfloor\sqrt N\rfloor)/\log N\longrightarrow\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:upper} to $Y=T_r$ with $b=m=w=1$. Since $u/v<1$,
+\eqref{eq:nearoptimal} and monotonicity give, uniformly for
+$\sqrt N\le r\le N$,
+\begin{equation}\label{eq:sparse}
+              L(r)=o(r),\qquad L(r)/\log N\longrightarrow\infty .
+\end{equation}
+Select an integer power of two $n\in[2\sqrt N,N]$ with $L(n)\le8L(n/2)$. Otherwise the growth over at least $\tfrac12\log_2 N-O(1)$ dyadic steps contradicts the bound $L(N)=O(N)$, using \eqref{eq:sparse} at the first step. Fix a small constant $\alpha>0$ and set $m=\floor{\alpha n/L(n)}$. By \eqref{eq:sparse}, $m$ tends to infinity and $m\log N=o(n)$. Draw independent copies $T^i$ of $T$, with independent uniform shifts $r_i\in\{0,\ldots,n/2-1\}$ and independent uniform signs $\sigma_i$. In Proposition~\ref{prop:add} with Remark~\ref{rem:shift} take
+\[
+ X_i=\sigma_i T^i_{n-r_i},\qquad P_i=(r_i,\sigma_i).
+\]
+Thus $X_{ij}=\sigma_i T^i_{j-r_i}$. By the backward bound in \eqref{eq:starting}, indices $j-r_i\le0$ have bounded total cost for each copy. Consequently
+\begin{align*}
+ W_j&\le(2m/n)(L(n)+O(1))\le 3\alpha,\\
+ W&=\sum_i\E L(n-r_i)+O(m)\asymp m L(n)\asymp\alpha n.
+\end{align*}
+The lower bound uses $L(n-r_i)\ge L(n/2)\ge L(n)/8$. By \eqref{eq:nearoptimal}, and since reflection changes the entropy of the integer part by at most $\log 2$,
+\[
+ \sum_i\ent(\floor{X_i}\mid P_i)\ge W-O(m\log N).
+\]
+Choose $\eps$ with $1-\eps>u/v$. Use Proposition~\ref{prop:add} to choose $w,\delta$ and decrease $\delta$ so that $(u/v)(1+C\delta)<1-\eps$ for the constant of Lemma~\ref{lem:cost}. Take $3\alpha\le\delta$. Conditional on all the shifts and signs, $Z$ is supported on an interval of length at most $m\beta^n$. Thus for the unconditional upper bound in \eqref{eq:upper} at most $n^m$ intervals suffice, costing $O(m\log N)=o(n)$ extra. The entropy of $\floor{Z/w}$ is now bounded below by $(1-\eps)W-o(n)$ and above, by \eqref{eq:upper}, Lemma~\ref{lem:cost} and \eqref{eq:transbound}, by
+\[
+ (u/v)(1+C\delta)W+o(n).
+\]
+Since $W\gg\alpha n$ this is impossible.
+
+\end{proof}
+
+\begin{proposition}\label{prop:shells}
+Suppose \eqref{eq:transbound} and
+\begin{equation}\label{eq:localdom}
+              A_v(r)\ll S_v(N)\qquad(0\le r\le N).
+\end{equation}
+Then $G_{v,\infty}$ is integrable with every weight
+$(1+\log(2+|t|))^A$, $A>0$.
+\end{proposition}
+\begin{proof}
+Set
+\[
+ J_N=\sum_{\beta^{N-1}<hj\le\beta^N}G_{v,\infty}(hj).
+\]
+We claim that $J_N=O_B(N^{-B})$ for every $B$. If this fails, then for some fixed $B$ and arbitrarily large $N$,
+\begin{equation}\label{eq:shell}
+ J_N\ge N^{-B}S_v(N) .
+\end{equation}
+Indeed this is immediate for bounded $S_v(N)$ after increasing $B$. For unbounded $S_v(N)$ it holds with $B=2$ along a subsequence since $S_v(N)-S_v(N-1)=2J_N$ and $\prod_{N\ge 2}(1-2/N^2)>0$.
+
+For these $N$ draw $T$ on the positive shell with probabilities $G_{v,\infty}(hj)/J_N$. Write $T_j=\beta^{j-N}T$ for integer $j\le N$ and
+\[
+ L(r)=\sum_{j=1}^r\E k_v(T_j)=\E K_{v,r}(T_r),\qquad 1\le r\le N .
+\]
+We have $\ent(T)\ge L(N)+\log J_N$. Given $\floor{T_r}$ the possible values of $T$ lie in an interval of length $\beta^{N-r}$. The sum of $G_{v,N-r}$ on this interval is $O(A_v(N-r))=O(S_v(N))$ by \eqref{eq:localdom}. Applying the entropy upper bound with weights $G_{v,N-r}$ within each cell gives
+\[
+ \ent(T\mid\floor{T_r})\le L(N)-L(r)+\log S_v(N)+O(1).
+\]
+Thus by \eqref{eq:shell},
+\begin{equation}\label{eq:lower}
+ \ent(\floor{T_r})\ge L(r)-O(\log N).
+\end{equation}
+
+Here $1/\beta<T_0\le1$, so \eqref{eq:starting} follows from
+$k_v(t)\ll t^2$ and the second part of \eqref{eq:nearoptimal} follows
+from \eqref{eq:forced}. This contradicts Lemma~\ref{lem:profile}.
+Thus $J_N$ decreases faster than every negative power of $N$.
+Evenness gives summability with every logarithmic weight on $h\Z$.
+The uniform logarithmic derivative bound transfers this to the integral.
+\end{proof}
+
+\begin{proof}[Completion of the square test]
+Take $\theta=1$ and $u<v$ both sufficiently near one.
+Proposition~\ref{prop:zero} gives \eqref{eq:transbound} and
+$A_v(r)\ll I_v(r)\ll S_v(r)\le S_v(N)$. Proposition~\ref{prop:shells}
+and $|\widehat\nu|^2\le G_{v,\infty}$ give \eqref{eq:log}.
+By Plancherel, the inverse transform is an $L^2$ function
+representing $\nu$, as one sees by testing on smooth compactly
+supported functions. Openness gives a higher exponent. Conversely
+a density in $L^r$ for $r>2$ belongs to $L^2$ by compact support.
+This completes Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Higher moments from periodic subseries}
+The two sufficient statements of Theorem~\ref{thm:higher} follow
+from a Fourier power estimate. The parameter $s$ here is an exponent
+of the transform.
+
+\begin{proposition}\label{prop:powers}
+Let $\beta$ be admissible and $0<s\le2$. If $s h_2>2\chi$, then
+\[
+ \int_\R (1+\log(2+|t|))^A|\widehat\nu(t)|^s\,\dd t<\infty
+                                \qquad(A>0).
+\]
+\end{proposition}
+\begin{proof}
+As in Section~\ref{sec:pressure} take $\lambda>0$. Choose
+$\chi/h_2<\alpha<s/2$ and arbitrarily large integers $k$ with
+$\beta^k$ admissible. If $\beta$ is not an algebraic integer, no
+positive power is one. Otherwise use an expanding conjugate $z$
+and choose $k$ with $z^k\ne\beta^k$. Put $m=\lfloor\alpha k\rfloor$.
+
+Use only the first $m$ positions of every $k$-block. Denote the
+resulting law by $\rho$. Its block digits have law $P_m$ and its
+ratio is $\lambda^k$. Its collision entropy rate per block $h_2'$
+satisfies
+\[
+      h_2'\ge k h_2-H_2(P_{k-m})=m h_2-o(k)>k\chi .
+\]
+Indeed the whole sum for $n$ blocks is a function of the retained
+sum and $n$ independent omitted block sums, with all those inputs
+independent. Use additivity on independent products and monotonicity
+under merging, divide by $n$, and let $n\to\infty$ before taking $k$
+large. This argument does not require any preservation of separation
+under omission.
+
+Fix such a period. The square test applied to $\rho$ gives
+\eqref{eq:log} for its transform. Each factor of $|\widehat\nu(t)|$
+appears at most $m$ times in $\prod_{0\le j<k}|\widehat\rho(\lambda^jt)|$.
+Since the factors lie in $[0,1]$,
+\[
+ |\widehat\nu(t)|^s\le|\widehat\nu(t)|^{2m/k}
+ \le\left(\prod_{j=0}^{k-1}|\widehat\rho(\lambda^jt)|^2\right)^{1/k}
+ \le\frac1k\sum_{j=0}^{k-1}|\widehat\rho(\lambda^jt)|^2 .
+\]
+Each of the finitely many changes of scale preserves the weighted
+integrability property. This proves the result.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:higher}]
+For $q\ge2$ take $s=q/(q-1)$ in Proposition~\ref{prop:powers} and
+apply the inverse Hausdorff--Young inequality. For the continuity
+claim take $s=1$ and use Fourier inversion. To estimate the modulus
+at distance $r$, bound the difference of the two exponentials by
+$2\pi r^{1/2}$ for $|t|\le r^{-1/2}$ and by two outside this interval.
+The weight in the proposition bounds the outer integral by
+$O_A((\log(2/r))^{-A})$. The continuous representative is nonnegative
+everywhere because it is nonnegative almost everywhere.
+\end{proof}
+
+\section{Finite tests and examples}\label{sec:examples}
+The finite bound of \cite{spectrum} gives constants $C,s\ge0$ fixed
+by the system, common to the orders, with
+\[
+     \frac{H_q(P_n)-C-s\log n}{n}\le h_q\le\frac{H_q(P_n)}{n}.
+\]
+Thus a certified upper bound at most $\chi$ suffices for a negative
+test at orders one and two. A certified lower bound strictly above
+$\chi$ suffices for a positive test. Using the lower bound numerically
+requires control of its constants. The estimate alone gives no
+finite decision procedure for equality. Below we supply a direct
+lower bound in an overlapping example.
+
+\subsection{Every finite order has a boundary example}
+For $\lambda=2/3$ and any $q>1$ there is a $p\in(0,1/2)$ with
+\[
+                p^q+(1-p)^q=(2/3)^{q-1}.
+\]
+The continuous left side decreases from $1$ to $2^{1-q}$.
+Here $h_1>h_q=\chi$ by strict monotonicity of the R\'enyi entropy
+of a nonuniform binary digit. Hence the law has a density, its
+$L^q$ dimension is one, and its density is outside $L^q$.
+In particular no common exponent $q>1$ works for all absolutely
+continuous biases at this one base. For $q=2$ the critical
+$p=1/2-\sqrt3/6$ is explicit.
+
+Two rational examples illustrate how different the failures can be.
+For $p=1/5$, $\bH(p)>\log(3/2)$ but $p^2+(1-p)^2=17/25>2/3$,
+where $\bH(p)=-p\log p-(1-p)\log(1-p)$. For $p=141/1000$
+the law has a density even though it fails $L^{101/100}$.
+The first strict test follows by comparing
+$(3/2)^{1000}$ with the larger $(1000/141)^{141}(1000/859)^{859}$.
+For the second, raising the bounds below to the hundredth power
+checks them by integer arithmetic,
+\[
+ \begin{split}
+ p^{101/100}&>0.138264696,\qquad
+ (1-p)^{101/100}>0.857695428,\\
+ (2/3)^{1/100}&<0.995954<0.138264696+0.857695428 .
+ \end{split}
+\]
+
+\subsection{Two biases with exact coincidences}
+Let $\phi=(1+\sqrt5)/2$, $\beta=\sqrt\phi$, $\lambda=\beta^{-1}$.
+Since $1=\lambda^2+\lambda^4$, the words $10000$ and $00101$
+coincide. The norm of $\phi$ in $\Q(\sqrt5)$ is $-1$, so $\phi$
+is not a square in this field. Thus $-\beta$ is a conjugate of
+$\beta$ and the base is admissible. Write
+$U_n=\sum_{j<n}D_j\phi^{-j}$. Even and odd positions give
+$X_{2n}=U_n+\lambda U_n'$ with independent copies. The two
+\emph{values} are recovered from the total by linear independence of
+$1,\lambda$ over $\Q(\phi)$. In particular $H_1(P_{2n})=2H(U_n)$.
+We have $0.24060<\chi<0.24061$.
+
+\hintheading{At $p=33/500$ the law is singular}
+The letter entropy exceeds $0.24316$. In $U_3$ the words $100$
+and $011$ coincide, with combined mass $p(1-p)$ and conditional
+probabilities $1-p,p$. Consequently
+\[
+          h_1\le H(U_3)/3
+          \le(1-p(1-p)/3)\bH(p)<0.23818<\chi.
+\]
+Using the digit entropy without merging gives the wrong answer.
+
+\hintheading{At $p=1/10$ there is a density outside $L^2$}
+Retain blocks of $14$ digits in $U_{17k}$, conditioning on the
+three intervening digits after each block. Distinct block sums have
+distance greater than $\phi^{-15}$. Indeed, multiply a nonzero
+difference by $\phi^{13}$ to get an algebraic integer. The absolute
+value of its conjugate is at most $\sum_{j<14}\phi^{-j}<\phi^2$.
+Now use the norm bound. In units of the first differing block,
+all later blocks can change the difference by at most
+$\sum_{j\ge17}\phi^{-j}=\phi^{-15}$. Thus the retained block values
+are recovered from the total given the intervening letters. This gives
+\[
+            h_1\ge H(U_{14})/17>4.17829/17>0.24578>\chi.
+\]
+On the other hand $p^2+(1-p)^2=0.82>\lambda$, so even the
+single-letter upper bound on $h_2$ rules out square integrability.
+Each of the two infinite constituent laws in the even--odd splitting
+is singular since its entropy rate is at most
+$\bH(1/10)<\log\phi$, incompatible with absolute continuity by the
+quantization argument of Section~\ref{sec:strict}.
+
+\hintheading{Checking the finite inequalities}
+Starting at zero, represent $\phi^{13}U_{14}$ by iterating
+$(x,y)\mapsto(y+D,x+y)$ in the basis $1,\phi$. Accumulate integer
+weights with multipliers $9,1$ and merge equal pairs. This gives
+$1,596$ atoms of total integer weight $10^{14}$. The accompanying
+\texttt{checks/golden.py} bounds the entropy between $4.17829$ and
+$4.17830$. It reduces logarithms by powers of two to $1\le u\le2$
+and sums the first twelve terms of twice the series of
+$\operatorname{arctanh}((u-1)/(u+1))$, with a geometric upper bound
+on the remainder. The check uses rational arithmetic throughout.
+
+\hintheading{A singular distribution of full dimension}
+The Shannon rate varies continuously in $p$. Couple two Bernoulli
+letters so that the probability of mismatch is
+$\delta=|p-p'|$. A mismatch record, with the two letters at each
+mismatch, has entropy at most $\bH(\delta)+2\delta\log 2$ per digit.
+Given this record either sum determines the other, so the same
+quantity bounds $|h_1(p)-h_1(p')|$. Hence some $p_*\in(0.066,0.10)$
+has $h_1(p_*)=\chi$. The law is singular by Theorem~\ref{thm:main}
+and has dimension one by \cite{KKd,OAd,spectrum}. This argument
+does not assert uniqueness of the transition.
+
+\section{Formalization in Lean}
+Names in the table are relative to the indicated subnamespace
+of \lname{Astra}. The positive-ratio results on normalized alphabets
+use the normalization and sign reductions discussed above.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Result & Lean declaration or group\\\midrule
+Signed density tests &
+\lname{RandomSeries.absolute_continuity},
+\lname{RandomSeries.singularity},
+\lname{RandomSeries.square_integrability},
+\lname{RandomSeries.beyond_two}\\
+Openness and necessity &
+\lname{RandomSeries.improve},
+\lname{RandomSeries.moment_necessary}\\
+Strictness and offsets &
+\lname{Spacing.entropy_drop}, \lname{Spacing.close_apart}\\
+Weighted square integral & \lname{Square.square_and_log}\\
+Higher powers and continuity &
+\lname{Regularity.fourier_moments},
+\lname{Regularity.higher_of_entropy},
+\lname{Regularity.continuous_of_entropy}\\
+Bias examples &
+\lname{Orders.full_dimension_rough},
+\lname{Orders.square_boundary},
+\lname{Renyi.binary_141}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof of the Shannon surplus uses a nearby order above
+one. The exposition uses entropy submodularity directly. For the square
+test we obtained the preliminary subexponential estimate from the
+dimension theorem applied to the random difference law. The formal
+development uses a separate estimate for frequency sums. The proof
+of higher integrability in Lean uses level sets and Plancherel in place
+of the short Hausdorff--Young argument. The two numerical golden-ratio
+bias bounds have a separate arithmetic check. They are distinct from
+the formally verified prefix counts at the same base in \cite{prefix}.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#criteria}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the strictness argument in Section~\ref{sec:strict}, the passage
+from pairs of subwords to a density in Section~\ref{sec:analytic},
+and the Fourier estimates in Sections~\ref{sec:pressure}--\ref{sec:finish}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{Hok}
+S.~Hokanson and various engines of disempowerment,
+\href{https://github.com/shok-ing/algebraic-dynamics}{Sparse corrections in algebraic dynamics.
+Fourier decay of Bernoulli convolutions and arithmetic applications},
+preprint and Lean formalization, 12 December 2026.
+
+\bibitem{Kit}
+S.~Kittle, Absolutely continuous self-similar measures with exponential separation, \href{https://doi.org/10.24033/asens.2589}{\emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{57} (2024), 1191--1231}.
+
+\bibitem{KKd}
+S.~Kittle and C.~Kogler, The exact overlaps conjecture for
+self-similar measures on the real line, \arx{2610.10511}.
+
+\bibitem{KKi}
+S.~Kittle and C.~Kogler, On $L^p$ density of
+self-similar measures and Bernoulli convolutions, \arx{2611.17277}.
+
+\bibitem{OAd}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+preprint, September 2026.
+
+\bibitem{OAc}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-classification-and-non-Pisot-singularity-for-Bernoulli-convolutions-October-3-2026}{Arithmetic classification and non-Pisot singularity for Bernoulli convolutions},
+preprint, October 2026, section on the arithmetic criterion.
+
+\bibitem{PS}
+J.~Paik and Y.~Shmalo, \href{https://github.com/yspennstate/absolute-continuity-of-bernoulli-convolutions-and-pointwise-limits-for-prefix-counts}{Absolute continuity of Bernoulli convolutions and pointwise limits for prefix counts}, preprint, 15 December 2026. \href{https://doi.org/10.5281/zenodo.25234321}{Zenodo 25234321}.
+
+\bibitem{Sh}
+P.~Shmerkin, On Furstenberg's intersection conjecture,
+self-similar measures, and the $L^q$ norms of convolutions,
+\href{https://doi.org/10.4007/annals.2019.189.2.1}{\emph{Ann. of Math.}
+(2) \textbf{189} (2019), 319--391}.
+
+\bibitem{Sol}
+B.~Solomyak, On the random series $\sum\pm\lambda^n$
+(an Erd\H os problem),
+\href{https://annals.math.princeton.edu/1995/142-3/p06}{\emph{Ann. of Math.}
+(2) \textbf{142} (1995), 611--625}.
+
+\bibitem{Var}
+P.~P.~Varj\'u, Absolute continuity of Bernoulli convolutions for algebraic parameters, \href{https://doi.org/10.1090/jams/916}{\emph{J. Amer. Math. Soc.} \textbf{32} (2019), 351--397}.
+
+\bibitem{thirds}
+\emph{Continuous densities for Bernoulli convolutions at two thirds}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/thirds.pdf}{companion preprint}, 2026.
+
+\bibitem{prefix}
+\emph{Counting prefixes of expansions with exact overlaps}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/prefixes.pdf}{companion preprint}, 2026.
+
+\bibitem{spectrum}
+\emph{Exact sums and R\'enyi dimensions of homogeneous self-similar measures}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/spectrum.pdf}{companion preprint}, 2026.
+
+\bibitem{arithmetic}
+\emph{Fourier decay of algebraic Bernoulli convolutions}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/fourier.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

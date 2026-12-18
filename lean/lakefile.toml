@@ -1,0 +1,12 @@
+name = "Astra"
+version = "0.1.0"
+defaultTargets = ["Astra"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Astra"
+globs = ["Astra.+", "Many.+", "Overlap.+", "Renyi.+", "Distinct", "Algebraic", "BinaryLaw", "Nonintegral", "Nonunits"]

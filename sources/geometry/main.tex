@@ -1,0 +1,591 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\lname}[1]{\textnormal{\small\texttt{\detokenize{#1}}}}
+\newcommand{\Ent}{\operatorname H}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\dimh}{\dim_{\rm H}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\lowdim}{\underline d_\mu}
+\newcommand{\updim}{\overline d_\mu}
+
+\title[Local dimensions and level sets]{Local dimensions and level sets\\ of homogeneous self-similar measures}
+\date{18 December 2026}
+\subjclass[2020]{Primary 28A80; Secondary 28A78, 37A35}
+\keywords{Multifractal formalism, local dimension, exact overlaps, self-similar measures}
+\hypersetup{pdftitle={Local dimensions and level sets of homogeneous self-similar measures}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+We study the local dimensions of a self-similar measure on the
+line whose defining similarities have the same signed ratio
+$\lambda$. If the Shannon entropy rate of its finite sums is at most
+$\log(1/|\lambda|)$, the Legendre formula gives the Hausdorff
+dimension of every level in the range detected by nonnegative
+moments. At larger entropy the only possible exception is an open
+interval of slopes at a single corner of the pressure function.
+Both endpoints of the range are attained, even when a level has
+Hausdorff dimension zero. The proof selects separated finite sums
+after changing their probabilities at successive scales.
+\end{abstract}
+\maketitle
+
+\section{The spectrum of local dimensions}\label{s:results}
+The moment spectrum bounds the Hausdorff dimension of each set on
+which a measure has prescribed local dimension. Equality at
+a differentiability point does not decide what happens at a corner.
+We show that for a common contraction on the line, at most one
+corner can leave an interval of exponents unresolved in the
+range visible to nonnegative moments.
+
+Let $D_j$ be independent copies of a finitely supported real random
+variable, $0<|\lambda|<1$, and write
+\[
+ X_n=\sum_{j<n}\lambda^j D_j,\qquad
+ X=\sum_{j\ge0}\lambda^j D_j,\qquad
+ P_n=\law(X_n),\qquad \mu=\law(X),\qquad K=\supp\mu .
+\]
+Indices start at zero. Put $\chi=\log|\lambda|^{-1}>0$. At $x\in K$
+the lower and upper local dimensions $\lowdim(x)$ and $\updim(x)$
+are the lower and upper limits, respectively, of
+\[
+                       \frac{\log\mu(B(x,r))}{\log r}
+                         \qquad(r\downarrow0).
+\]
+We use closed balls. Write
+$E(a)=\{x\in K:\lowdim(x)=\updim(x)=a\}$ and denote Hausdorff
+dimension by $\dimh$.
+
+\subsection{Exact and metric pressures}
+Write $\Ent_q$ for R\'enyi entropy on a finite probability vector,
+with the conventions
+\[
+ \Ent_0(P)=\log\#\supp P,\quad
+ \Ent_1(P)=-\sum_vP(v)\log P(v),\quad
+ \Ent_\infty(P)=-\log\max_vP(v).
+\]
+At other orders $q>0$ use
+$\Ent_q(P)=(1-q)^{-1}\log\sum_vP(v)^q$. Sums over atoms are always
+over positive masses. Set
+\[
+ h_q=\lim_n\frac{\Ent_q(P_n)}n,\qquad
+ F(q)=\lim_n\frac{\log\sum_vP_n(v)^q}{n\chi}
+                  =(1-q)h_q/\chi\qquad(0\le q<\infty).
+\]
+Thus $F$ already includes division by $\chi$. All equal values have
+been merged. Let $\cD_r$ be the grid of half-open intervals of
+length $r$, and define the metric pressure
+\[
+           P(q)=\lim_{r\downarrow0}
+           \frac{\log\sum_{I\in\cD_r:\,\mu(I)>0}\mu(I)^q}
+                {\log(1/r)} .
+\]
+Our sign convention makes both functions convex. In the common
+notation $\tau(q)=-P(q)$, the function $\tau$ is concave.
+
+We use the following facts from \cite[Theorems~A--C]{spectrum}, for either sign of
+$\lambda$. The rates exist and $h_q$ is continuous on $[0,\infty]$
+and nonincreasing. The metric pressure is given by
+\begin{equation}\label{e:pressure}
+ \begin{aligned}
+ P(0)&=\min(1,F(0)),\\
+ P(q)&=\inf_{q\le t\le1}
+           \left(1-\frac qt+\frac qt F(t)\right) &&(0<q<1),\\
+ P(q)&=\max(1-q,F(q)) &&(1\le q<\infty).
+ \end{aligned}
+\end{equation}
+Also $\mu$ is exact dimensional with dimension
+$\min(1,h_1/\chi)$. Only these inputs and a finite list bound
+recalled below will be needed.
+
+\subsection{The interval seen by nonnegative moments}
+Put
+\begin{equation}\label{e:values}
+ u=\min(1,h_\infty/\chi),\qquad v=-P'_+(0),\qquad
+ B(a)=\inf_{q>0}\big(P(q)+qa\big).
+\end{equation}
+Both endpoint numbers are finite and $0\le u\le v$. The pressure is
+continuous from the right at zero. In particular $B(v)=P(0)$.
+We prove these elementary facts in Section~\ref{s:convex}.
+
+\begin{main}[Entropy at or below the threshold]\label{t:sub}
+If $h_1\le\chi$, then for every $a\in[u,v]$ the level $E(a)$ is
+nonempty and
+\begin{equation}\label{e:formula}
+                        \dimh E(a)=B(a).
+\end{equation}
+\end{main}
+
+\begin{main}[Endpoints and the possible exception]\label{t:super}
+For every system above, $E(a)$ is empty when $a<u$. At $a=u$ and
+$a=v$ the levels are nonempty and \eqref{e:formula} holds. In
+particular
+\[
+               \dimh E(v)=\dimh K=\min(1,h_0/\chi).
+\]
+If $h_1>\chi$ then $v=1$. In this case \eqref{e:formula} and
+nonemptiness hold on $[u,1]$ with at most the following exception.
+There may be a unique $q_c>1$ with $h_{q_c}=\chi$. The potentially
+unresolved exponents lie strictly inside
+\[
+                  -P'_+(q_c)<a<-P'_-(q_c)=1 .
+\]
+Throughout this interval the upper bound is
+$\dimh E(a)\le 1-q_c(1-a)$. No failure of equality is asserted.
+\end{main}
+
+When $a>v$, the nonnegative orders yield the constant upper bound
+$P(0)$. There may be further levels there. We do not use negative
+orders. For a constant digit $u=v=0$ and the only level is the
+singleton support.
+
+\subsection{Prior work}
+Feng \cite{Fe} proves the multifractal formalism at differentiability
+points of orders $q\ge1$ for self-conformal measures without
+separation. Under the asymptotically weak separation condition his
+Theorem~1.3 in \cite{FeS} covers the entire closed interval of
+exponents above. Barral and Feng \cite[Theorem~1.2]{BF} treat the
+low orders for dimensionally regular systems. For a decomposition
+of the spectrum under weak separation with further hypotheses see
+Rutar \cite{Ru}. The statements here use a common contraction on the
+line. They include exact coincidences and permit arbitrarily close
+distinct cylinders. In particular the proof of Theorem~\ref{t:sub}
+must also handle supporting lines at nondifferentiable orders and
+limits of orders tending to zero or infinity.
+
+The central argument constructs a probability on points where the
+upper local dimension is at most $a$, with a mass bound at all
+exponents less than $B(a)$. To make the local dimension equal to $a$
+we remove points of smaller lower dimension. The possible exception
+in Theorem~\ref{t:super} occurs where the geometry of the metric
+pressure can preclude the finite change of weights.
+
+\section{Pressure bounds and endpoints}\label{s:convex}
+The convexity of $P,F$ follows by H\"older's inequality before taking
+limits. Both are nonincreasing. For clarity, continuity of $P$ at
+zero and finiteness of $P'_+(0)$ also have a direct ball proof.
+For some $C>0$ and all sufficiently small $r$,
+$\mu(B(x,r))\ge r^C$ for every $x\in K$. Indeed a coding of $x$
+gives a cylinder of diameter at most $r$ at depth
+$\log(1/r)/\chi+O(1)$, of mass at least the smallest positive letter
+probability to that power. For $0\le q<1$, \cite{spectrum} also
+expresses $P(q)$ by replacing the grid sum with
+$\int\mu(B(x,r))^{q-1}\,\dd\mu(x)$. Thus
+$P(0)-Cq\le P(q)\le P(0)$.
+
+By \eqref{e:pressure}, $-P(q)/q\to u$ as $q\to\infty$. Also
+$P(q)+qu\ge0$ for $q>0$. Indeed the largest cell mass is
+$r^{u+o(1)}$ by the order-infinity result of \cite{spectrum}.
+The slopes of the convex function $P$ are between $-v$ and $-u$.
+It follows that $B(a)\ge0$ for $a\in[u,v]$, $B(a)=-\infty$ for
+$a<u$ and $B(a)=P(0)$ for $a\ge v$. Moreover
+\begin{equation}\label{e:sharp}
+           B(c)<B(a)\quad\text{whenever }u\le a\le v,\ c<a.
+\end{equation}
+For $a=v$ use $P'_+(0)=-v$. For $a<v$, $B(a)<P(0)$ by the same
+derivative, so any sequence approaching the infimum in \eqref{e:values}
+stays away from zero. Replacing $a$ by $c$ decreases its values by
+at least a fixed positive amount.
+
+\begin{lemma}\label{l:heavy}
+For $c\ge0$ let $H(c)=\{x\in K:\lowdim(x)\le c\}$. If $B(c)<0$,
+then $H(c)$ is empty. Otherwise $\dimh H(c)\le B(c)$.
+\end{lemma}
+\begin{proof}
+Fix $q>0$ and $\epsilon>0$. For each $x\in H(c)$ there are
+arbitrarily small dyadic radii $r$ with
+$\mu(B(x,r))\ge r^{c+\epsilon}$. This follows by increasing a
+witness radius to the next dyadic one and absorbing a factor of two
+in the exponent slack. The ball meets at most four grid intervals
+of length $r$, so some such interval has mass at least
+$r^{c+\epsilon}/4$. There are at most
+$4^q r^{-P(q)-q(c+\epsilon)+o(1)}$ of these intervals. Their
+threefold enlargements, or fivefold enlargements to include endpoints,
+cover all the corresponding centres. A negative exponent
+$P(q)+q(c+\epsilon)$ rules out such intervals for small $r$.
+Otherwise summing diameter powers over dyadic scales proves the
+upper bound $P(q)+q(c+\epsilon)$. Let $\epsilon$ tend to zero and
+take the infimum over $q$.
+\end{proof}
+
+In particular this gives the upper bounds in both theorems and
+emptiness below $u$. Counting all occupied grid intervals and taking
+closures gives $\dimh K\le P(0)$. Since the grid is locally finite,
+their closures cover the support.
+
+\section{Changing probabilities at a finite scale}\label{s:tilt}
+We first give a sufficient condition for constructing points.
+It uses the pressure of exact values.
+
+\begin{proposition}\label{p:construct}
+Let $a\ge0$ and $0\le b\le1$. Assume
+\begin{equation}\label{e:feasible}
+                  b\le F(t)+ta\qquad(t>0).
+\end{equation}
+There is a Borel probability $\eta$ carried by
+$\{x\in K:\updim(x)\le a\}$ such that for each $0<d<b$,
+$\eta(B(x,r))\le r^d$ for all $x\in\R$ and all sufficiently small
+$r>0$.
+\end{proposition}
+
+For $m\ge1$ and $w\in\cV_m=\supp P_m$ put
+\[
+ c_m(w)=-\frac{\log P_m(w)}{m\chi},\qquad
+ F_m(t)=\frac1{m\chi}\log\sum_{w\in\cV_m}P_m(w)^t.
+\]
+The cost $c_m$ is measured in units of the logarithmic scale of
+an $m$-letter cylinder. For fixed $m$ the following argument involves
+only a finite probability vector.
+
+\begin{lemma}\label{l:tilt}
+Under the assumptions of Proposition~\ref{p:construct}, given $\eps>0$, for every sufficiently
+large $m$ there is a positive probability vector $R$ on $\cV_m$ with
+\[
+        \sum_w R(w)c_m(w)\le a+\eps,\qquad
+        \frac{\Ent_1(R)}{m\chi}\ge b-\eps.
+\]
+\end{lemma}
+\begin{proof}
+The functions $F_m$ converge uniformly to $F$ on compact
+intervals by the finite approximation in \cite[Theorem~B]{spectrum}. Let
+$L=\log\#\supp D_0/\chi$, so $F_m(0)\le L$. Take $T>0$ large
+enough that $(L+\eps)/T<\eps$, and then $m$ large enough that
+\[
+              F_m(t)\ge b-ta-\eps\qquad (0\le t\le T).
+\]
+This includes zero by continuity. Write $R_t(w)$ for the normalized
+weights $P_m(w)^t$ and $C(t)=\sum_wR_t(w)c_m(w)$. Direct substitution
+gives
+\[
+          \frac{\Ent_1(R_t)}{m\chi}=F_m(t)+tC(t).
+\]
+If $C(0)\le a+\eps$, the uniform law works. Otherwise the entropy
+upper bound $L$ gives
+$C(T)\le a+(L-b+\eps)/T<a+\eps$. By continuity some $t\in(0,T)$
+satisfies $C(t)=a+\eps$. For this $t$ the displayed identity gives
+entropy at least $b-\eps+t\eps$ in the stated units.
+\end{proof}
+
+\begin{lemma}\label{l:family}
+Under the assumptions of Proposition~\ref{p:construct}, fix $A>\diam K+2$.
+For every $\delta>0$ there are arbitrarily large
+$n$ for which a nonempty set $G\subset\cV_n$ satisfies
+\begin{align}
+ |z-z'|&> A|\lambda|^n
+                           &&(z,z'\in G,\ z\ne z'),\label{e:dist}\\
+ P_n(z)&\ge e^{-(a+\delta)n\chi}
+                           &&(z\in G),\label{e:weight}\\
+ \#G&\ge e^{(b-\delta)n\chi} .\label{e:number}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose $0<\eps<\delta/5$. For any $z\in\R$ and length $k$ the
+number of $w\in\cV_m$ such that $z-w\in\lambda^m\cV_k$ is at most
+$L_m=e^C m^s$, where $C,s$ depend only on the original system.
+This is the list estimate of \cite[Lemma~2.1]{spectrum}, obtained by bounding
+the possible differences at a join. Take $m$ as in
+Lemma~\ref{l:tilt} with $\log L_m/(m\chi)<\eps$.
+
+Form a new series with digits $W_i$ independent of one another
+with law $R$ and contraction $\lambda^m$. Denote its law by $\rho$.
+Its support is $K$ since all $m$-letter values occur. Given a
+$k$-block total there are at most $L_m$ choices for the first
+block value. Once this value is fixed the remaining total is
+determined. Thus at most $L_m^{k-1}$ block tuples give the same
+total. Merging them costs at most $(k-1)\log L_m$ in Shannon
+entropy. By the exact-dimensional formula of \cite{spectrum},
+\[
+     \dimh\rho\ \ge\
+     \min\left(1,\frac{\Ent_1(R)-\log L_m}{m\chi}\right)
+     \ge b-2\eps .
+\]
+Here $\dimh\rho$ denotes the almost sure local dimension.
+
+Take $n=km$, $Z=\sum_{i<k}\lambda^{mi}W_i$ and
+$Y=\sum_{i\ge0}\lambda^{mi}W_i$. Independence for the
+\emph{original} law implies
+$P_n(Z)\ge\prod_{i<k}P_m(W_i)$. By the law of large numbers applied
+to $c_m(W_i)$, and exact dimensionality for the new law, with
+probability tending to one both
+\begin{align*}
+ P_n(Z)&\ge e^{-(a+2\eps)n\chi},\\
+ \rho(B(Y,(A+\diam K)|\lambda|^n))&\le e^{-(b-3\eps)n\chi}
+\end{align*}
+hold. The second inequality is automatic when $b\le3\eps$.
+
+For large $k$ these paths carry at least half of the probability.
+Take a maximal subset $G$ of their values $Z$ satisfying
+\eqref{e:dist}. For each selected value fix a witnessing path.
+The corresponding balls in the second inequality cover the
+projected good paths, since the scaled tails lie in $\lambda^n K$.
+Consequently
+$\#G\ge\frac12 e^{(b-3\eps)n\chi}$, implying \eqref{e:number}
+for large $k$. The weight bound follows from the first inequality.
+\end{proof}
+
+\section{Concatenation and exact levels}\label{s:levels}
+\begin{proof}[Proof of Proposition~\ref{p:construct}]
+Take families as in Lemma~\ref{l:family} with errors tending to zero.
+Use each family a finite positive number of times, repeating it
+sufficiently often that on reaching family number $i+1$, the total
+length already used is at least $i$ times the length of that next
+family. The resulting sequence of lengths $n_j$, sets $G_j$ and
+errors $\delta_j$ satisfies, with $N_j=n_1+\cdots+n_j$,
+\[
+ \frac{n_{j+1}}{N_j}\longrightarrow0,\qquad
+ \Delta_j=\sum_{i\le j}n_i\delta_i=o(N_j).
+\]
+The second assertion follows by splitting off any fixed initial
+segment of the sum.
+
+With $N_0=0$ take $\eta$ to be the law of
+$\sum_{i\ge1}\lambda^{N_{i-1}}Z_i$ with independent $Z_i$ uniform
+on $G_i$. Each fixed choice of the first $j$ values determines a
+cylinder
+\[
+        \sum_{i\le j}\lambda^{N_{i-1}} Z_i+\lambda^{N_j}K.
+\]
+Two such cylinders whose first differing choice is at $i$ are
+separated by more than $(A-\diam K)|\lambda|^{N_i}$, hence by
+more than $2|\lambda|^{N_j}$. Thus a ball of radius
+$|\lambda|^{N_j}$ meets at most one. Its $\eta$-mass is at most
+\[
+            \prod_{i\le j}(\#G_i)^{-1}
+              \le \exp[-\chi(bN_j-\Delta_j)].
+\]
+Since $N_{j+1}/N_j\to1$, inserting intermediate radii proves the
+claimed uniform mass bound for every $0<d<b$.
+
+Conversely a ball of radius $(1+\diam K)|\lambda|^{N_j}$
+centred at a point of the construction contains its whole
+$j$th cylinder. Under $\mu$ this cylinder has probability at least
+\[
+         \prod_{i\le j}P_{n_i}(Z_i)
+                \ge \exp[-\chi(aN_j+\Delta_j)] .
+\]
+Using the next smaller radius in this sequence to bound the mass at
+an intermediate radius gives $\updim\le a$ throughout the
+construction. This argument also gives at least one point when
+$b=0$.
+\end{proof}
+
+\begin{corollary}\label{c:attain}
+If $u\le a\le v$ and $b=B(a)$ satisfies \eqref{e:feasible},
+then $E(a)$ is nonempty of Hausdorff dimension $b$.
+\end{corollary}
+\begin{proof}
+Use $0\le b\le P(0)\le1$. If $b>0$, for every rational
+$0\le c<a$, Lemma~\ref{l:heavy} and \eqref{e:sharp} give
+$\dimh H(c)<b$ whenever $H(c)$ is nonempty. Each of these sets is
+$\eta$-null by Proposition~\ref{p:construct}, applying the mass
+bound at some $d$ strictly between $\dimh H(c)$ and $b$. Their
+union contains every point of lower local dimension $<a$. Hence
+$\eta(E(a))=1$, giving $\dimh E(a)\ge b$ by the same mass bound.
+If $b=0$, each $H(c)$ is empty by the strict inequality, and the
+construction still yields a point of $E(a)$. The upper bound follows
+from Lemma~\ref{l:heavy}.
+\end{proof}
+
+\section{Which exponents are attained?}
+\begin{proof}[Proof of Theorem~\ref{t:sub}]
+For $0<t<1$ the choice of the left endpoint in \eqref{e:pressure}
+gives $P(t)\le F(t)$. If $h_1\le\chi$, monotonicity implies
+$h_t\le\chi$ for $t\ge1$ and therefore $P(t)=F(t)$ on that
+half-line. Thus $b=B(a)$ satisfies \eqref{e:feasible} throughout
+$[u,v]$. Apply Corollary~\ref{c:attain}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:super}]
+Emptiness below $u$ has already been proved. If $h_1\le\chi$ the
+remaining claims follow from Theorem~\ref{t:sub}, the equality
+$B(v)=P(0)$ and the support upper bound.
+
+Suppose $h_1>\chi$. Then $F(t)\ge 1-t$ on $[0,1]$, so
+\eqref{e:pressure} gives $P(t)=1-t$ there and $v=1$. The exact
+dimension of $\mu$ is one. Hence $\mu(E(1))=1$ and
+$\dimh E(1)=1$ by the local mass bound at any smaller exponent
+on a positive-mass subset. In particular $\dimh K=1$.
+
+The convex function $G(t)=F(t)-(1-t)$ vanishes at $1$ and
+$G'(1)=1-h_1/\chi<0$ by continuity of $h_t$. Its zeros on
+$(1,\infty)$ are precisely the solutions to $h_t=\chi$. If there
+are none, $P(t)=1-t$ also for $t>1$, so that $u=v=1$ and we are
+done. Otherwise let $q_c$ be such a zero. A secant from a point
+strictly between $1$ and $q_c$ where $G<0$ to $q_c$ has positive
+slope. By convexity $G'_-(q_c)>0$ and $G>0$ thereafter. This
+proves uniqueness, as well as
+\[
+ P(t)=
+ \begin{cases}
+   1-t,&0\le t\le q_c,\\
+   F(t),&t\ge q_c,
+ \end{cases}
+ \qquad
+ u\le a_c:=-F'_+(q_c)<1.
+\]
+For $u\le a\le a_c$ the function $F(t)+ta$ is nonincreasing up
+to $q_c$, by its right derivative there. Its value at $q_c$ is
+$P(q_c)+q_c a\ge B(a)$. For $t\ge q_c$ the inequality follows
+from $F=P$. Corollary~\ref{c:attain} therefore applies to the whole
+closed interval $[u,a_c]$. Finally for $a_c<a<1$ the two one-sided
+derivatives of $P(t)+ta$ at $q_c$ have opposite signs. Its infimum
+is $1-q_c+q_ca$, giving the asserted upper bound.
+\end{proof}
+
+\subsection{Two examples with interval support}
+Consider independent binary digits with probabilities $p,1-p$, where $0<p<1$.
+If $\lambda$ is a rational number in $(1/2,1)$ there are no
+coincidences between different strings of the same length, by
+the rational root theorem. Thus
+\[
+              F(t)=\frac{\log(p^t+(1-p)^t)}{\chi}.
+\]
+The following examples illustrate two different roles of the
+ambient line in \eqref{e:pressure}.
+
+\begin{example}
+Let $\lambda=5/6$ and $p=1/65$. Here $h_0=\log2>\chi$ and
+$h_1\le h_{2/3}=\log(4913/4225)<\chi$. In particular $P(0)=1$
+and $P(2/3)\le F(2/3)<1/3$. Convexity gives $v>1$. Theorem~\ref{t:sub}
+produces a level of dimension one with exponent strictly larger
+than one. The measure itself gives full mass to a different level,
+at $h_1/\chi<1$. The role of sampling with respect to length in
+this example is discussed in \cite{prefix}.
+\end{example}
+
+\begin{example}
+Let $\lambda=2/3$ and $p=1/2-\sqrt3/6$. Now
+$p^2+(1-p)^2=2/3$, so $h_2=\chi$. Since $p\ne1/2$ we have
+$h_1>h_2$, hence $q_c=2$. The interval omitted by
+Theorem~\ref{t:super} is
+\[
+ -\frac{p^2\log p+(1-p)^2\log(1-p)}
+        {\chi(p^2+(1-p)^2)}<a<1.
+\]
+On that interval the upper bound is $2a-1$. This same parameter
+lies at the square-integrability boundary in \cite{criteria}.
+\end{example}
+
+\section{Formalization in Lean}
+The namespace is \lname{Astra.RandomSeries}. The formal pressure
+uses ball moments. Grid sums in the argument above have the same
+exponential rates, by \cite{spectrum}. The predicate
+\lname{realizes} includes nonemptiness, which matters when the
+Hausdorff dimension in the conclusion is zero.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration\\
+\midrule
+Proposition~\ref{p:construct}, measure construction & \lname{level_witness}\\
+Theorem~\ref{t:sub} & \lname{subcritical_spectrum}\\
+Possible exception, Theorem~\ref{t:super} & \lname{spectrum_or_interior}\\
+Uniqueness of its order & \lname{at_most_one_exception}\\
+Emptiness and attainment at the minimum & \lname{empty_below_minimum}, \lname{minimum_level}\\
+Largest level in the stated range & \lname{support_level}, \lname{full_size_level}\\
+Hausdorff dimension of the support & \lname{support_dimension}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#geometry}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the endpoint bounds in Section~\ref{s:convex}, changes of
+probability in Section~\ref{s:tilt} and the construction of level
+sets in Section~\ref{s:levels}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{BF}
+J.~Barral and D.-J.~Feng, On multifractal formalism for self-similar measures with overlaps, \href{https://doi.org/10.1007/s00209-020-02622-5}{\emph{Math. Z.} \textbf{298} (2021), 359--383}. \arx{2002.02319}.
+
+\bibitem{Fe}
+D.-J.~Feng, Gibbs properties of self-conformal measures
+and the multifractal formalism,
+\href{https://doi.org/10.1017/S0143385706000952}{\emph{Ergodic Theory
+Dynam. Systems} \textbf{27} (2007), 787--812}.
+
+\bibitem{FeS}
+D.-J.~Feng, Multifractal analysis of Bernoulli convolutions associated with Salem numbers, \href{https://doi.org/10.1016/j.aim.2011.11.006}{\emph{Adv. Math.} \textbf{229} (2012), 3052--3077}. \arx{1111.2414}.
+
+\bibitem{Ru}
+A.~Rutar, A multifractal decomposition for self-similar
+measures with exact overlaps, \arx{2104.06997}.
+
+\bibitem{prefix}
+\emph{Counting prefixes of expansions with exact overlaps}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/prefixes.pdf}{companion preprint}, 2026.
+
+\bibitem{criteria}
+\emph{Entropy criteria for densities of random series with algebraic contraction}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/criteria.pdf}{companion preprint}, 2026.
+
+\bibitem{spectrum}
+\emph{Exact sums and R\'enyi dimensions of homogeneous self-similar measures}, \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/pdf/spectrum.pdf}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

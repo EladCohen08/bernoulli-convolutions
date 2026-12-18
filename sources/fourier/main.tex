@@ -1,0 +1,1294 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[a4paper,textwidth=155mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt]{geometry}
+\definecolor{linkink}{HTML}{163F60}
+\usepackage[colorlinks,allcolors=linkink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hintheading}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\hK}{h}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title[Fourier decay of Bernoulli convolutions]{Fourier decay of algebraic Bernoulli convolutions}
+\date{18 December 2026}
+\subjclass[2020]{Primary 42A38, 11J71; Secondary 11K16, 28A80}
+\keywords{Bernoulli convolutions, Fourier decay, Mahler measure, sparse polynomials}
+\hypersetup{pdftitle={Fourier decay of algebraic Bernoulli convolutions}}
+\input{byline.tex}
+
+\begin{document}
+\begin{abstract}
+We give a proof by sparse polynomial approximation of a Fourier
+decay criterion covered by a stronger theorem of Hokanson. Let
+$\nu_a$ be the law of $\sum_{j\ge0}\varepsilon_j a^{-j}$ for independent
+fair signs $\varepsilon_j$. For algebraic $a>1$ outside the Salem class,
+$\widehat{\nu_a}(t)=o((\log |t|)^{-A})$ for every $A>0$ if and only if
+$a$ is not Pisot or $a=2$. When the Mahler measure exceeds $a$, we show
+that the number of powers $\xi a^j$, $1\le j\le N$, at distance at least
+$c(a)>0$ from the integers grows faster than $\log N$, uniformly for
+$1\le\xi\le a$. The key estimate bounds the order of contact of a sparse
+polynomial with an algebraic branch.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For $a>1$ the \emph{Bernoulli convolution} $\nu_a$ is the distribution of the random
+series
+\[
+  S=\sum_{j=0}^{\infty}\varepsilon_j a^{-j},
+\]
+where $\varepsilon_0,\varepsilon_1,\dots$ are independent and take the values $\pm1$ with
+probability $1/2$ each. With the convention $\widehat{\nu}(s)=\int e^{isx}\,d\nu(x)$, independence
+gives the classical product formula
+\begin{equation}\label{eq:product}
+  \widehat{\nu_a}(s)=\prod_{j=0}^{\infty}\cos\bigl(s\,a^{-j}\bigr).
+\end{equation}
+For the history of this product see Peres, Schlag and Solomyak~\cite{PSS}.
+Erd\H{o}s~\cite{Erdos39} showed that $\widehat{\nu_a}(s)\not\to0$ when $a$ is a Pisot number other than $2$, and
+Salem showed that $\widehat{\nu_a}(s)\to0$ for non-Pisot $a>1$ (see Salem's
+monograph~\cite{SalemBook}). Quantitative logarithmic decay for algebraic non-Pisot parameters
+appears in work of Bufetov and Solomyak~\cite{BS} and, for self-similar measures more generally,
+of Varj\'u and Yu~\cite{VY}. Sahlsten's survey~\cite{Sahlsten} describes these developments. In Problem~2.7 of the preprint
+version, Sahlsten asks which algebraic parameters outside the Salem class
+give decay faster than every inverse power of the logarithm.
+Hokanson \cite[Theorem~5.1 and Corollary~8.2]{Hok} gives a stronger
+quantitative estimate and a classification that also covers biased
+digits and Salem parameters. We give another proof of the fair,
+non-Salem case. Its main ingredient is a bound on contact with an
+algebraic branch (Theorem~\ref{thm:C}). We compare the two estimates
+in Section~\ref{sec:context}.
+
+\begin{maintheorem}[Classification]\label{thm:A}
+Let $a>1$ be algebraic and not a Salem number. Then
+\[
+  \lim_{|t|\to\infty}(\log|t|)^{A}\,\bigl|\widehat{\nu_a}(\pi t)\bigr|=0\quad\text{for every }A>0
+\]
+if and only if $a$ is not a Pisot number or $a=2$.
+\end{maintheorem}
+
+The limit is taken along both tails of the real line. The factor $\pi$ fixes the normalisation
+used in the formal statement. Since $\log|\pi t|\sim\log|t|$, the condition is equivalent to the same
+condition with $\widehat{\nu_a}(t)$ in place of $\widehat{\nu_a}(\pi t)$.
+
+\subsection{Arithmetic hypotheses}
+
+A real number $a>1$ is a \emph{Pisot number} if it is a root of a monic irreducible
+$P\in\Z[X]$ all of whose other complex roots have modulus $<1$. It is a \emph{Salem number} if it is
+a root of a monic irreducible $P\in\Z[X]$ all of whose other roots have modulus $\le1$, at least one
+of them with modulus exactly $1$. These are the definitions used in the formal statement
+(Section~\ref{sec:lean}). For an algebraic $a$ the polynomial $P$ is necessarily $\pm$ the minimal
+polynomial of $a$ in $\Z[X]$.
+
+For $t\in\R$ we write $\dist{t}$ for the distance from $t$ to the nearest integer. For a polynomial
+$F=\sum_{i=0}^dF_iX^i\in\Z[X]$ we write $H_F=\sum_i|F_i|$, $\lc(F)=F_d$ and
+\[
+  M(F)=|\lc(F)|\prod_{F(z)=0}\max(1,|z|)
+\]
+for its Mahler measure, roots counted with multiplicity~\cite{Mahler60}. Logarithms are natural.
+
+\subsection{The deviation estimate}
+In Sections~\ref{sec:arith}--\ref{sec:core} and~\ref{sec:count} we work under the following
+standing hypotheses.
+
+\medskip
+\noindent\textbf{(H)} \emph{$a>1$ is real, $F\in\Z[X]$ is irreducible with $\lc(F)>0$ and $F(a)=0$,
+$d=\deg F$, and $a<M(F)$.}
+\medskip
+
+Irreducibility in $\Z[X]$ implies that $F$ is primitive, so $F$ is the minimal polynomial of $a$ over
+$\Z$ normalised to have positive leading coefficient. For $\xi\in\R$ and $N\ge1$ put
+\[
+  \mathcal{D}(\xi,N)=\bigl\{\,1\le j\le N:\ \dist{\xi a^j}\ge 1/H_F\,\bigr\}.
+\]
+Elements of $\mathcal{D}(\xi,N)$ are called \emph{deviations}.
+
+\begin{maintheorem}[Unbounded multiples of $\log N$]\label{thm:B}
+Assume \textup{(H)}. For every $A>0$ there is $N_0$ such that
+\[
+  |\mathcal{D}(\xi,N)|\ \ge\ A\log N\qquad\text{for all }N\ge N_0\text{ and all }\xi\in[1,a].
+\]
+\end{maintheorem}
+
+The threshold $N_0$ depends on $A$ and $F$. It is uniform in $\xi$. No dependence of $N_0$ on $A$
+beyond existence is asserted or needed.
+
+The key algebraic input is the following estimate. For a polynomial $f$ we write $\supp f$ for
+the set of exponents of its nonzero monomials. We regard $R\in K[X][Y]$ as a polynomial in $Y$ with
+coefficients $R_j\in K[X]$. Its \emph{$Y$-degree} is $\deg_YR$ and its \emph{$X$-degree} is
+$\max_j\deg R_j$.
+
+\begin{maintheorem}[Sparse approximation to algebraic branches]\label{thm:C}
+Let $K$ be a field of characteristic zero. Take integers $b\ge1$, $e,n\ge0$ and put
+\[
+  C_b=\bigl((2b+2)^{b+1}+2\bigr)\bigl(1+(2b^2+2)\cdot 2b\bigr).
+\]
+Let $R\in K[X][Y]$ be irreducible, with $2\le\deg_YR\le b$ and $X$-degree at most $e$. If
+$f\in K[X]$ and $X^n$ divides $R(X,f(X))$, then
+\[
+  n\ \le\ C_b\,\bigl(|\supp f|+1\bigr)\,e .
+\]
+\end{maintheorem}
+
+The linear dependence on $|\supp f|$ is essential. In our application $f$ has
+at most $m$ terms, $e$ is at most $2n/(T(m+1)+1)$ for a constant $T>4C_b$, and Theorem~\ref{thm:C}
+would force $n\le 2C_b n/T<n$, a contradiction.
+
+\subsection{Structure of the proof}
+
+The Pisot obstruction in Theorem~\ref{thm:A} and the exceptional case $a=2$ are classical and are
+treated in Section~\ref{sec:elementary}. There we also show that a non-Pisot, non-Salem $a$
+satisfies $M(F)>a$, and that Theorem~\ref{thm:B} implies the required decay. On the frequency scale
+$|t|\asymp a^N$ each deviation contributes a factor at most $\cos(\pi/H_F)<1$ to~\eqref{eq:product},
+and $A\log N$ deviations give a factor $N^{-cA}$, which beats $(\log|t|)^{-A'}$ once $A$ is large.
+
+Theorem~\ref{thm:B} is proved in Sections~\ref{sec:arith}--\ref{sec:count}. Let $K=\Q(a)$ and let
+$w_0$ be its real place given by $a$. If a long window of indices contains at most $m$ deviations,
+a linear recurrence driven by $F$ produces, after a simultaneous Diophantine approximation of the
+deviation positions, elements $x=a^{-G}$, $y\in K$ and a polynomial $f\in K[X]$ with at most $m$
+nonzero coefficients, such that
+\[
+  f(x)-y=x^n z,\qquad |f(x)-y|_{w_0}\ge1,
+\]
+with the height of $f$ and the contributions to the heights of
+$y,z$ away from $w_0$ bounded by a constant times $B=n+D+1$.
+The window construction in Section~\ref{sec:window} makes $B/G$ small. The hypothesis $M(F)>a$ means precisely that $x$ is small at a set of
+places carrying a positive proportion $L-\ell$ of its height, where $L=h(a)$ and $\ell=\log a$.
+Two auxiliary polynomials of fixed $Y$-degrees $b$ and $t_2=T(m+1)$ obtained from Siegel's lemma
+are forced to vanish at $(x,y)$. They share an irreducible factor $R$ of $Y$-degree at most $b$ and
+$X$-degree $O(n/t_2)$. A product-formula argument lifts $R(x,y)=0$ to the congruence
+$R(X,f(X))\equiv0\pmod{X^n}$. The linear case is excluded directly, and Theorem~\ref{thm:C}
+excludes the rest (Section~\ref{sec:core}). Section~\ref{sec:sparse} proves Theorem~\ref{thm:C}.
+Section~\ref{sec:count} assembles geometrically growing windows into Theorem~\ref{thm:B}.
+
+All auxiliary degrees are fixed before the window length tends to infinity. The constants
+depend on $m$, through factorials of $t_2$ in resultant estimates. This is harmless because $m$ is
+fixed in each application. The argument gives arbitrarily large
+multiples of $\log N$. Section~\ref{sec:context} describes the limits of this rate.
+
+\subsection{Formal verification}
+
+Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} have formal counterparts proved in Lean~4
+\cite{Lean4} with mathlib~\cite{mathlib}. Section~\ref{sec:lean} identifies the formal
+statements and records differences in constants and intermediate estimates.
+
+\section{From deviations to Fourier decay}\label{sec:elementary}
+
+\subsection{The Fourier product}
+
+\begin{lemma}\label{lem:product}
+For $a>1$ and $s\in\R$, $\widehat{\nu_a}(s)=\prod_{j\ge0}\cos(s a^{-j})$, the product converging
+absolutely. In particular $|\widehat{\nu_a}(\pi t)|=\prod_{j\ge0}|\cos(\pi t a^{-j})|$.
+\end{lemma}
+
+\begin{proof}
+The partial sums $S_n=\sum_{j<n}\varepsilon_ja^{-j}$ converge uniformly to $S$, so
+$\mathbb{E}e^{isS_n}\to\mathbb{E}e^{isS}$. By independence
+$\mathbb{E}e^{isS_n}=\prod_{j<n}\mathbb{E}e^{is\varepsilon_ja^{-j}}=\prod_{j<n}\cos(sa^{-j})$.
+Absolute convergence follows from $|1-\cos u|\le u^2/2$ and $\sum_j a^{-2j}<\infty$.
+\end{proof}
+
+\subsection{Pisot parameters}
+
+\begin{proposition}[Erd\H{o}s]\label{prop:pisot}
+If $a$ is a Pisot number and $a\ne2$, then $|\widehat{\nu_a}(\pi a^n)|$ converges to a positive
+limit as $n\to\infty$. In particular the condition of Theorem~\ref{thm:A} fails already for $A=1$.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the monic minimal polynomial of $a$ and $\sigma_2,\dots,\sigma_d$ the embeddings of
+$\Q(a)$ into $\C$ other than the identity on $a$, so that $|\sigma_i(a)|<1$. Since $a^n$ is an
+algebraic integer, $\operatorname{Tr}(a^n)=a^n+\sum_{i\ge2}\sigma_i(a)^n$ is a rational integer, hence
+$\dist{a^n}\le\sum_{i\ge2}|\sigma_i(a)|^n$ and
+\begin{equation}\label{eq:pisot-summable}
+  \sum_{n\ge1}\dist{a^n}<\infty .
+\end{equation}
+By Lemma~\ref{lem:product},
+\[
+  |\widehat{\nu_a}(\pi a^n)|=\prod_{i=1}^{n}|\cos(\pi a^{i})|\cdot|\cos\pi|\cdot
+  \prod_{j\ge1}|\cos(\pi a^{-j})| .
+\]
+No factor $\cos(\pi a^i)$, $i\ge1$, vanishes. Otherwise $a^i\in\frac12+\Z$, but a rational algebraic
+integer is an integer. Since $|\cos(\pi a^i)|=\cos(\pi\dist{a^i})\ge1-\frac{\pi^2}{2}\dist{a^i}^2$,
+\eqref{eq:pisot-summable} shows that the first product converges to a positive limit. In the last
+product, $a^{-j}\in(0,1)$, so a factor vanishes only if $a^{-j}=\frac12$, i.e.\ $a^j=2$. In that case
+every conjugate satisfies $\sigma_i(a)^j=\sigma_i(2)=2$, so $|\sigma_i(a)|>1$, which is impossible for
+$i\ge2$. Hence $d=1$, $a\in\Z$ and $a^j=2$ force $a=2$. Thus for $a\ne2$ all factors are positive, and
+the last product converges to a positive number since $\sum_ja^{-2j}<\infty$.
+Consequently $\lim_n(\log(\pi a^n))\,|\widehat{\nu_a}(\pi a^n)|=\infty$.
+\end{proof}
+
+\subsection{The parameter two}
+
+\begin{proposition}\label{prop:dyadic}
+For $t\ne0$, $|\widehat{\nu_2}(\pi t)|=|\sin(2\pi t)|/(2\pi|t|)$. In particular the condition of
+Theorem~\ref{thm:A} holds for $a=2$.
+\end{proposition}
+
+\begin{proof}
+From $\sin(2u)=2\sin u\cos u$ one obtains by induction
+\[\prod_{j=0}^{n-1}\cos(u2^{-j})=\dfrac{\sin(2u)}{2^{n}\sin(u2^{1-n})}\] whenever the denominator is
+nonzero, and the right side tends to $\sin(2u)/(2u)$. Take $u=\pi t$. (Equivalently, $\nu_2$ is the
+uniform distribution on $[-2,2]$.)
+\end{proof}
+
+\subsection{The Mahler gap}
+
+\begin{lemma}\label{lem:gap}
+Let $a>1$ and let $F\in\Z[X]$ be irreducible with $\lc(F)>0$ and $F(a)=0$. If $a$ is neither a
+Pisot nor a Salem number, then $M(F)>a$.
+\end{lemma}
+
+\begin{proof}
+Every root contributes a factor $\max(1,|z|)\ge1$ to $M(F)$ and the root $a$ contributes $a$. If $F$
+is not monic then $\lc(F)\ge2$ and $M(F)\ge2a>a$. If $F$ is monic, some root $z\ne a$ has $|z|>1$.
+Otherwise all other roots have modulus $\le1$, and $a$ would be Pisot (all of modulus $<1$) or
+Salem (some of modulus $1$). Then $M(F)\ge a|z|>a$.
+\end{proof}
+
+\subsection{From deviations to decay}
+
+\begin{proposition}\label{prop:many-to-fast}
+Assume \textup{(H)} and the conclusion of Theorem~\ref{thm:B}. Then
+$(\log|t|)^A|\widehat{\nu_a}(\pi t)|\to0$ as $|t|\to\infty$, for every $A>0$.
+\end{proposition}
+
+\begin{proof}
+First, $H_F\ge2$. If $d=1$ then $F=qX-p$ with $p>q\ge1$. If $d\ge2$ then $F(0)\ne0$ by
+irreducibility, so $F$ has at least two nonzero coefficients. Put $q=\cos(\pi/H_F)\in[0,1)$.
+
+Fix $A>0$ and let $N_0$ be given by Theorem~\ref{thm:B} for the constant $A'=2A/(1-q)$. Let $|t|\ge
+a^{N_0}$ and choose $N\ge N_0$ with $a^N\le|t|<a^{N+1}$. Put $\xi=|t|a^{-N}\in[1,a)$. In
+Lemma~\ref{lem:product} the factors with $j=N-i$, $1\le i\le N$, are $|\cos(\pi\xi a^i)|$. If
+$i\in\mathcal{D}(\xi,N)$ then $\dist{\xi a^i}\in[1/H_F,1/2]$ and
+$|\cos(\pi\xi a^i)|=\cos(\pi\dist{\xi a^i})\le q$. All other factors are at most $1$ in modulus. Hence
+\[
+  |\widehat{\nu_a}(\pi t)|\le q^{|\mathcal{D}(\xi,N)|}\le e^{-(1-q)|\mathcal{D}(\xi,N)|}\le N^{-2A},
+\]
+while $\log|t|<(N+1)\log a$. Therefore
+$(\log|t|)^A|\widehat{\nu_a}(\pi t)|\le((N+1)\log a)^AN^{-2A}\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}, assuming Theorem~\ref{thm:B}]
+Let $F$ be the irreducible polynomial of $a$ in $\Z[X]$ with $\lc(F)>0$. If $a$ is Pisot and $a\ne2$,
+Proposition~\ref{prop:pisot} shows that the decay fails. If $a=2$, Proposition~\ref{prop:dyadic}
+gives the decay. If $a$ is not Pisot, then, being not Salem either, it satisfies $M(F)>a$ by
+Lemma~\ref{lem:gap}. Thus (H) holds, and Theorem~\ref{thm:B} with
+Proposition~\ref{prop:many-to-fast} gives the decay.
+\end{proof}
+
+The rest of the paper proves Theorems~\ref{thm:B} and~\ref{thm:C}.
+
+\section{Arithmetic preliminaries}\label{sec:arith}
+
+\subsection{Places and heights}
+
+Let $K$ be a number field. For each place $v$ of $K$ let $|\cdot|_v$ be the absolute value
+extending the usual absolute value (archimedean $v$) or the $p$-adic absolute value
+(non-archimedean $v\mid p$) of $\Q$, and let $d_v=[K_v:\Q_v]$. The product formula reads
+$\sum_vd_v\log|z|_v=0$ for $z\in K^\times$, and $\sum_{v\mid\infty}d_v=[K:\Q]$. The (relative,
+non-normalised) logarithmic Weil height is
+\[
+  \hK(z)=\sum_vd_v\log^+|z|_v,\qquad \log^+u=\max(0,\log u).
+\]
+We take $\log0=-\infty$ and $\log^+0=0$. Then $\hK(z^{-1})=\hK(z)$ for $z\ne0$ (product formula) and $\hK(z^G)=G\,\hK(z)$.
+
+For $p\in K[X]$ let $\|p\|_v$ be the largest $v$-adic absolute value of a coefficient. We say that
+$p$ has \emph{height at most $H$} if
+\[
+  \sum_vd_v\log^+\|p\|_v\le H ,
+\]
+and we use the same phrase for a polynomial in $K[X][Y]$ when each of its coefficients $R_j\in K[X]$
+has height at most $H$. (The formal development states this through families of local bounds. The two
+formulations are interchangeable.)
+
+\begin{lemma}[Root bound]\label{lem:root}
+If $0\ne p\in K[X]$ has height at most $H$ and $p(\zeta)=0$ with $\zeta\in K$, then
+$\hK(\zeta)\le H+[K:\Q]\log2$.
+\end{lemma}
+
+\begin{proof}
+Let $p_N$ be the leading coefficient. At an archimedean place, Cauchy's bound
+$|\zeta|_v<1+\max_{i<N}|p_i|_v/|p_N|_v$ gives $\max(1,|\zeta|_v)|p_N|_v\le2\|p\|_v$. At a
+non-archimedean place, if $|\zeta|_v>1$ then
+$|p_N\zeta^N|_v=|\sum_{i<N}p_i\zeta^i|_v\le\|p\|_v|\zeta|_v^{N-1}$. Hence
+$\max(1,|\zeta|_v)|p_N|_v\le\|p\|_v$. Take $\log$, multiply by $d_v$, sum over $v$ and use
+$\sum_vd_v\log|p_N|_v=0$.
+\end{proof}
+
+The formal proof uses the bound $2H+[K:\Q]\log\deg p$. Only the linear dependence on
+$H$ and on $\log\deg p$ matters below.
+
+\begin{lemma}[Gelfond's inequality for normalised factors]\label{lem:gelfond}
+For every $t\ge0$ there is $C_1=C_1(K,t)$ with the following property. Let $0\ne P\in K[X][Y]$ have
+$Y$-degree at most $t$, $X$-degree at most $n$ and height at most $H$. If $R\in K[X][Y]$ divides $P$
+and some coefficient of some $R_j$ equals $1$, then $R$ has $X$-degree at most $n$ and height at most
+$C_1(H+n+1)$.
+\end{lemma}
+
+\begin{proof}
+Write $P=RS$. Viewing $P,R,S$ as polynomials in $X$ over the domain $K[Y]$, degrees add, so
+$\deg_XR\le n$. The Kronecker substitution $\kappa(Q)=Q(X,X^{n+1})$ is a ring homomorphism which is
+injective on polynomials of $X$-degree at most $n$ and preserves the multiset of nonzero
+coefficients. Apply it to $P=RS$ (note $\deg_XS\le n$ as well). Let $p=\kappa(P)$, $r=\kappa(R)$,
+$s=\kappa(S)$, of degree at most $D_0=(t+1)(n+1)$. At a non-archimedean place Gauss's lemma gives
+$\|r\|_v\|s\|_v=\|p\|_v$. At an archimedean place, multiplicativity of the Mahler measure and the
+elementary inequalities $\|q\|_v\le 2^{\deg q}M_v(q)$, $M_v(q)\le(\deg q+1)\|q\|_v$ give
+$\|r\|_v\|s\|_v\le 2^{D_0}(D_0+1)\|p\|_v$. Let $s_*$ be any nonzero coefficient of $s$. Then
+$\|s\|_v\ge|s_*|_v$ and $\sum_vd_v\log|s_*|_v=0$. Since $r$ has a coefficient equal to $1$,
+$\|r\|_v\ge1$ for all $v$. Summing,
+\[
+  \sum_vd_v\log^+\|r\|_v=\sum_vd_v\log\|r\|_v\le\sum_vd_v\log^+\|p\|_v+[K:\Q]\bigl(D_0\log2+\log(D_0+1)\bigr),
+\]
+which is at most $H'+ [K:\Q](D_0\log2+\log(D_0+1))$ with $H'\le (t+1)H$ the height of $p$. As
+$D_0\le(t+1)(n+1)$ this is $O_{K,t}(H+n+1)$. See~\cite[\S1.6]{BG} for Gelfond's lemma.
+\end{proof}
+
+\begin{lemma}[Resultants]\label{lem:resultant}
+For every integer $t\ge1$ there is $C_2=C_2(K,t)$ such that if
+$P,Q\in K[X][Y]$ have $Y$-degree at most $t$, $X$-degree at most $n$ and height at most $H$, then
+$\Res_Y(P,Q)\in K[X]$ has degree at most $2tn$ and height at most $C_2(H+n+1)$.
+\end{lemma}
+
+\begin{proof}
+The Sylvester determinant has size at most $2t$ and entries of degree at most $n$. Expand it.
+At non-archimedean places the ultrametric inequality bounds the coefficient norm by the largest
+product of entry norms among the determinant terms. At archimedean places each of the at most $(2t)!$ products of at most $2t$
+polynomials of degree $\le n$ has coefficient norm at most $(n+1)^{2t}$ times the product of norms.
+Put $M_v=\max(1,\max_i\|P_i\|_v,\max_j\|Q_j\|_v)$.
+Then $\sum_vd_v\log M_v\le2(t+1)H$. The preceding bounds give
+\[
+ \hK_{\rm coeff}(\Res_Y(P,Q))\le
+ 4t(t+1)H+[K:\Q]\bigl(\log((2t)!)+2t\log(n+1)\bigr),
+\]
+where $\hK_{\rm coeff}$ denotes the sum of the positive local logarithms
+of the coefficient norms with weights $d_v$. This gives the bound. The formal estimate uses
+$C_2=(2t+1)!([K:\Q]+1)$. Only dependence on $K,t$ is needed.
+\end{proof}
+
+\begin{lemma}[Siegel's lemma over $K$]\label{lem:siegel}
+There is $c_K\ge0$ such that every system of $p$ homogeneous linear equations in $q>p$ unknowns
+with coefficients in $\OK$ whose houses (maximal archimedean absolute values) are at most $A$, not
+all coefficients zero, has a nonzero solution in $\OK^q$ whose coordinates have house at most
+$c_K\,(c_K\,q\,A)^{p/(q-p)}$.
+\end{lemma}
+
+This form is in mathlib as \lean{NumberField.house.exists_ne_zero_int_vec_house_le}. For background
+see Siegel~\cite{Siegel29}, Bombieri--Vaaler~\cite{BV} and Hindry--Silverman~\cite{HS}.
+
+\subsection{The field of the parameter}
+
+Assume (H). Let $K=\Q(a)$, a number field of degree $d$. Its archimedean places correspond to the
+roots of $F$ up to complex conjugation. Let $w_0$ be the real place corresponding to the root $a$
+itself. It is the only archimedean place at which the generator is sent to $a$, and $d_{w_0}=1$. Put
+\[
+  L=\hK(a),\qquad \ell=\log a>0 .
+\]
+
+\begin{lemma}\label{lem:height-mahler}
+$L\ge\log M(F)$. Consequently, under \textup{(H)}, $L>\ell$.
+\end{lemma}
+
+\begin{proof}
+The archimedean part of $\hK(a)$ equals $\sum_{F(z)=0}\log^+|z|=\log M(F)-\log\lc(F)$. For the
+non-archimedean part we show $\sum_{v\nmid\infty}d_v\log^+|a|_v\ge\log\lc(F)$. Fix a prime $p$ and
+a finite Galois extension $E/\Q$ containing the roots $a=a_1,\dots,a_d$ of $F$. For a place $u$ of
+$E$ above $p$, Gauss's lemma applied to $F=\lc(F)\prod_i(X-a_i)$ and the primitivity of $F$ give
+$|\lc(F)|_u\prod_i\max(1,|a_i|_u)=1$. The roots $a_i$ are the images $\sigma(a)$ under the $d$
+embeddings $\sigma:K\to E$, and for each $\sigma$ one has
+$\sum_{u\mid p}d_u\log^+|\sigma(a)|_u=[E:K]\sum_{v\mid p}d_v\log^+|a|_v$. Taking logarithms in the Gauss norm identity,
+multiplying by $d_u$ and summing over $u\mid p$ therefore gives
+$d\,[E:K]\sum_{v\mid p}d_v\log^+|a|_v=-[E:\Q]\log|\lc(F)|_p$, that is,
+$\sum_{v\mid p}d_v\log^+|a|_v=-\log|\lc(F)|_p$. Summing over $p$ gives $\log\lc(F)$. (Equality $L=\log M(F)$ holds. See~\cite[\S1.6]{BG}. The formal proof establishes the
+inequality, which is all we use.) Finally $\log M(F)>\log a$ by (H).
+\end{proof}
+
+Let
+\[
+  \mathcal{V}=\{v\ne w_0:\ |a|_v>1\},\qquad \mathcal{W}=\{v:\ |a|_v\le1\},
+\]
+so that every place lies in exactly one of $\{w_0\}$, $\mathcal{V}$, $\mathcal{W}$ (note $|a|_{w_0}=a>1$).
+From the definition of $L$ and the product formula,
+\begin{equation}\label{eq:VW}
+  \sum_{v\in\mathcal{V}}d_v\log|a|_v=L-\ell,\qquad \sum_{v\in\mathcal{W}}d_v\log|a|_v=-L .
+\end{equation}
+For $x=a^{-G}$ we have $\log|x|_{w_0}=-G\ell$, $\sum_{v\in\mathcal V}d_v\log|x|_v=-G(L-\ell)$ with
+$|x|_v<1$ on $\mathcal V$. Also $\sum_{v\in\mathcal W}d_v\log|x|_v=GL$ with $|x|_v\ge1$ on $\mathcal W$.
+Also $\hK(x)=GL$. The hypothesis $M(F)>a$ enters the proof only through $L-\ell>0$.
+
+\section{From a window with few deviations to a sparse polynomial}\label{sec:window}
+
+Assume (H) throughout this section, with $K$, $w_0$, $L$, $\ell$ as in Section~\ref{sec:arith}.
+
+\subsection{An integer recurrence}
+
+Fix $\xi\in[1,a]$. For $j\ge0$ let $A_j\in\Z$ be a nearest integer to $\xi a^j$ and
+$\epsilon_j=\xi a^j-A_j$, so $|\epsilon_j|=\dist{\xi a^j}\le\frac12$. Define
+\[
+  u_j=\sum_{k=0}^{d}F_kA_{j+k}\in\Z,\qquad
+  Z_j=\sum_{k=0}^{d}F_k\sum_{i<k}a^{k-1-i}A_{j+i}\in K .
+\]
+Since $\sum_kF_k\xi a^{j+k}=\xi a^jF(a)=0$, we have
+\begin{equation}\label{eq:u-eps}
+  u_j=-\sum_{k=0}^{d}F_k\epsilon_{j+k},\qquad |u_j|\le H_F/2 .
+\end{equation}
+
+\begin{lemma}\label{lem:recurrence}
+\begin{enumerate}
+\item[(a)] If $\dist{\xi a^{j+k}}<1/H_F$ for all $0\le k\le d$, then $u_j=0$.
+\item[(b)] $Z_{j+1}=aZ_j+u_j$, and hence, for $J,k\ge0$,
+\[
+  a^{-k}Z_{J+k}=Z_J+\sum_{t<k}a^{-(t+1)}u_{J+t}.
+\]
+\item[(c)] Let $E_w=H_F\,d\max(1,|a|_w)^d$ for archimedean $w$. Then $|Z_j|_w\le E_w$ for every
+archimedean $w\ne w_0$, and $\bigl|Z_j-\xi a^jF'(a)\bigr|_{w_0}\le E_{w_0}$.
+\item[(d)] $|Z_j|_v\le\max(1,|a|_v)^d$ for every non-archimedean $v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:u-eps}, $|u_j|<\sum_k|F_k|/H_F=1$. The inequality is strict because the term
+$k=d$ has $F_d\ne0$. As $u_j\in\Z$, $u_j=0$.
+(b) A direct computation gives $Z_{j+1}-aZ_j=\sum_kF_kA_{j+k}-A_j\sum_kF_ka^k=u_j-A_jF(a)=u_j$.
+Iterate.
+(c) Let $\sigma$ be the embedding of $K$ into $\C$ defining $w$. Substituting $A_{j+i}=\xi
+a^{j+i}-\epsilon_{j+i}$,
+\[
+  \sigma(Z_j)=\xi a^j\sum_kF_k\sum_{i<k}\sigma(a)^{k-1-i}a^{i}
+  -\sum_kF_k\sum_{i<k}\sigma(a)^{k-1-i}\epsilon_{j+i}.
+\]
+The first sum is $\bigl(F(a)-F(\sigma a)\bigr)/(a-\sigma a)=0$ if $\sigma(a)\ne a$, and $F'(a)$ if
+$\sigma(a)=a$, i.e.\ if $w=w_0$. The second is bounded by
+$\frac12H_F\,d\max(1,|\sigma a|)^{d}$.
+(d) $Z_j$ is a $\Z$-linear combination of $1,a,\dots,a^{d-1}$. Use the ultrametric inequality.
+\end{proof}
+
+Since $a$ is a simple root of $F$, $F'(a)\ne0$. Put $E=\max_wE_w$ and fix $J_0$ such that
+$a^{J}|F'(a)|\ge1+E$ for all $J\ge J_0$.
+
+\subsection{Cells and the central identity}
+
+Let $n\ge1$ and $G,J,D\ge0$ be integers with $D\le G$. Suppose that
+\begin{equation}\label{eq:quiet}
+  \dist{\xi a^{J+iG+s+k}}<1/H_F\quad\text{for all }0\le i<n,\ D\le s<G,\ 0\le k\le d.
+\end{equation}
+In words, deviations within the $n$ consecutive \emph{cells} $[J+iG,J+(i+1)G)$ can only influence
+the first $D$ slots, the \emph{heads}, of each cell. By Lemma~\ref{lem:recurrence}(a),
+$u_{J+iG+s}=0$ for $D\le s<G$. Define
+\[
+  c_i=\sum_{s<D}a^{-(s+1)}u_{J+iG+s},\quad f(X)=\sum_{i<n}c_iX^i,\quad
+  x=a^{-G},\quad y=-Z_J,\quad z=Z_{J+nG}.
+\]
+
+\begin{lemma}[Central identity]\label{lem:central}
+Under \eqref{eq:quiet}, $f(x)-y=x^nz$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:recurrence}(b) with $k=nG$ and split the sum over $t<nG$ into cells $t=iG+s$.
+The terms with $s\ge D$ vanish and the remaining ones give
+$\sum_{i<n}a^{-iG}c_i=f(x)$. Thus $x^nZ_{J+nG}=Z_J+f(x)$.
+\end{proof}
+
+\begin{lemma}[Local bounds and integrality]\label{lem:cell-bounds}
+There is a constant $\kappa\ge0$ depending only on $F$ such that, with $\Lambda=\kappa(D+1)$, the
+following hold under~\eqref{eq:quiet}.
+\begin{enumerate}
+\item[(i)] $\|f\|_w\le e^{\Lambda}$ for archimedean $w$, and $\|f\|_v\le\max(1,|a^{-1}|_v)^D$ for
+non-archimedean $v$.
+\item[(ii)] $|y|_w,|z|_w\le e^\Lambda$ for archimedean $w\ne w_0$, $|y|_{w_0}\le e^\Lambda a^J$, and
+$|y|_v,|z|_v\le\max(1,|a|_v)^d$ for non-archimedean $v$.
+\item[(iii)] $\beta=F(0)a^{-1}$ lies in $\OK$, and $f=g/\delta$ with $\delta=F(0)^D\in\Z\setminus\{0\}$
+and $g\in\OK[X]$ whose coefficients, as well as $\delta$, have house at most $e^{\kappa(D+1)}$.
+\item[(iv)] If $J\ge J_0$ then $|f(x)-y|_{w_0}\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) follows from $|u_j|\le H_F/2$ and the definition of $c_i$ (at most $D$ terms, each with a
+factor $a^{-(s+1)}$, $s<D$), using the ultrametric inequality at finite places. (ii) is
+Lemma~\ref{lem:recurrence}(c),(d) together with $\xi\le a$.
+(iii) $F(0)\ne0$ as $F$ is irreducible and not a multiple of $X$. Hence $a^{-1}$ is a root of the reversed
+polynomial, whose leading coefficient is $F(0)$, so $F(0)a^{-1}$ is integral. Then
+$\delta a^{-(s+1)}=\beta^{s+1}F(0)^{D-1-s}$ for $s<D$, which gives integrality and the house bound.
+(iv) By Lemma~\ref{lem:central} and Lemma~\ref{lem:recurrence}(c),
+$|f(x)-y|_{w_0}=a^{-nG}|Z_{J+nG}|_{w_0}\ge a^{-nG}(\xi a^{J+nG}|F'(a)|-E)\ge a^J|F'(a)|-E\ge1$.
+\end{proof}
+
+\begin{definition}\label{def:cell-data}
+A \emph{cell datum} consists of integers $n,G\ge1$ and $J,D\ge0$, a polynomial $f\in K[X]$
+of degree $<n$ and $y,z\in K$. Put $x=a^{-G}$, $B=n+D+1$ and $\Lambda=\kappa(D+1)$.
+We require (i)--(iii) of Lemma~\ref{lem:cell-bounds} with the same $\kappa$, together with
+$f(x)-y=x^nz$ and $|f(x)-y|_{w_0}\ge1$. For data obtained from windows, $J\ge J_0$
+ensures the last bound by part (iv).
+\end{definition}
+
+The cell data produced above have $|\supp f|$ at most the number of cells whose heads carry a
+nonzero $u_j$. The heart of the argument is the following statement, proved in
+Section~\ref{sec:core}.
+
+\begin{proposition}[No sparse cell data]\label{prop:core}
+There is $\rho>0$, depending only on $F$, with the following property. For every integer $m\ge0$
+there is $\delta_m>0$ such that no cell datum satisfies simultaneously
+\[
+  B\le\delta_mG,\qquad J\le\frac{\rho}{m+1}\,nG,\qquad |\supp f|\le m .
+\]
+\end{proposition}
+
+\subsection{Long windows contain many deviations}
+
+For integers $s\ge0$, $L\ge1$ consider the window $[s,s+L+d)$ and its deviations
+\[
+  \mathcal{T}(\xi;s,L)=\bigl\{t\in\Z\cap[s,s+L+d):\ \dist{\xi a^t}\ge1/H_F\bigr\}.
+\]
+
+\begin{lemma}[Dirichlet]\label{lem:dirichlet}
+Let $\mathcal{T}$ be a finite set of integers, $p:\mathcal{T}\to\Z_{\ge0}$, and take integers $L,\tilde A\ge1$.
+There is an integer $1\le k\le\tilde A^{|\mathcal{T}|}$ such that for every $t\in\mathcal{T}$ some
+$q_t\in\Z$ satisfies $\tilde A\,|k\,p(t)-q_tL|<L$.
+\end{lemma}
+
+\begin{proof}
+Map $k\in\{0,1,\dots,\tilde A^{|\mathcal{T}|}\}$ to the vector
+$\bigl(\lfloor\tilde A\,(kp(t)\bmod L)/L\rfloor\bigr)_{t\in\mathcal{T}}\in\{0,\dots,\tilde
+A-1\}^{\mathcal{T}}$. Two values $k_1>k_2$ have the same image. Take $k=k_1-k_2$.
+\end{proof}
+
+\begin{proposition}[Window count]\label{prop:window}
+Let $\rho$ be as in Proposition~\ref{prop:core}. For every integer $m\ge0$ there is $L_{\min}$ such that for all
+$L\ge L_{\min}$ and $\xi\in[1,a]$,
+\[
+  |\mathcal{T}(\xi;s,L)|>m,\qquad\text{where }s=\lfloor\rho_1L/4\rfloor,\quad
+  \rho_1=\min\bigl(\rho/(m+1),1\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $m$, let $\delta_m$ be as in Proposition~\ref{prop:core} and $\delta_*=\min(\delta_m,1)$. Choose
+integers
+\[
+  \tilde M=\lceil4/\rho_1\rceil+d,\qquad \tilde A=\lceil8\tilde M/\delta_*\rceil+2,
+\]
+so that $\tilde M\ge d$, $\tilde M\rho_1\ge4$ and $8\tilde M\le\delta_*\tilde A$. Let $L$ be so large
+that
+\[
+  \tilde A^{2m}\tilde M^2\cdot2(10+d)\le\delta_*L,\qquad J_0+1\le\rho_1L/4,\qquad d\le L .
+\]
+Suppose, for a contradiction, that $\mathcal{T}=\mathcal{T}(\xi;s,L)$ has $m'\le m$ elements. Apply
+Lemma~\ref{lem:dirichlet} with $p(t)=t-s$ to obtain $1\le k\le\tilde A^{m'}$ and integers $q_t$.
+Set
+\[
+  \begin{gathered} k'=\tilde Mk,\quad G=\lfloor L/k'\rfloor,\quad
+  E=\Bigl\lfloor\frac{\tilde M(G+1)}{\tilde A}\Bigr\rfloor+2k'+1,\\
+  D=2E+d+1,\quad n=k'-1,\quad J=s+G-E-d .\end{gathered}
+\]
+
+\emph{Size of the cells.} Since $k'^2\cdot2(10+d)\le\tilde M^2\tilde A^{2m}\cdot2(10+d)\le\delta_*L$
+and $L<k'(G+1)$, we get $2(10+d)k'<\delta_*(G+1)$. Together with
+$\tilde M(G+1)/\tilde A\le\delta_*(G+1)/8$ this yields, by elementary arithmetic,
+\begin{equation}\label{eq:cells-small}
+  n+D+1=k'+2E+d+1\le\delta_*G .
+\end{equation}
+In particular $D+d\le G$, $E+d\le G$ and $J\ge s\ge J_0$.
+
+\emph{Offset.} From $\tilde M G\le k'G\le L$ and $\tilde M\rho_1\ge4$ we have $G\le\rho_1L/4$, and
+$s\le\rho_1L/4$. From $L<k'(G+1)$ and $20k'\le L$ we have $(k'-1)G>L-k'-G\ge L/2$. Hence
+\[
+  J\le s+G\le\rho_1L/2\le\rho_1(k'-1)G=\rho_1nG\le\frac{\rho}{m+1}\,nG .
+\]
+Moreover $J+nG=s+k'G-E-d\le s+L$, so all cells lie in the window.
+
+\emph{Deviations sit in the heads.} Let $t\in\mathcal{T}$ and $p=t-s<L+d$. From $\tilde
+A|kp-q_tL|<L$ we get $0\le q_t\le2k$ (using $d\le L$). Write $L=k'G+r'$ with $0\le r'<k'$. Multiplying
+by $\tilde M/k'$,
+\[
+  \bigl|p-q_t\tilde MG\bigr|\le\Bigl|p-\frac{q_t\tilde ML}{k'}\Bigr|+\frac{q_tr'}{k}
+  <\frac{L}{\tilde Ak}+2k'\le\frac{\tilde M(G+1)}{\tilde A}+2k'<E .
+\]
+Hence $t-J=p-G+E+d\equiv r\pmod G$ with $d<r<2E+d$. Now take $0\le i<n$, $D\le s'<G$ and $0\le
+k''\le d$. The offset of $J+iG+s'+k''$ modulo $G$ lies in $[D,G)\cup[0,d]$, which is disjoint from
+$(d,2E+d)$ because $D=2E+d+1$ and $2E+d<G$. Therefore no element of $\mathcal{T}$ has this form, i.e.\
+\eqref{eq:quiet} holds.
+
+\emph{Sparsity.} If $c_i\ne0$, some $u_{J+iG+s'}$ with $s'<D$ is nonzero, so by
+Lemma~\ref{lem:recurrence}(a) some $J+iG+s'+k''$ with $k''\le d$ is a deviation. It lies in cell $i$
+(as $D+d\le G$) and in the window. Distinct $i$ give distinct deviations, so
+$|\supp f|\le|\mathcal{T}|\le m$.
+
+By Lemmas~\ref{lem:central} and~\ref{lem:cell-bounds} we obtain a cell datum with $B\le\delta_mG$,
+$J\le\rho nG/(m+1)$ and $|\supp f|\le m$, contradicting Proposition~\ref{prop:core}.
+\end{proof}
+
+The order of quantifiers matters because $\rho$ does not depend on $m$, whereas $\delta_m$, $\tilde A$
+and hence $L_{\min}$ do.
+
+\section{Excluding sparse cell data}\label{sec:core}
+
+In this section we prove Proposition~\ref{prop:core}. Assume (H) and keep the notation of
+Sections~\ref{sec:arith} and~\ref{sec:window}.
+
+\subsection{Choice of parameters}
+
+We fix the quantities independent of $m$ by setting
+\begin{align*}
+  g_0&=\min(L-\ell,\ \ell)>0, & b&=\lceil4L/g_0\rceil+1, & c_1&=\frac{2}{b+1},\\
+  \mu&=L-\ell-c_1L, & T&=4C_b+b, & \rho&=\frac{\mu}{2(T+1)\ell},
+\end{align*}
+where $C_b$ is the constant of Theorem~\ref{thm:C}. Since $b+1>4L/g_0$ we have
+\begin{equation}\label{eq:c1}
+  c_1L<g_0/2,\qquad\text{hence}\qquad \mu>L-\ell-g_0/2\ge g_0/2>0 .
+\end{equation}
+Now fix an integer $m\ge0$ and put
+\[
+  t_2=T(m+1)\ \ (\ge b),\qquad c_2=\frac{2}{t_2+1}\ \ (\le c_1).
+\]
+Let a cell datum be given with $|\supp f|\le m$ and $J\le\rho nG/(m+1)$, and put
+\[
+  e_1=\lfloor c_1n\rfloor,\qquad e_2=\lfloor c_2n\rfloor .
+\]
+Then $e_2\le e_1\le n$, $(b+1)(e_1+1)>2n$ and $(t_2+1)(e_2+1)>2n$.
+
+In the rest of this section $C$ denotes a positive constant depending only on $F$ and $m$, not
+necessarily the same at each occurrence. We shall show that the conjunction of finitely many inequalities of
+the form $CB<\theta G$, with an explicit $\theta>0$ depending only on $F$, leads to a contradiction.
+$\delta_m$ is then chosen so small that $B\le\delta_mG$ implies all of them. The constants $C$ grow
+with $t_2$, in particular through the factor $(2t_2+1)!$ of Lemma~\ref{lem:resultant}. This is
+harmless since $m$, and hence $t_2$, is fixed before $G$ grows.
+
+Since $\Lambda=\kappa(D+1)\le\kappa B$, $\log n\le B$ and $D\le B$, Lemma~\ref{lem:cell-bounds}
+shows that $f$ has height at most $[K:\Q]\Lambda+D\,L\le CB$. Also
+\begin{equation}\label{eq:y-height}
+  \sum_{v\ne w_0}d_v\log^+|y|_v\le CB,\quad \sum_{v\ne w_0}d_v\log^+|z|_v\le CB,\quad
+  \log|y|_{w_0}\le\Lambda+J\ell .
+\end{equation}
+Only at $w_0$ can $y$ be large, and only through the offset $J$.
+
+\subsection{Auxiliary polynomials}
+
+\begin{lemma}\label{lem:aux}
+Let $0\le t\le t_2$ and $0\le e\le n$ be integers with $(t+1)(e+1)>2n$. There is a nonzero $P\in\OK[X][Y]$ with
+$\deg_YP\le t$, $\deg_XP\le e$, $X^n\mid P(X,f(X))$, and all coefficients of house at most
+$\exp(CB)$. In particular $P$ has height at most $CB$.
+\end{lemma}
+
+\begin{proof}
+Write $P=\sum_{i\le e,\,j\le t}p_{ij}X^iY^j$ with unknowns $p_{ij}\in\OK$, and $f=g/\delta$ as in
+Lemma~\ref{lem:cell-bounds}(iii). Then $X^n\mid P(X,f)$ if and only if $X^n$ divides
+$\sum_{i,j}p_{ij}X^ig^j\delta^{t-j}$, which is a system of $n$ linear equations in $q=(t+1)(e+1)$
+unknowns with coefficients in $\OK$ of house at most $(n\exp(2\kappa(D+1)))^{t}$. If all coefficients
+vanish, take $P=1$. Otherwise Lemma~\ref{lem:siegel} applies with exponent $n/(q-n)<1$ and gives a
+nonzero solution of house at most $c_K\max\bigl(1,c_Kq(n\exp(2\kappa(D+1)))^{t}\bigr)\le \exp(CB)$, since
+$\log q\le\log\bigl((t_2+1)(n+1)\bigr)\le CB$. Integral coefficients have $v$-adic absolute value at
+most $1$ at finite places, which gives the height bound.
+\end{proof}
+
+\begin{lemma}[Vanishing at the point]\label{lem:vanish}
+Let $t\le t_2$, $e\le c_1n$, and let $P\ne0$ be as in Lemma~\ref{lem:aux}. If $CB<\frac{\mu}{2}G$ for
+a suitable $C$, then $P(x,y)=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\zeta=P(x,y)\ne0$. Write $P(X,f(X))=X^nQ(X)$. The coefficients of $Q$ are coefficients of
+$P(X,f(X))$, so $Q$ has degree at most $(t_2+1)n$ and height at most $CB$. We bound $\log|\zeta|_v$
+on the three classes of places. In each case $\lambda_v\ge0$ denotes a quantity with
+$\sum_vd_v\lambda_v\le CB$, obtained from the height bounds for $P$, $Q$, $f$ and~\eqref{eq:y-height}
+and the triangle inequality (with at most $(t_2+1)((t_2+1)n+1)$ terms at archimedean places).
+
+\emph{Places in $\mathcal V$.} Here $|x|_v<1$ and $v\ne w_0$. We have
+\[
+  \zeta=x^nQ(x)+\bigl(P(x,y)-P(x,f(x))\bigr)
+  =x^nQ(x)-x^nz\sum_jP_j(x)\sum_{i<j}y^if(x)^{j-1-i},
+\]
+by Definition~\ref{def:cell-data}. Hence $\log|\zeta|_v\le n\log|x|_v+\lambda_v$.
+
+\emph{Places in $\mathcal W$.} Here $|x|_v\ge1$ and $v\ne w_0$, so
+$\log|\zeta|_v\le e\log|x|_v+\lambda_v$.
+
+\emph{The place $w_0$.} Here $|x|_{w_0}<1$ and
+$\log|\zeta|_{w_0}\le t\log^+|y|_{w_0}+\lambda_{w_0}\le tJ\ell+\lambda_{w_0}+t\Lambda$.
+
+By the product formula and~\eqref{eq:VW},
+\[
+  0=\sum_vd_v\log|\zeta|_v\le-nG(L-\ell)+eGL+tJ\ell+CB .
+\]
+Now $eGL\le c_1nGL$, and $tJ\ell\le T(m+1)\cdot\frac{\rho}{m+1}nG\,\ell=\frac{T}{2(T+1)}\mu\,nG<\frac{\mu}{2}nG$.
+If $CB<\frac{\mu}{2}G\le\frac{\mu}{2}nG$, the right side is $<nG(-(L-\ell)+c_1L+\mu)=0$, a
+contradiction.
+\end{proof}
+
+The formal proof carries out this estimate with explicit constants (it is the statement that the
+budget $[K:\Q]\bigl((t+6)(\log N_b+\Lambda)+E_P\bigr)+tJ\ell+(t+1)(d+D)L+eGL$ is smaller than
+$nG(L-\ell)$, where $E_P$ is the logarithm of the Siegel bound and $N_b=(t+1)(n+1)$).
+
+\subsection{A common irreducible factor}
+
+Let $P_1$ be given by Lemma~\ref{lem:aux} for $(t,e)=(b,e_1)$ and $P_2$ for $(t,e)=(t_2,e_2)$. By
+Lemma~\ref{lem:vanish} (note $e_2\le e_1\le c_1n$ and $b\le t_2$), both vanish at $(x,y)$ once
+$CB<\frac{\mu}{2}G$.
+
+\begin{lemma}\label{lem:factor}
+If $CB<GL$ for a suitable $C$, there is an irreducible $R\in K[X][Y]$ with $R(x,y)=0$,
+$1\le\deg_YR\le b$, $X$-degree at most $e_2$, and height at most $CB$.
+\end{lemma}
+
+\begin{proof}
+Since evaluation at $(x,y)$ is a ring homomorphism $K[X][Y]\to K$ and $K[X][Y]$ is a unique
+factorisation domain, some irreducible factor $R$ of $P_1$ vanishes at $(x,y)$. Rescale $R$ by an
+element of $K^\times$ so that one of its coefficients equals $1$. By Lemma~\ref{lem:gelfond}, $R$ has
+$X$-degree at most $n$ and height at most $CB$. Clearly $\deg_YR\le b$.
+
+If $\deg_YR=0$, then $R=r(X)$ is a nonzero polynomial with $r(x)=0$, and Lemma~\ref{lem:root} gives
+$GL=\hK(x)\le CB$, which is excluded. So $\deg_YR\ge1$.
+
+Let $\varrho=\Res_Y(R,P_2)\in K[X]$. There are $U,V\in K[X][Y]$ with $UR+VP_2=\varrho$, so
+$\varrho(x)=0$. By Lemma~\ref{lem:resultant} (with $t=t_2$), $\varrho$ has height at most $CB$. If
+$\varrho\ne0$, Lemma~\ref{lem:root} again gives $GL\le CB$. Hence $\varrho=0$, so $R$ and $P_2$ have a
+common factor of positive degree in $K(X)[Y]$. As $R$ is irreducible in $K[X][Y]$ of positive
+$Y$-degree, it is primitive and, by Gauss's lemma, irreducible in $K(X)[Y]$. Thus $R$ divides $P_2$
+in $K(X)[Y]$ and therefore in $K[X][Y]$. Writing $P_2=RS$ and comparing degrees in $X$ over the domain
+$K[Y]$, the $X$-degree of $R$ is at most that of $P_2$, i.e.\ at most $e_2$.
+\end{proof}
+
+\subsection{Lifting the point to a congruence}
+
+\begin{lemma}\label{lem:lift}
+Let $R$ be as in Lemma~\ref{lem:factor}. If $CB<G(L-\ell)$ for a suitable $C$, then
+$X^n\mid R(X,f(X))$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf T(X)=R(X,f(X))\in K[X]$. It has degree at most $(b+1)n$ and height at most $CB$. Since
+$R(x,y)=0$ and $f(x)-y=x^nz$,
+\[
+  \mathsf T(x)=R(x,f(x))-R(x,y)=x^nz\,q,\qquad q=\sum_jR_j(x)\sum_{i<j}f(x)^iy^{j-1-i}.
+\]
+Suppose some coefficient of $\mathsf T$ of index $<n$ is nonzero, let $i<n$ be the least such index
+and $r=\mathsf T_i\ne0$. Writing $\mathsf T=X^i(r+X\mathsf T'')$, we get $r=x\cdot\eta$ with
+$\eta=x^{n-i-1}zq-\mathsf T''(x)$. At $v\in\mathcal V$ we have $|x|_v<1$ and $v\ne w_0$, so
+$\log|r|_v\le\log|x|_v+\lambda_v$. At every other place $\log|r|_v\le\log^+\|\mathsf T\|_v$. Summing,
+$0=\sum_vd_v\log|r|_v\le-G(L-\ell)+CB$, which is excluded.
+\end{proof}
+
+This is the only place where the gap between the height $L$ and the size $\ell$ at $w_0$ is used to
+pass from a single algebraic relation to a congruence modulo $X^n$.
+
+\subsection{The linear case}
+
+\begin{lemma}\label{lem:linear}
+If $CB<\frac{g_0}{2}G$ for a suitable $C$, the factor $R$ of Lemma~\ref{lem:factor} does not have
+$Y$-degree $1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $R=R_1Y+R_0$ with $R_1\ne0$. By Lemma~\ref{lem:lift}, $R_1f+R_0=X^nS$ with $S$ of degree at
+most $(b+1)n$ and height at most $CB$. If $R_1(x)=0$, Lemma~\ref{lem:root} gives $GL\le CB$. So
+$\zeta=R_1(x)\ne0$. From $R(x,y)=0$,
+\[
+  \zeta\,(f(x)-y)=R_1(x)f(x)+R_0(x)=x^nS(x).
+\]
+At $w_0$ we use $|f(x)-y|_{w_0}\ge1$ (Definition~\ref{def:cell-data}) to get
+$\log|\zeta|_{w_0}\le-nG\ell+\lambda_{w_0}$. At $v\in\mathcal V$, $|x|_v<1$ gives
+$\log|\zeta|_v\le\lambda_v$. At $v\in\mathcal W$, $\log|\zeta|_v\le e_2\log|x|_v+\lambda_v$. The product
+formula yields $0\le-nG\ell+e_2GL+CB$. By~\eqref{eq:c1}, $e_2L\le c_1nL<n\,g_0/2\le n\ell/2$, so
+$-nG\ell+e_2GL<-nG\ell/2\le-Gg_0/2$, contradicting $CB<\frac{g_0}{2}G$.
+\end{proof}
+
+The formal proof treats this case through a reduced linear factor with monic leading coefficient
+and a separate resultant-type polynomial. The estimate it reaches is the same pair of inequalities
+($CB<G(L-\ell)$ and $CB<G(n\ell-e_2L)$) as used above.
+
+\subsection{Proof of Proposition~\ref{prop:core}}
+
+Choose $\delta_m>0$ so small that $B\le\delta_mG$ implies the finitely many inequalities required in
+Lemmas~\ref{lem:vanish}, \ref{lem:factor}, \ref{lem:lift} and~\ref{lem:linear}. Suppose a cell datum
+satisfies $B\le\delta_mG$, $J\le\rho nG/(m+1)$ and $|\supp f|\le m$. Lemmas~\ref{lem:aux},
+\ref{lem:vanish} and~\ref{lem:factor} give $R$, which by Lemma~\ref{lem:linear} has
+$2\le\deg_YR\le b$, and by Lemma~\ref{lem:lift} satisfies $X^n\mid R(X,f(X))$. Theorem~\ref{thm:C},
+applied over $K$ with $X$-degree bound $e_2$, gives
+\[
+  n\le C_b(m+1)e_2\le C_b(m+1)\frac{2n}{t_2+1}<\frac{2C_b}{T}\,n\le\frac n2 ,
+\]
+since $T=4C_b+b\ge4C_b$. As $n\ge1$ this is absurd. \qed
+
+\begin{remark}\label{rem:offset}
+The offset condition $J\le\rho nG/(m+1)$ compensates exactly for the growth of the second $Y$-degree
+$t_2=T(m+1)$ in the term $tJ\ell$ of Lemma~\ref{lem:vanish}. This is why the window in
+Proposition~\ref{prop:window} starts at a distance proportional to $L/(m+1)$, and why the growth
+factor of the windows in Section~\ref{sec:count} is linear in $m$.
+\end{remark}
+
+\section{Sparse approximations to algebraic branches}\label{sec:sparse}
+
+In this section $K$ is an arbitrary field of characteristic zero. Elements of $K[X][Y]$ are
+polynomials in $Y$ whose coefficients $R_j$ lie in $K[X]$. We say that $R$ has \emph{width} at most
+$e$ if every $R_j$ has degree at most $e$. Let $\theta=X\frac{d}{dX}$ be the Euler operator on
+$K[X]$. It acts on monomials by $\theta X^i=iX^i$. For $R\in K[X][Y]$ let $\theta_XR=\sum_j(\theta
+R_j)Y^j$ and $\partial_YR$ the usual $Y$-derivative. We write $g\equiv h$ for congruence modulo
+$X^n$ in $K[X]$, with $n$ fixed. A divisibility condition by
+$X^j$ with $j\le0$ is understood as vacuous.
+
+\subsection{Elementary facts}
+
+\begin{lemma}\label{lem:euler}
+\begin{enumerate}
+\item[(a)] $\theta(X^nh)=X^n(nh+\theta h)$. Hence $g\equiv h$ implies $\theta g\equiv\theta h$.
+\item[(b)] (Chain rule) $\theta\bigl(R(X,f)\bigr)=(\theta_XR)(X,f)+(\partial_YR)(X,f)\,\theta f$.
+\item[(c)] $\theta$ is a derivation, and $\deg\theta g\le\deg g$.
+\item[(d)] $\theta_X$ and $\partial_Y$ do not increase width. Widths add under multiplication.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct verification on monomials.
+\end{proof}
+
+\begin{lemma}[A short relation]\label{lem:short-relation}
+Let $P_1,\dots,P_r\in K[X][Y]$ have $Y$-degree at most $\Delta$ and width at most $w$, with
+$r\ge\Delta+2$. Then there are $\alpha_1,\dots,\alpha_r\in K[X]$, not all zero, of degree at most
+$(\Delta+1)w$, with $\sum_i\alpha_iP_i=0$.
+\end{lemma}
+
+\begin{proof}
+Let $s=(\Delta+1)w+1$. Polynomials $\alpha_i$ of degree $<s$ give $rs$ unknowns in $K$. The
+combination $\sum_i\alpha_iP_i$ has $Y$-degree at most $\Delta$ and width less than $s+w$, so its
+vanishing is $(\Delta+1)(s+w)$ linear equations. Since $rs-(\Delta+1)(s+w)\ge s-(\Delta+1)w=1$, a
+nonzero solution exists.
+\end{proof}
+
+\begin{lemma}[Relations modulo $R$]\label{lem:mod-relation}
+Let $R\in K[X][Y]$ be nonzero of $Y$-degree $k$ and width at most $w$. Let $P_0,\dots,P_k$ have
+$Y$-degree at most $\Delta$ and width at most $w$, where $\Delta\ge k$. There are $\alpha_0,\dots,\alpha_k\in K[X]$, not
+all zero, of degree at most $(\Delta+1)w$, such that $R$ divides $\sum_i\alpha_iP_i$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:short-relation} to $P_0,\dots,P_k$ together with $Y^jR$, $0\le j\le\Delta-k$
+($r=\Delta+2$ polynomials). If the coefficients of all $P_i$ vanished, we would have
+$(\sum_j\beta_jY^j)R=0$, forcing $\beta=0$.
+\end{proof}
+
+\begin{lemma}[A short element of $(R,\partial_YR)$]\label{lem:discriminant}
+Let $R$ be irreducible of $Y$-degree $k\ge1$ and width at most $e$. There are $0\ne c\in K[X]$ of
+degree at most $(2k+1)e$ and $V\in K[X][Y]$ such that $R$ divides $c+V\partial_YR$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:mod-relation} with $\Delta=2k$ to $P_0=1$ and $P_{j+1}=Y^j\partial_YR$,
+$0\le j<k$. This gives $R\mid\alpha_0+V\partial_YR$ with $V=\sum_j\alpha_{j+1}Y^j$. If $\alpha_0=0$, then
+$R\mid V\partial_YR$. In characteristic zero $\partial_YR\ne0$ has smaller $Y$-degree than $R$, so the
+prime element $R$ does not divide it. Hence $R\mid V$, and $\deg_YV<k$ forces $V=0$, so all
+$\alpha_i$ vanish, a contradiction. Take $c=\alpha_0$.
+\end{proof}
+
+\subsection{A differential equation of bounded order}
+
+For $R,P\in K[X][Y]$ and $j\in\N$ define
+\[
+  \tau(R,P)=\partial_YR\cdot\theta_XP-\theta_XR\cdot\partial_YP,\qquad
+  \operatorname{step}(R,P,j)=\partial_YR\cdot\tau(R,P)-j\,P\cdot\tau(R,\partial_YR),
+\]
+and the \emph{jets} $\mathcal J_0=Y$, $\mathcal J_{i+1}=\operatorname{step}(R,\mathcal J_i,2i)$.
+
+\begin{lemma}[Implicit differentiation]\label{lem:jets}
+Suppose $X^n\mid R(X,f)$ and put $\mathsf B=(\partial_YR)(X,f)$. Then for all $i\ge0$,
+\[
+  \mathcal J_i(X,f)\equiv\mathsf B^{2i}\,\theta^if .
+\]
+If $R$ has $Y$-degree $k$ and width at most $e$, then $\mathcal J_i$ has $Y$-degree at most $1+2ik$ and
+width at most $2ie$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:euler}(a),(b), $0\equiv\theta(R(X,f))=(\theta_XR)(X,f)+\mathsf B\,\theta f$, so
+for every $P$,
+\[
+  \tau(R,P)(X,f)\equiv\mathsf B\,(\theta_XP)(X,f)+\mathsf B\,\theta f\,(\partial_YP)(X,f)=\mathsf B\,\theta\bigl(P(X,f)\bigr).
+\]
+For $j=0$ the step gives $\mathsf B^2\theta(P(X,f))$ modulo $X^n$ directly. For $j\ge1$, if $P(X,f)\equiv\mathsf B^jg$, then $\theta(P(X,f))\equiv j\mathsf B^{j-1}\theta\mathsf B\,g+\mathsf B^j\theta g$
+and $\tau(R,\partial_YR)(X,f)\equiv\mathsf B\,\theta\mathsf B$, so
+\[
+  \operatorname{step}(R,P,j)(X,f)\equiv\mathsf B^2\bigl(j\mathsf B^{j-1}\theta\mathsf B\,g+\mathsf B^j\theta g\bigr)-j\mathsf B^jg\,\mathsf B\theta\mathsf B
+  =\mathsf B^{j+2}\theta g .
+\]
+Induction on $i$ gives the congruence. The degree and width bounds follow by induction from
+Lemma~\ref{lem:euler}(d) and $\deg_Y\tau(R,P)\le k+\deg_YP$.
+\end{proof}
+
+Let $\cost(k)=(2k^2+2)\cdot2k$.
+
+\begin{proposition}\label{prop:ode}
+Let $R$ be irreducible of $Y$-degree $k\ge1$ and width at most $e$, and suppose $X^n\mid R(X,f)$. There
+are $\alpha_0,\dots,\alpha_k\in K[X]$, not all zero, of degree at most $\cost(k)e$, such that
+\[
+  X^{\,n-\cost(k)e}\ \Big|\ \sum_{i=0}^{k}\alpha_i\,\theta^if
+\]
+(the condition is empty if $n\le\cost(k)e$).
+\end{proposition}
+
+\begin{proof}
+Let $P_i=\mathcal J_i\cdot(\partial_YR)^{2(k-i)}$ for $0\le i\le k$. By Lemma~\ref{lem:jets}, $P_i$
+has $Y$-degree at most $1+2ik+2(k-i)(k-1)\le1+2k^2=:\Delta$ and width at most $2ke$, and
+$P_i(X,f)\equiv\mathsf B^{2k}\theta^if$. Lemma~\ref{lem:mod-relation} (with width bound $2ke$) gives
+$\alpha_i$, not all zero, of degree at most $(\Delta+1)2ke=\cost(k)e$, with
+$R\mid\sum_i\alpha_iP_i$. Evaluating at $Y=f$ and using $X^n\mid R(X,f)$ gives
+$\mathsf B^{2k}g\equiv0$ with $g=\sum_i\alpha_i\theta^if$. Let $c,V$ be as in
+Lemma~\ref{lem:discriminant}. Evaluating $R\mid c+V\partial_YR$ at $Y=f$ gives $c\equiv-V(X,f)\mathsf B$,
+whence $c^{2k}g\equiv V(X,f)^{2k}\mathsf B^{2k}g\equiv0$. Now $0\ne c^{2k}$ has degree at most
+$2k(2k+1)e\le\cost(k)e$, so it is divisible by $X$ at most to that power. Hence
+$X^{n-\cost(k)e}\mid g$.
+\end{proof}
+
+\subsection{Groups of terms}
+
+For a finite set $\mathcal S\subset\N$ and integers $n,\Delta$, call $r\in\mathcal S$ a \emph{start} if
+$r+2\Delta<n$ and every $j\in\mathcal S$ with $j<r$ satisfies $j+\Delta<r$. Denote the set of starts by
+$\operatorname{St}(\mathcal S;n,\Delta)$.
+
+\begin{lemma}[Indicial bound]\label{lem:indicial}
+Let $\alpha_0,\dots,\alpha_k\in K[X]$, not all zero, of degree at most $\Delta$, with
+$X^{n-\Delta}\mid\sum_i\alpha_i\theta^if$. Then $|\operatorname{St}(\supp f;n,\Delta)|\le k$.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be the least index such that some $\alpha_i$ has a nonzero coefficient of $X^u$. Then
+$u\le\Delta$. The polynomial $I(Z)=\sum_i[X^u]\alpha_i\,Z^i\in K[Z]$ is nonzero of degree at most $k$.
+Let $r$ be a start. The coefficient of $X^{u+r}$ in $\alpha_i\theta^if$ is
+$\sum_{p+q=u+r}[X^p]\alpha_i\,f_q\,q^i$. Terms with $p<u$ vanish by the choice of $u$. Terms with $p>u$
+have $q<r$, and if $f_q\ne0$ then $q+\Delta<r$, so $p>u+\Delta\ge\deg\alpha_i$ and $[X^p]\alpha_i=0$. Hence
+the coefficient equals $[X^u]\alpha_i\,f_rr^i$. Since $u+r<\Delta+n-2\Delta=n-\Delta$, summing over $i$
+gives $f_rI(r)=0$, and $f_r\ne0$, so $I(r)=0$. In characteristic zero distinct starts give distinct
+roots $r\in K$ of $I$, so there are at most $k$ starts.
+\end{proof}
+
+\begin{lemma}[No long empty stretches]\label{lem:geometric}
+Let $R$ be irreducible with $2\le\deg_YR\le b$ and width at most $e$, and let $X^n\mid R(X,f)$. For every
+integer $\Lambda_0\ge0$ with $e+b\Lambda_0<n$, some $j\in\supp f$ satisfies $\Lambda_0<j\le e+b\Lambda_0$.
+\end{lemma}
+
+\begin{proof}
+First, $R(X,g)\ne0$ for every $g\in K[X]$. Otherwise $Y-g$ divides $R$ in $K[X][Y]$, and irreducibility
+would force $\deg_YR=1$. Suppose $\supp f\cap(\Lambda_0,e+b\Lambda_0]=\emptyset$ and let $g$ be the
+truncation of $f$ to degrees $\le\Lambda_0$. Then $X^{e+b\Lambda_0+1}\mid f-g$, and since $f-g$ divides
+$R(X,f)-R(X,g)$, also $X^{e+b\Lambda_0+1}\mid R(X,g)$. But $R(X,g)\ne0$ has degree at most
+$e+b\Lambda_0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Stretching]\label{lem:stretch}
+Let $\mathcal S\subset\N$ be finite and $\Delta,e,n,b,W\ge0$ integers with $\Delta\le W$, $e\le W$,
+$|\mathcal S|\Delta\le W$ and $|\operatorname{St}(\mathcal S;n,\Delta)|\le b$. Suppose that for every
+$\Lambda_0$ with $e+b\Lambda_0<n$ some $j\in\mathcal S$ satisfies $\Lambda_0<j\le e+b\Lambda_0$. Then
+$n\le\bigl((2b+2)^{b+1}+2\bigr)W$.
+\end{lemma}
+
+\begin{proof}
+\emph{Backtracking.} If $j\in\mathcal S$ and $j+2\Delta<n$, there is a start $s\le j$ with
+$j\le s+|\{i\in\mathcal S:i<j\}|\,\Delta$. If $j$ is not a start, some $j'\in\mathcal S$ with $j'<j\le
+j'+\Delta$ exists. Recurse on $j'$, which has fewer smaller elements.
+
+Suppose $n>((2b+2)^{b+1}+2)W$ and set $x_i=(2b+2)^iW$. For $0\le i\le b$ let
+$\Lambda_0=x_i+|\mathcal S|\Delta$. Then $e+b\Lambda_0\le W+2bx_i\le x_{i+1}<n$, so some $j\in\mathcal S$ has
+$x_i+|\mathcal S|\Delta<j\le x_{i+1}$, and $j+2\Delta\le x_{b+1}+2W<n$. Backtracking gives a start $s$ with
+$x_i<s\le x_{i+1}$. The intervals $(x_i,x_{i+1}]$ are disjoint, so there are at least $b+1$ starts, a
+contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+Let $k=\deg_YR\in[2,b]$, $m=|\supp f|$, $\Delta=\cost(k)e$ and $W=(1+\cost(b))(m+1)e$. By
+Proposition~\ref{prop:ode} and Lemma~\ref{lem:indicial}, $|\operatorname{St}(\supp f;n,\Delta)|\le k\le
+b$. Since $\cost$ is increasing, $\Delta\le W$, $e\le W$ and $m\Delta\le W$. Lemma~\ref{lem:geometric}
+provides the remaining hypothesis of Lemma~\ref{lem:stretch}, which gives
+\[
+  n\le\bigl((2b+2)^{b+1}+2\bigr)\bigl(1+\cost(b)\bigr)(m+1)e=C_b(m+1)e .\qquad\qed
+\]
+
+\begin{remark}
+The three ingredients play distinct roles. The differential equation of order $k$ with coefficients
+of degree $O_k(e)$ gives at most $k$ starts below $n-2\cost(k)e$ for gaps larger than $\cost(k)e$. The degree comparison of Lemma~\ref{lem:geometric} shows that the support cannot skip a
+geometric interval $(\Lambda_0,e+b\Lambda_0]$. Combining them, $b+1$ geometric scales between $W$ and
+$n$ would each contain a start. Only $|\supp f|\cdot\cost(k)e$ enters through the backtracking, which
+is why the bound is linear in the number of terms.
+\end{remark}
+
+\section{Counting deviations}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $\rho$ be as in Proposition~\ref{prop:core} and fix $A>0$. For integers $m\ge0$ put
+$\rho_1(m)=\min(\rho/(m+1),1)$ and $\lambda(m)=\lceil8/\rho_1(m)\rceil+1$. For $m+1\ge\rho$ we have
+$\lambda(m)\le(8/\rho+2)(m+1)$, so $\log\lambda(m)=O(\log m)$ and we may fix $m$ with
+\[
+  m+1\ge\rho,\qquad m+1\ge4A\log\lambda,\qquad\lambda=\lambda(m),\ \rho_1=\rho_1(m)=\rho/(m+1).
+\]
+Let $L_{\min}$ be given by Proposition~\ref{prop:window} for this $m$. Let $N$ be large. Put
+$U=\lfloor\sqrt N\rfloor$ (so $U\ge L_{\min}+d+\lceil4/\rho_1\rceil$ for large $N$),
+$x=\lfloor N/(3U)\rfloor\ge1$ and $\varkappa=\lfloor\log_\lambda x\rfloor$. For $0\le k\le\varkappa$
+consider the windows
+\[
+  \mathcal{W}_k=[s_k,\,s_k+L_k+d),\qquad L_k=U\lambda^k,\qquad s_k=\lfloor\rho_1L_k/4\rfloor .
+\]
+
+\emph{Disjointness.} Since $\rho_1\lambda\ge8+\rho_1$, we get
+$\rho_1L_{k+1}/4\ge2L_k+\rho_1L_k/4$, and with $d+1\le L_k$ this gives $s_k+L_k+d\le s_{k+1}$.
+
+\emph{Position.} $s_0\ge1$ because $U\ge4/\rho_1$, and $s_k+L_k+d\le3L_k\le3Ux\le N$ for
+$k\le\varkappa$. Hence all windows lie in $[1,N]$.
+
+\emph{Count.} By Proposition~\ref{prop:window}, each $\mathcal W_k$ contains at least $m+1$
+deviations, all in $\mathcal D(\xi,N)$. Therefore $|\mathcal D(\xi,N)|\ge(\varkappa+1)(m+1)$. Finally
+$\lambda^{\varkappa+1}\ge x+1$. From $N<3U(x+1)$ and $U^2\le N$ we get $U<3(x+1)$, and from
+$N<(U+1)^2\le4U^2$ we get $\log U>\frac12(\log N-\log4)$. Hence
+$\log(x+1)>\frac12(\log N-\log4)-\log3$, which is at least $\frac14\log N$ for $N\ge6^4=1296$. So
+$(\varkappa+1)\log\lambda\ge\frac14\log N$. Consequently
+\[
+  |\mathcal D(\xi,N)|\ge\frac{\log N}{4\log\lambda}\cdot4A\log\lambda=A\log N .
+\]
+All thresholds depend on $A$ and $F$ only, not on $\xi\in[1,a]$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:B}, and with Section~\ref{sec:elementary} the proof of
+Theorem~\ref{thm:A}.
+
+\section{Quantitative bounds and open questions}\label{sec:context}
+
+\paragraph{Uniformity.} Theorem~\ref{thm:A} classifies the non-Salem algebraic parameters for
+which $\widehat{\nu_a}$ decays faster than every negative power of $\log|t|$. Theorem~\ref{thm:B}
+gives, for every $A$, at least $A\log N$ deviations in $[1,N]$, uniformly in $\xi\in[1,a]$, throughout
+the range $M(F)>a$, for the unshifted sequence. There is no separation requirement between deviations.
+
+\paragraph{Comparison with correction counts.}
+For $M(F)>a$, Hokanson \cite[Theorem~3.1]{Hok} obtains at least
+$c\log N\log\log N$ nonzero corrections in the recurrence for the
+nearest integers to $\xi a^j$. This implies Theorem~\ref{thm:B}.
+Indeed, a nonzero correction has absolute value at least one. It is
+a linear combination of $d+1$ consecutive rounding errors with
+coefficients those of $F$. At least one error has magnitude at least
+$1/H_F$, and a given error accounts for at most $d+1$ corrections.
+Discarding the initial index costs at most one deviation.
+Writing $L=\log\log|t|$, the corresponding Fourier bound is
+$\exp(-cL\log L)$, improving to $\exp(-cL^2)$ if $M(F)>a^2$
+\cite[Theorem~5.1]{Hok}. Passing from bits to signs amounts to an
+affine change of variables. In place of the quantitative Subspace Theorem we use
+fixed auxiliary degrees and the sparse estimate of Theorem~\ref{thm:C}.
+
+\paragraph{Dependence on the exponent.} Theorem~\ref{thm:B} gives a
+threshold for each fixed multiplier $A$. In our proof the height constants of
+Section~\ref{sec:core} can be bounded using $(2t_2+1)!$, where $t_2$ is proportional
+to $m+1$. To use larger $A$ we take $m$ of order $A\log(A+2)$. We do not
+deduce a bound of order $(\log N)^2$ throughout $M(F)>a$. A power of $|t|$
+in the Fourier decay estimate and the distinct Salem question
+\cite[Problem~2.6]{Sahlsten} are outside the scope of this argument.
+
+\subsection{Comparison with earlier estimates} The obstruction is Erd\H{o}s's theorem~\cite{Erdos39}, and
+the non-Pisot Rajchman property goes back to Salem~\cite{SalemBook}. Logarithmic decay with some
+fixed exponent for algebraic non-Pisot parameters, and more general self-similar measures, is
+discussed in~\cite{BS,VY} and surveyed in~\cite{Sahlsten}. We refer to those papers for the precise
+hypotheses of their theorems. The method used here (auxiliary polynomials from Siegel's lemma,
+vanishing via the product formula, and elimination through resultants) is the classical
+transcendence-theoretic toolkit, see e.g.~\cite{BG}.
+
+Gao and Yip \cite[Theorems~1.2 and 1.7]{GY} prove logarithmic lower
+bounds in the rational case and in the presence of a second expanding
+conjugate, allowing shifts under additional hypotheses. Their
+Theorem~1.7 also gives a uniform positive multiple of $\log N$ for
+unshifted multipliers in $[1,a]$. In the unshifted problem our bound
+gives every fixed multiple once $N$ is sufficiently large and uses the
+threshold $1/H_F$. This includes nonintegral rational $a=p/q>1$ in
+lowest terms, since $M(F)=p>a$. We do not obtain the power of $N$
+considered in their Remark~4.3.
+
+\section{Formalization in Lean}\label{sec:lean}
+
+\subsection{Environment and statement}
+
+The proofs use Lean~4 \cite{Lean4} with mathlib~\cite{mathlib}. The declaration
+\lean{Astra.sahlsten} in \texttt{Astra/Sahlsten.lean} states the equivalence of
+Theorem~\ref{thm:A} for $1<a$ algebraic over $\Q$, assuming
+$\neg\lean{IsSalem}(a)$. It uses \lean{Tendsto} with the source filter
+\lean{comap abs atTop} and target the neighbourhood filter at zero.
+
+Here \lean{signLaw a} is the push-forward of the product of fair Bernoulli measures on
+$\{\text{true},\text{false}\}^{\N}$ under $\omega\mapsto\sum_j a^{-j}(\pm1)$, \lean{charFun} is mathlib's
+characteristic function $\int e^{itx}\,d\mu$, and the filter \lean{comap abs atTop} expresses
+$|t|\to\infty$. The predicates \lean{IsPisot} and \lean{IsSalem} quantify over irreducible
+$P\in\Z[X]$ having $a$ as a root, monic, with the root conditions of Section~\ref{sec:intro}. The accompanying audit checks the axiom dependencies of the
+project theorems against \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The supplementary sources fix the version of mathlib in the Lake manifest.
+
+\subsection{Correspondence with the formal statements}
+
+\begin{center}\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}}
+\textbf{This paper} & \textbf{Lean declaration (file)}\\\hline
+Theorem~\ref{thm:A} & \lean{Astra.sahlsten}, \lean{Astra.non_salem_classification} (\texttt{Astra/Sahlsten.lean})\\
+Theorem~\ref{thm:B} & \lean{Astra.Fourier.AlgBase.many} (\texttt{Astra/Sahlsten.lean}), proposition \lean{ManyDeviations} (\texttt{Astra/SparseGoal.lean})\\
+Theorem~\ref{thm:C} & \lean{Astra.Sparse.sparse_curve} (\texttt{Astra/SparseCurve.lean}), proposition \lean{SparseCurve}\\
+Lemma~\ref{lem:product} & \lean{Astra.char_norm} (\texttt{Astra/Law.lean})\\
+Proposition~\ref{prop:pisot} & \lean{Astra.pisot_nondecay}, \lean{Astra.pisot_not_rapid} (\texttt{Astra/Pisot.lean})\\
+Proposition~\ref{prop:dyadic} & \lean{Astra.dyadic_formula}, \lean{Astra.rapid_dyadic} (\texttt{Astra/Dyadic.lean})\\
+Lemma~\ref{lem:gap} & \lean{Astra.mahler_gap} (\texttt{Astra/Classification.lean})\\
+Proposition~\ref{prop:many-to-fast} & \lean{Astra.Fourier.fast_of_many} (\texttt{Astra/ManyToFast.lean})\\
+Lemma~\ref{lem:height-mahler} & \lean{AlgBase.inf_height} (\texttt{Astra/Fourier/Bridge.lean}), \lean{AlgBase.log_lead_le} (\texttt{Astra/Fourier/FiniteHeight.lean})\\
+Lemmas~\ref{lem:recurrence}, \ref{lem:central} & \lean{Zs_succ}, \lean{central_identity} (\texttt{Astra/Fourier/Recur.lean}), \lean{us_eq_zero} (\texttt{Astra/Fourier/RecurCore.lean})\\
+Lemma~\ref{lem:cell-bounds}, Definition~\ref{def:cell-data} & \lean{RealSetup.mkCore}, \lean{gap_W}, \lean{CoreData}, \lean{IntData} (\texttt{Astra/Fourier/RecurBuild.lean}, \texttt{Astra/Fourier/Core.lean}, \texttt{Astra/Fourier/CoreM2.lean})\\
+Proposition~\ref{prop:core} & \lean{Astra.Fourier.sparseCore_of_goals} (\texttt{Astra/CombineAuxA.lean}), proposition \lean{SparseCore}\\
+Lemma~\ref{lem:aux} & \lean{exists_aux_poly} (\texttt{Astra/Fourier/Siegel.lean}), \lean{exists_aux_core} (\texttt{Astra/Fourier/CoreM2.lean})\\
+Lemma~\ref{lem:vanish} & \lean{CoreData.vanish_zero} (\texttt{Astra/Fourier/CoreM2.lean}, \texttt{Astra/Fourier/Vanish.lean})\\
+Lemma~\ref{lem:factor} & \lean{Astra.Fourier.common_factor} (\texttt{Astra/CommonFactor.lean}), \lean{dvd_of_common_zero} (\texttt{Astra/ElimB.lean})\\
+Lemma~\ref{lem:lift} & \lean{Astra.Fourier.liftGoal} (\texttt{Astra/Lifting.lean}), \lean{X_pow_dvd_of_elt} (\texttt{Astra/LiftingCore.lean})\\
+Lemma~\ref{lem:linear} & \lean{CoreData.linear_contra} (\texttt{Astra/Fourier/LinearCore.lean})\\
+Proposition~\ref{prop:window} & \lean{RealSetup.window_count_sparse} (\texttt{Astra/CountDevB.lean}), \lean{no_small_window_sparse} (\texttt{Astra/CountDevA.lean})\\
+Section~\ref{sec:count} & \lean{manyDeviations_of_sparseCore} (\texttt{Astra/CountDev.lean})\\
+Proposition~\ref{prop:ode} & \lean{Astra.Sparse.ode} (\texttt{Astra/SparseODE.lean})\\
+Lemma~\ref{lem:indicial} & \lean{Astra.Sparse.starts_le} (\texttt{Astra/Indicial.lean})\\
+Lemmas~\ref{lem:geometric}, \ref{lem:stretch} & \lean{geometric_terms} (\texttt{Astra/SparseCurve.lean}), \lean{stretch} (\texttt{Astra/Stretch.lean})\\
+\end{tabular}
+\end{center}
+
+The proof of Proposition~\ref{prop:core} is assembled formally from three interfaces stated as
+propositions over a number field, namely \lean{SparseCurve} (Theorem~\ref{thm:C}), \lean{LiftGoal}
+(Lemma~\ref{lem:lift}, for every bounded $Y$-degree) and \lean{FactorGoal}
+(Lemma~\ref{lem:factor}). Each is proved, and \lean{AlgBase.many} instantiates them. No interface is
+left as a hypothesis of the final theorem.
+
+\subsection{Differences between the formal and the written proof}
+
+The written proof follows the formal parameter choices ($g_0$, $b$, $c_1$, $\mu$, $T$, $\rho$, $t_2$,
+$e_1$, $e_2$ and the window constants $\tilde M$, $\tilde A$, $E$, $D$, $J$, $\lambda$) and the same
+logical order. It differs in presentation as follows. Constants depending only on $F$ and $m$ are
+written $C$ instead of being tracked explicitly. The root bound of Lemma~\ref{lem:root} uses a
+different constant. In Lemma~\ref{lem:height-mahler} we sketch the classical
+equality, while the formal proof derives only the inequality used. In the linear case
+(Lemma~\ref{lem:linear}) the formal proof passes through a reduced linear factor and its own
+resultant argument. The inequalities reached are the same. None of these changes affects the
+statements.
+
+\subsection*{Verification}
+The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/INDEX.md\#fourier}{theorem index} links the statements above to their
+Lean~4.36.0 sources. The \href{https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18/VERIFICATION.md}{verification guide} records the pinned
+dependencies, Lean kernel replay and checks of the exported proofs
+by Nanoda and Con-Ron. These checks concern the formal statements.
+\par\noindent See the complete proof archive at
+\href{https://github.com/EladCohen08/exact-sums}{\texttt{github.com/EladCohen08/exact-sums}}.
+
+\section*{AI use declaration}
+OpenAI and Anthropic systems generated mathematical arguments,
+Lean code and draft text in the course of this project. In this paper,
+AI assistance included the development of
+the reduction to sparse polynomials in Section~\ref{sec:window},
+the auxiliary polynomial argument in Section~\ref{sec:core} and the
+order-of-contact bound in Section~\ref{sec:sparse}. AI tools were also used to revise the exposition and
+check references.
+
+\begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 2em}
+\bibitem{BG}
+E.~Bombieri and W.~Gubler, \href{https://doi.org/10.1017/CBO9780511542879}{\emph{Heights in Diophantine Geometry}}, New Mathematical Monographs~4, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{BV}
+E.~Bombieri and J.~Vaaler, On Siegel's lemma, \href{https://doi.org/10.1007/BF01393823}{\emph{Invent. Math.} \textbf{73} (1983), 11--32}.
+
+\bibitem{BS}
+A.~I.~Bufetov and B.~Solomyak,
+On the modulus of continuity for spectral measures in substitution dynamics,
+\href{https://doi.org/10.1016/j.aim.2014.04.004}{\emph{Adv. Math.} \textbf{260} (2014), 84--129}.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{Automated Deduction -- CADE~28}}, Lecture Notes in Comput. Sci.~12699, Springer, 2021, 625--635.
+
+\bibitem{Erdos39}
+P.~Erd\H{o}s, On a family of symmetric Bernoulli convolutions, \href{https://doi.org/10.2307/2371641}{\emph{Amer. J. Math.} \textbf{61} (1939), 974--976}.
+
+\bibitem{GY}
+X.~Gao and C.~H.~Yip, On the fractional parts of certain sequences of $\xi\alpha^{n}$, \href{https://doi.org/10.4153/S0008439526102975}{\emph{Canad. Math. Bull.}} (2026), published online. Theorem numbers refer to \arx{2408.02972}.
+
+\bibitem{HS}
+M.~Hindry and J.~H.~Silverman, \href{https://doi.org/10.1007/978-1-4612-1210-2}{\emph{Diophantine Geometry: An Introduction}}, Graduate Texts in Mathematics~201, Springer, New York, 2000.
+
+\bibitem{Hok}
+S.~Hokanson and various engines of disempowerment,
+\href{https://github.com/shok-ing/algebraic-dynamics}{Sparse corrections in algebraic dynamics.
+Fourier decay of Bernoulli convolutions and arithmetic applications},
+preprint and Lean formalization, 12 December 2026.
+
+\bibitem{Mahler60}
+K.~Mahler, An application of Jensen's formula to polynomials, \href{https://doi.org/10.1112/S0025579300001637}{\emph{Mathematika} \textbf{7} (1960), 98--100}.
+
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library, in \href{https://doi.org/10.1145/3372885.3373824}{\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}}, ACM, 2020, 367--381.
+
+\bibitem{PSS}
+Y.~Peres, W.~Schlag and B.~Solomyak, Sixty years of Bernoulli convolutions, in \href{https://doi.org/10.1007/978-3-0348-8380-1_2}{\emph{Fractal Geometry and Stochastics II}}, Progr. Probab.~46, Birkh\"auser, Basel, 2000, 39--65.
+
+\bibitem{Sahlsten}
+T.~Sahlsten, Fourier transforms and iterated function systems, in \href{https://doi.org/10.1007/978-3-031-80453-3_12}{\emph{Recent Developments in Fractals and Related Fields}}, Trends in Mathematics, Birkh\"auser, 2025, 297--346. Problem numbers refer to \arx{2311.00585}.
+
+\bibitem{SalemBook}
+R.~Salem,
+\emph{Algebraic Numbers and Fourier Analysis},
+D.~C.~Heath, Boston, 1963.
+
+\bibitem{Siegel29}
+C.~L.~Siegel,
+\"Uber einige Anwendungen diophantischer Approximationen,
+\emph{Abh. Preu\ss. Akad. Wiss., Phys.-Math. Kl.} 1929, Nr.~1.
+
+\bibitem{VY}
+P.~P.~Varj\'u and H.~Yu,
+Fourier decay of self-similar measures and self-similar sets of uniqueness,
+\href{https://doi.org/10.2140/apde.2022.15.843}{\emph{Anal. PDE} \textbf{15} (2022), no.~3, 843--858}.
+\end{thebibliography}
+\end{document}

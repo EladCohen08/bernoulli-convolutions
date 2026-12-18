@@ -1,0 +1,143 @@
+paper	claim	module	declaration
+criteria	A. Absolute continuity	Renyi.YPublic	Astra.RandomSeries.absolute_continuity
+criteria	A. Singularity including equality	Renyi.YPublic	Astra.RandomSeries.singularity
+criteria	A. Square integrability	Renyi.YPublic	Astra.RandomSeries.square_integrability
+criteria	A. Improvement above order two	Renyi.YPublic	Astra.RandomSeries.beyond_two
+criteria	A. Positive binary non-Salem case	Overlap.Statements	Astra.Overlap.classification
+criteria	B. Openness at every finite exponent	Renyi.YPublic	Astra.RandomSeries.improve
+criteria	B. Strict necessary condition	Renyi.YPublic	Astra.RandomSeries.moment_necessary
+criteria	B. Sufficient condition above two	Renyi.CHigher	Astra.Regularity.higher_of_entropy
+criteria	B. Sufficient condition for continuity	Renyi.CWhole	Astra.Regularity.continuous_of_entropy
+criteria	Definition of an Lᵠ density	Renyi.Density	Astra.Renyi.HasDensityIn
+criteria	Spacing forces a strict deficit	Renyi.WDrop	Astra.Spacing.entropy_drop
+criteria	Arbitrarily close nonmergeable sums	Renyi.WNever	Astra.Spacing.close_apart
+criteria	Square test with logarithmic weights	Renyi.SqReal	Astra.Square.square_and_log
+criteria	Weighted Fourier moments	Renyi.CWeights	Astra.Regularity.fourier_moments
+criteria	Boundary examples at every finite order above one	Renyi.OExamples	Astra.Orders.full_dimension_rough
+criteria	Square boundary at two thirds	Renyi.OExamples	Astra.Orders.square_boundary
+criteria	Bias 141/1000 at two thirds	Renyi.Witness	Astra.Renyi.binary_141
+criteria	Sixth power at two thirds	Renyi.CExamples	Astra.Regularity.sixth_two_thirds
+criteria	Third power at three fifths	Renyi.CExamples	Astra.Regularity.third_three_fifths
+fourier	A. Rapid logarithmic decay classification	Astra.Sahlsten	Astra.sahlsten
+fourier	A. Bundled classification	Astra.Sahlsten	Astra.non_salem_classification
+fourier	Definition of rapid decay	Astra.Question	Astra.FastDecay
+fourier	Definition of the classification	Astra.Question	Astra.NonSalemClassification
+fourier	Definition of a Pisot number	Astra.RootTests	Astra.IsPisot
+fourier	Definition of a Salem number	Astra.RootTests	Astra.IsSalem
+fourier	B. Many deviations	Astra.Sahlsten	Astra.Fourier.AlgBase.many
+fourier	Quantifiers for the deviation count	Astra.SparseGoal	Astra.Fourier.ManyDeviations
+fourier	C. Sparse approximations	Astra.SparseCurve	Astra.Sparse.sparse_curve
+fourier	Quantifiers for the sparse estimate	Astra.SparseGoal	Astra.Fourier.SparseCurve
+fourier	Pisot obstruction	Astra.Pisot	Astra.pisot_nondecay
+fourier	Dyadic exception	Astra.Dyadic	Astra.rapid_dyadic
+fourier	Mahler measure input	Astra.Classification	Astra.mahler_gap
+fourier	From deviations to the Fourier estimate	Astra.ManyToFast	Astra.Fourier.fast_of_many
+fourier	Irreducible common factor	Astra.CommonFactor	Astra.Fourier.common_factor
+fourier	Polynomial congruence	Astra.Lifting	Astra.Fourier.liftGoal
+fourier	Arithmetic estimates assembled	Astra.CombineAuxA	Astra.Fourier.sparseCore_of_goals
+spectrum	A. All orders	Renyi.FullSpectrum	Astra.RandomSeries.spectrum
+spectrum	B. Uniform finite-block approximation	Renyi.FiniteSpectrum	Astra.RandomSeries.uniform_estimate
+spectrum	C. Concentration	Renyi.FullSpectrum	Astra.RandomSeries.concentration
+spectrum	C. Exact dimensionality	Renyi.FullSpectrum	Astra.RandomSeries.exact_dimension
+spectrum	Random series law	Renyi.Statement	Astra.RandomSeries.distribution
+spectrum	Exact entropy profile	Renyi.SpectrumStatement	Astra.RandomSeries.profile
+spectrum	Harmonic interpolation	Renyi.SpectrumStatement	Astra.RandomSeries.harmonic
+spectrum	Transformation of the entropy profile	Renyi.SpectrumStatement	Astra.RandomSeries.transform
+spectrum	All-orders statement	Renyi.SpectrumStatement	Astra.RandomSeries.SpectrumFormula
+spectrum	Dimension by order	Renyi.SpectrumStatement	Astra.RandomSeries.AtOrder
+spectrum	Quantitative convolution step	Renyi.OYoung	Astra.Orders.Slope.young
+spectrum	Information at later scales	Renyi.FTest	Astra.Free.Test.check
+spectrum	High orders without separation	Renyi.FRate	Astra.Free.exact_rate
+spectrum	Low orders	Renyi.LRate	Astra.Low.exact_rate
+spectrum	Strict low-order comparison	Renyi.RVStrict	Astra.RandomSeries.low_strict
+spectrum	Purely imaginary contraction	Renyi.PlaneFull	Astra.RandomSeries.axis_spectrum
+spectrum	Scope of the planar formula	Renyi.PlaneStatement	Astra.RandomSeries.AxisFormula
+spectrum	Planar exact dimensionality	Renyi.PlaneFull	Astra.RandomSeries.axis_exact
+spectrum	Planar concentration	Renyi.PlaneFull	Astra.RandomSeries.axis_concentration
+thirds	A. Fourier powers at two thirds	Renyi.XInterval	Astra.Translate.two_thirds_power
+thirds	A. Bias interval	Renyi.XInterval	Astra.Translate.bias_interval
+thirds	B. Nonconcentration for a family of functions	Renyi.DPeak	Astra.Dyad.Family.no_concentration
+thirds	B. Uniform version	Renyi.DPeak	Astra.Dyad.Family.uniform
+thirds	Polynomial identity	Renyi.XCheck	Astra.Dyad.Cert.certificate
+thirds	Polynomial positivity	Renyi.XCheck	Astra.Dyad.Cert.check
+thirds	Transfer estimate	Renyi.XConcrete	Astra.Dyad.Cert.cert_transfer
+thirds	Arbitrary translates	Renyi.XConcrete	Astra.Dyad.Cert.explicit_translated
+thirds	Early cut	Renyi.RCutoff	Astra.Translate.cutoff_of_vertical
+thirds	Geometric shells	Renyi.RUniform	Astra.Translate.shells
+prefixes	A. Two binary growth rates	Renyi.FiBeta	Astra.Fibres.beta_counts
+prefixes	A. Exact condition for a strict gap	Renyi.FiCollision	Astra.Fibres.beta_gain
+prefixes	A. No finite collisions	Renyi.FiBeta	Astra.Fibres.beta_distinct
+prefixes	B. Both weighted limits	Renyi.FiNames	Astra.Fibres.pressures
+prefixes	B. Binary range for either sign	Renyi.FiExamples	Astra.Fibres.signed_pressures
+prefixes	C. Local dimension under length sampling	Renyi.RVLength	Astra.RandomSeries.length_dimension
+prefixes	C. Order-one growth	Renyi.FiOne	Astra.Fibres.growth_one
+prefixes	D. Zero growth and separation	Renyi.FiBorder	Astra.Fibres.boundary
+prefixes	D. Full range for distinct counts	Renyi.FiBorder	Astra.Fibres.count_full
+prefixes	Compatible values	Renyi.FiSelect	Astra.Fibres.prefixes
+prefixes	Compatible words	Renyi.FiWords	Astra.Fibres.words
+prefixes	Existence of an infinite continuation	Renyi.FiNames	Astra.Fibres.word_iff
+prefixes	Value partition sum	Renyi.FiPartition	Astra.Fibres.Z
+prefixes	Word partition sum	Renyi.FiWords	Astra.Fibres.wordZ
+prefixes	Growth function	Renyi.FiOptimum	Astra.Fibres.growth
+prefixes	Bound on short lists	Renyi.FiRank	Astra.Fibres.miss
+prefixes	Many typical values	Renyi.FiMany	Astra.Fibres.many
+prefixes	Many large masses	Renyi.FiAll	Astra.Fibres.heavy_lower
+prefixes	Quantitative gain	Renyi.FiGain	Astra.Fibres.multiplicity_bound
+prefixes	Permanent separation of two nodes	Many.Classification	Astra.Many.persistent
+prefixes	Strict surplus for positive ratios	Renyi.FiMeet	Astra.Fibres.interval_surplus
+prefixes	Strict surplus for either sign	Renyi.FiSigned	Astra.Fibres.signed_surplus
+prefixes	Base three halves	Renyi.FiExamples	Astra.Fibres.three_halves
+prefixes	Square root of the golden ratio	Renyi.FiGoldenCount	Astra.Fibres.TestCase.two_rates
+prefixes	Biased binary length sampling	Renyi.RVBinaryLength	Astra.Scenery.biased_length
+prefixes	Counterexample at five sixths	Renyi.RVWindow	Astra.Scenery.five_sixths
+prefixes	Range for that counterexample	Renyi.RVWindow	Astra.Scenery.strict_window
+geometry	A. All levels in the subcritical range	Renyi.MFEndpoints	Astra.RandomSeries.subcritical_spectrum
+geometry	B. Possible missing interval	Renyi.MFEndpoints	Astra.RandomSeries.spectrum_or_interior
+geometry	B. At most one exceptional order	Renyi.MFUniqueOrder	Astra.RandomSeries.at_most_one_exception
+geometry	B. Below the minimum	Renyi.MFEndpoints	Astra.RandomSeries.empty_below_minimum
+geometry	B. Minimum attained	Renyi.MFEndpoints	Astra.RandomSeries.minimum_level
+geometry	B. Endpoint at order zero	Renyi.MFEndpoints	Astra.RandomSeries.support_level
+geometry	B. Full-size level	Renyi.RVSupportLevel	Astra.RandomSeries.full_size_level
+geometry	B. Support dimension	Renyi.RVSupportLevel	Astra.RandomSeries.support_dimension
+geometry	Local dimension level	Renyi.MFMass	Astra.Multifractal.level
+geometry	Metric pressure	Renyi.Multifractal	Astra.RandomSeries.pressure
+geometry	Transform of the pressure	Renyi.MFRange	Astra.Multifractal.spectrumValue
+geometry	Nonempty level of given dimension	Renyi.MFBoundary	Astra.RandomSeries.realizes
+geometry	Measure witnessing the lower bound	Renyi.MFPublic	Astra.RandomSeries.level_witness
+geometry	Upper bound via moments	Renyi.MFPublic	Astra.RandomSeries.level_upper
+process	A. Pointwise entropy and dimension	Renyi.MSigned	Astra.Stationary.pointwise
+process	A. Convergence in mean	Renyi.MMean	Astra.Stationary.mean
+process	A. Ergodic case	Renyi.MErgodic	Astra.Stationary.ergodic
+process	A. Infimum of finite entropies	Renyi.MCertificate	Astra.Stationary.rate_infimum
+process	B. Finite moments above one	Renyi.NSigned	Astra.Stationary.moments
+process	B. Maximum mass	Renyi.NPeak	Astra.Stationary.peaks
+process	C. Two-sided finite estimate	Renyi.MEstimates	Astra.Stationary.finite_estimate
+process	Information of the exact sums	Renyi.StationaryStatement	Astra.Stationary.information
+process	Almost sure statement	Renyi.StationaryStatement	Astra.Stationary.PointwiseFormula
+process	Convergence in mean statement	Renyi.StationaryStatement	Astra.Stationary.MeanFormula
+process	Ergodic statement	Renyi.StationaryStatement	Astra.Stationary.ErgodicFormula
+process	Dependence bound at a cut	Renyi.CutStatement	Astra.Stationary.CutBound
+process	Subexponential cost	Renyi.CutStatement	Astra.Stationary.LightCuts
+process	Moment statement	Renyi.CutStatement	Astra.Stationary.DimensionFormula
+process	Endpoint statement	Renyi.PeakStatement	Astra.Stationary.PeakFormula
+process	Information convergence	Renyi.MShannon	Astra.Stationary.Code.information_limit
+criteria	Distribution of the binary sum	Overlap.Statements	Astra.Overlap.distribution
+criteria	Binary Shannon rate	Overlap.Statements	Astra.Overlap.h
+spectrum	Finite-block entropy at each order	Renyi.SpectrumStatement	Astra.RandomSeries.entropy
+spectrum	Definition of concentration	Renyi.SpectrumStatement	Astra.RandomSeries.Concentrates
+spectrum	Law on the complex plane	Renyi.PlaneStatement	Astra.RandomSeries.complexLaw
+thirds	Precise Fourier and density conclusion	Renyi.RTwoThirds	Astra.Translate.Strong
+thirds	Bounded continuous density	Renyi.RegularStatement	Astra.Regularity.RapidDensity
+thirds	Continuity estimate	Renyi.RegularStatement	Astra.Regularity.RapidModulus
+thirds	Weighted transform	Renyi.RegularStatement	Astra.Regularity.RapidFourier
+prefixes	Optimized pressure	Renyi.FiDual	Astra.Fibres.optimum
+prefixes	Word growth function	Renyi.FiWordLimit	Astra.Fibres.wordGrowth
+prefixes	Free energy of exact sums	Renyi.MFBlocks	Astra.Multifractal.freeEnergy
+prefixes	Expandable words in the binary convention	Renyi.FiDigits	Astra.Fibres.betaWords
+prefixes	Expandable values in the binary convention	Renyi.FiDigits	Astra.Fibres.betaSums
+prefixes	Precise counterexample statement	Renyi.RVWindow	Astra.Scenery.StrictWindow
+prefixes	Length-sampling convention	Renyi.RVPoint	Astra.Scenery.Access
+geometry	Minimum exponent	Renyi.MFEndpoints	Astra.RandomSeries.minExponent
+geometry	Right endpoint	Renyi.MFEndpoints	Astra.RandomSeries.supportExponent
+geometry	Metric pressure formula	Renyi.MFShape	Astra.Multifractal.metricPressure
+process	Local dimension convention	Renyi.StationaryStatement	Astra.Stationary.LocalDimension

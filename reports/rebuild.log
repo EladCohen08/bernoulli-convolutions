@@ -1,0 +1,1958 @@
+2026-12-18T02:31:44+00:00 Verified source inventory and import order for 778 modules
+2026-12-18T02:31:44+00:00 Proof manifest d4ccd1c9393e2e7746c90bb053285d92eaec951f8a00041f077f5ef767f95b5b
+2026-12-18T02:31:44+00:00 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-18T02:31:44+00:00 Pinned dependency mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+2026-12-18T02:31:44+00:00 Pinned dependency plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+2026-12-18T02:31:44+00:00 Pinned dependency LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+2026-12-18T02:31:44+00:00 Pinned dependency importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+2026-12-18T02:31:44+00:00 Pinned dependency proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+2026-12-18T02:31:44+00:00 Pinned dependency aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+2026-12-18T02:31:44+00:00 Pinned dependency Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+2026-12-18T02:31:45+00:00 Pinned dependency batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+2026-12-18T02:31:45+00:00 Pinned dependency Cli 50810f72af7618bee62fe9800dc26e806c188703
+2026-12-18T02:31:45+00:00 Starting clean source build, two Lean threads, warnings as errors
+Checking 1/779 Overlap.Offsets
+'Astra.Overlap.Offset.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 2/779 Astra.Plancherel
+'Astra.Analysis.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 3/779 Astra.Information
+'Astra.Information.log_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Information.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Information.posterior_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 4/779 Astra.Tensor
+'Astra.Tensor.Law.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 5/779 Astra.Density.Defs
+Checking 6/779 Astra.Absolute
+'Astra.ac_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 7/779 Astra.Density.PowerCore
+Checking 8/779 Astra.Fourier.Places
+Checking 9/779 Astra.Fourier.Product
+Checking 10/779 Astra.Classification
+'Astra.mahler_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.rapid_of_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 11/779 Renyi.Statement
+Checking 12/779 Renyi.SqPack
+'Astra.Square.Proper.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 13/779 Renyi.RegularStatement
+Checking 14/779 Renyi.StationaryStatement
+Checking 15/779 Overlap.Descent
+'Astra.Overlap.Offset.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 16/779 Astra.Signal
+Checking 17/779 Astra.Posterior
+'Astra.Information.sampled_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 18/779 Astra.Density.Necessity
+Checking 19/779 Astra.Density.Separation
+Checking 20/779 Astra.Smoothing
+'Astra.weak_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.ac_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 21/779 Astra.Fourier.PolyNorm
+Checking 22/779 Astra.Fourier.Setup
+Checking 23/779 Astra.Fourier.Defs
+Checking 24/779 Astra.Product
+'Astra.amplitude_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.amplitude_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 25/779 Renyi.SpectrumStatement
+Checking 26/779 Renyi.MMaximal
+Checking 27/779 Renyi.CutStatement
+Checking 28/779 Astra.Pairing
+'Astra.Information.maximal_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 29/779 Astra.ShiftVariance
+'Astra.Information.variance_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 30/779 Astra.Density.Fourier
+Checking 31/779 Astra.Fourier.Siegel
+Checking 32/779 Astra.Fourier.Reduction
+Checking 33/779 Astra.Pisot
+'Astra.pisot_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.pisot_nondecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.pisot_not_rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 34/779 Astra.Dyadic
+'Astra.dyadic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.rapid_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 35/779 Astra.Law
+'Astra.char_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 36/779 Renyi.PlaneStatement
+Checking 37/779 Renyi.EnvelopeStatement
+Checking 38/779 Renyi.MCode
+Checking 39/779 Renyi.PeakStatement
+Checking 40/779 Astra.Mixture
+'Astra.Information.Weighted.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 41/779 Astra.PairMass
+'Astra.Information.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 42/779 Astra.Deletion
+'Astra.Information.shifted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 43/779 Astra.Density.Decay
+Checking 44/779 Astra.ShortRelation
+'Astra.Sparse.short_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 45/779 Astra.Fourier.Eval
+Checking 46/779 Astra.Question
+'Astra.fast_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.dyadic_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.pisot_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.classification_of_gap_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 47/779 Renyi.MCover
+Checking 48/779 Astra.IntegerGrid
+'Astra.Information.averaged_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 49/779 Astra.Density.Reduction
+Checking 50/779 Astra.Density.PowerSeq
+Checking 51/779 Astra.CurveRelation
+'Astra.Sparse.short_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 52/779 Astra.Fourier.Core
+Checking 53/779 Astra.Roots
+'Astra.split_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.fast_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.roots_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 54/779 Astra.RootTests
+'Astra.integer_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 55/779 Renyi.MCount
+Checking 56/779 Astra.Overlap
+'Astra.Information.offset_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 57/779 Astra.Density.PowerBlock
+Checking 58/779 Astra.Euler
+'Astra.Sparse.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 59/779 Astra.Fourier.Vanish
+Checking 60/779 Astra.Bridge
+'Astra.radian_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.classification_of_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 61/779 Renyi.MBorel
+Checking 62/779 Astra.Variance
+'Astra.Information.dyadic_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 63/779 Astra.Density.PowerAsymp
+Checking 64/779 Astra.Implicit
+'Astra.Sparse.jet_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 65/779 Astra.Fourier.Height
+Checking 66/779 Renyi.MShift
+Checking 67/779 Astra.RealWindows
+'Astra.Information.real_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 68/779 Astra.Density.Main
+Checking 69/779 Astra.SparseODE
+'Astra.Sparse.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 70/779 Astra.Fourier.Gelfond
+Checking 71/779 Renyi.MRemove
+Checking 72/779 Astra.WindowChoice
+'Astra.Information.window_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 73/779 Astra.Transfer
+'Astra.ac_of_band_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.density_of_band_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 74/779 Astra.Indicial
+'Astra.Sparse.starts_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 75/779 Astra.Fourier.Linear
+Checking 76/779 Renyi.MShannon
+'Astra.Stationary.Code.information_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 77/779 Astra.BlockEntropy
+'Astra.Information.block_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 78/779 Astra.PairDistance
+Checking 79/779 Astra.Stretch
+'Astra.Sparse.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 80/779 Astra.Fourier.LinearCore
+Checking 81/779 Renyi.MFrequencies
+Checking 82/779 Renyi.MObservation
+Checking 83/779 Renyi.SqLaw
+Checking 84/779 Astra.BinaryBlock
+'Astra.Information.binary_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 85/779 Astra.Fourier.CoreM2
+Checking 86/779 Renyi.MTail
+Checking 87/779 Renyi.SqSteinReal
+Checking 88/779 Renyi.SqTree
+Checking 89/779 Renyi.MFlat
+Checking 90/779 Astra.BlockScales
+'Astra.Information.entropy_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 91/779 Astra.Fourier.CoreMain
+Checking 92/779 Renyi.MMean
+'Astra.Stationary.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 93/779 Renyi.SqInfo
+Checking 94/779 Renyi.SqToll
+Checking 95/779 Astra.Placement
+'Astra.Information.place_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 96/779 Astra.Fourier.Recur
+Checking 97/779 Renyi.MTable
+Checking 98/779 Renyi.SqPredict
+Checking 99/779 Renyi.SqDiscard
+Checking 100/779 Astra.Packing
+'Astra.Information.entropy_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 101/779 Astra.Fourier.RecurBounds
+Checking 102/779 Renyi.MJoint
+Checking 103/779 Renyi.SqJoint
+Checking 104/779 Renyi.SqCharge
+Checking 105/779 Astra.Extend
+'Astra.Information.Weighted.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 106/779 Astra.Fourier.RecurCore
+Checking 107/779 Renyi.MCut
+Checking 108/779 Renyi.SqCopies
+Checking 109/779 Renyi.SqRare
+'Astra.Square.Spread.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 110/779 Astra.ManyBits
+'Astra.Information.Packed.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Information.moment_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 111/779 Astra.Fourier.RecurBuild
+Checking 112/779 Renyi.MCertificate
+'Astra.Stationary.rate_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 113/779 Renyi.SqArray
+Checking 114/779 Renyi.FBasic
+Checking 115/779 Renyi.SqRound
+Checking 116/779 Astra.IndependentPairs
+'Astra.Information.independent_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 117/779 Astra.Fourier.Window
+Checking 118/779 Renyi.SqStein
+Checking 119/779 Renyi.FCharge
+Checking 120/779 Renyi.FSelect
+Checking 121/779 Renyi.SqCode
+Checking 122/779 Astra.Band
+'Astra.Information.Annular.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 123/779 Astra.PrefixMeasure
+'Astra.Information.prefix_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 124/779 Astra.Fourier.Section3
+Checking 125/779 Renyi.SqTiles
+Checking 126/779 Renyi.SqTrack
+Checking 127/779 Renyi.SqGibbs
+Checking 128/779 Renyi.SqShift
+Checking 129/779 Renyi.FDecode
+Checking 130/779 Astra.Envelope
+'Astra.Information.Averaged.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 131/779 Astra.Fourier.Window3
+Checking 132/779 Renyi.SqMeans
+Checking 133/779 Renyi.SqDecode
+Checking 134/779 Renyi.RCode
+Checking 135/779 Renyi.FStep
+Checking 136/779 Astra.MixtureBand
+'Astra.Information.Mixture.contraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 137/779 Astra.Fourier.Section8
+Checking 138/779 Renyi.SqProcess
+Checking 139/779 Renyi.SqLoss
+Checking 140/779 Renyi.FHistory
+Checking 141/779 Astra.BandPrefix
+'Astra.Information.prefix_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 142/779 Astra.Fourier.Bridge
+Checking 143/779 Renyi.SqLossSum
+Checking 144/779 Renyi.RRare
+Checking 145/779 Renyi.FPayment
+Checking 146/779 Renyi.FGrid
+Checking 147/779 Astra.Cutoff
+'Astra.Information.phi_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Information.psi_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 148/779 Astra.Fourier.Main
+Checking 149/779 Renyi.SqAdd
+'Astra.Square.informative_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 150/779 Renyi.RLoss
+Checking 151/779 Renyi.FTotal
+Checking 152/779 Renyi.FActive
+Checking 153/779 Astra.CutoffTail
+'Astra.Information.psi_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 154/779 Astra.Fourier.FiniteHeight
+Checking 155/779 Renyi.SqSumCost
+Checking 156/779 Renyi.RRetain
+Checking 157/779 Renyi.FTally
+Checking 158/779 Astra.MixFourier
+'Astra.Analysis.hat_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 159/779 Astra.Bell
+Checking 160/779 Astra.SparseGoal
+Checking 161/779 Astra.ElimA
+Checking 162/779 Astra.BivarHeight
+Checking 163/779 Renyi.SqMix
+Checking 164/779 Renyi.FAdvice
+Checking 165/779 Astra.FilterTail
+'Astra.Analysis.high_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Analysis.high_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 166/779 Astra.BellLower
+'Astra.Information.bell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 167/779 Astra.SparseCurve
+'Astra.Sparse.sparse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 168/779 Astra.FactorGoal
+Checking 169/779 Astra.CountDevA
+Checking 170/779 Astra.ManyToFast
+'Astra.Fourier.fast_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 171/779 Astra.ElimB
+'Astra.Fourier.resultant_htLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fourier.dvd_of_common_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 172/779 Renyi.SqRoll
+Checking 173/779 Renyi.FParameters
+Checking 174/779 Astra.Atomic
+'Astra.Information.smear_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 175/779 Astra.CombineAuxA
+Checking 176/779 Astra.LiftingCore
+Checking 177/779 Astra.CountDevB
+Checking 178/779 Astra.CommonFactor
+'Astra.Fourier.common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 179/779 Renyi.SqInflate
+'Astra.Square.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 180/779 Renyi.FControl
+Checking 181/779 Astra.LocalEnergy
+'Astra.Analysis.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 182/779 Astra.BellAverage
+'Astra.Information.average_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 183/779 Astra.Lifting
+Checking 184/779 Astra.CountDev
+Checking 185/779 Renyi.SqFrame
+Checking 186/779 Renyi.SqHalve
+Checking 187/779 Astra.TailCap
+'Astra.Analysis.component_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 188/779 Astra.ScaleSum
+Checking 189/779 Astra.Sahlsten
+'Astra.Fourier.AlgBase.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.non_salem_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.sahlsten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 190/779 Renyi.SqUpper
+'Astra.Square.upper_of_subexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 191/779 Renyi.SqBarrier
+'Astra.Square.barrier_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 192/779 Astra.Maximum
+'Astra.Information.BandFamily.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 193/779 Renyi.SqWindowInput
+'Astra.Square.window_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 194/779 Renyi.SqShell
+Checking 195/779 Astra.Clip
+'Astra.Information.BandFamily.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 196/779 Renyi.SqArithmetic
+'Astra.Square.algebraic_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Square.algebraic_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 197/779 Renyi.SqGrowth
+Checking 198/779 Renyi.SqSummable
+'Astra.Square.summable_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 199/779 Astra.PrefixClip
+'Astra.Information.clipped_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 200/779 Renyi.SqCoupon
+Checking 201/779 Astra.LocalSum
+'Astra.Analysis.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 202/779 Renyi.SqPredictMass
+Checking 203/779 Astra.BandSupport
+'Astra.Analysis.band_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 204/779 Renyi.SqSample
+Checking 205/779 Astra.FilteredPrefix
+'Astra.Analysis.filtered_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 206/779 Renyi.SqPoor
+Checking 207/779 Astra.PrefixTail
+'Astra.Analysis.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 208/779 Renyi.SqMartingale
+Checking 209/779 Astra.ScaleChoice
+'Astra.Analysis.choose_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 210/779 Renyi.SqTotals
+Checking 211/779 Astra.SmallTail
+'Astra.Analysis.tail_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 212/779 Renyi.SqAtom
+'Astra.Square.flat_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 213/779 Astra.DensityResult
+'Astra.Analysis.rational_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Analysis.band_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Analysis.analytic_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.rational_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 214/779 Renyi.SqFejer
+Checking 215/779 Overlap.Entropy
+'Astra.Overlap.fine_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 216/779 Distinct
+'Astra.Density.Distinct.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.biased_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.distinct_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 217/779 Renyi.SqLattice
+Checking 218/779 Overlap.Pair
+'Astra.Overlap.entropy_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 219/779 Many.Basic
+'Astra.Many.fine_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 220/779 Overlap.Rate
+'Astra.Overlap.entropy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 221/779 Algebraic
+'Astra.Density.collision_of_closed_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.no_overlap_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 222/779 Renyi.SqPotential
+Checking 223/779 Overlap.Analytic
+'Astra.Overlap.density_of_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 224/779 Many.Pair
+'Astra.Many.entropy_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 225/779 Overlap.Gain
+'Astra.Overlap.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 226/779 Overlap.Converse
+'Astra.Overlap.rate_ge_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 227/779 BinaryLaw
+'Astra.binary_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 228/779 Renyi.SqCompare
+Checking 229/779 Overlap.Algebraic
+'Astra.Overlap.algebraic_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.distinct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 230/779 Many.Pack
+'Astra.Many.independent_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 231/779 Overlap.Variational
+'Astra.Overlap.rate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 232/779 Nonintegral
+'Astra.Density.noOverlap_of_not_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.nonintegral_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.sqrt_three_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 233/779 Renyi.SqRealize
+Checking 234/779 Overlap.Conjugate
+'Astra.Overlap.conjugate_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 235/779 Overlap.Disk
+'Astra.Overlap.Disk.rate_le_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 236/779 Overlap.Stress
+'Astra.Overlap.interval_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.golden_false_positives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 237/779 Many.Law
+'Astra.Many.prefix_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 238/779 Overlap.Full
+'Astra.Overlap.full_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 239/779 Nonunits
+'Astra.Density.noOverlap_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.nonunit_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Density.rational_power_density_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 240/779 Renyi.SqJensen
+Checking 241/779 Many.Projection
+'Astra.Many.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 242/779 Renyi.CPowers
+'Astra.Regularity.Escapes.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 243/779 Many.Product
+'Astra.Many.norm_charFun_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 244/779 Many.Rate
+'Astra.Many.entropy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 245/779 Overlap.Branch
+'Astra.Overlap.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 246/779 Overlap.Persistent
+'Astra.Overlap.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 247/779 Renyi.SqPower
+Checking 248/779 Many.Tail
+'Astra.Many.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 249/779 Many.Factors
+'Astra.Many.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 250/779 Many.Gain
+'Astra.Many.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 251/779 Overlap.Truncate
+'Astra.Overlap.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 252/779 Renyi.SqFlatten
+Checking 253/779 Many.Analytic
+'Astra.Many.density_of_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 254/779 Many.Decay
+'Astra.Many.biased_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 255/779 Many.Variational
+'Astra.Many.rate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 256/779 Overlap.Endpoint
+'Astra.Overlap.rate_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.strict_of_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 257/779 Renyi.SqPrefix
+Checking 258/779 Many.Height
+'Astra.Many.algebraic_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 259/779 Many.Full
+'Astra.Many.full_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 260/779 Overlap.Binary
+'Astra.Overlap.non_salem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.rate_le_salem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 261/779 Renyi.SqGain
+Checking 262/779 Many.Branch
+'Astra.Many.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 263/779 Overlap.Pure
+'Astra.Overlap.singular_of_not_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Overlap.singular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 264/779 Renyi.SqZero
+'Astra.Square.subexp_of_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 265/779 Many.Truncate
+'Astra.Many.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 266/779 Overlap.Statements
+'Astra.Overlap.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 267/779 Renyi.SqCosine
+Checking 268/779 Many.Endpoint
+'Astra.Many.strict_of_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 269/779 Renyi.SqSmooth
+Checking 270/779 Many.Classification
+'Astra.Many.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Many.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 271/779 Renyi.SqDigit
+Checking 272/779 Renyi.SqIID
+Checking 273/779 Many.Pure
+'Astra.Many.singular_of_not_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 274/779 Renyi.SqInput
+Checking 275/779 Many.Affine
+'Astra.Many.Coordinates.law_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 276/779 Renyi.SqAmplify
+'Astra.Square.amplify_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 277/779 Many.Statements
+'Astra.Many.real_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Many.real_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Many.ratio_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Many.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 278/779 Renyi.SqDelete
+'Astra.Square.energy_of_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 279/779 Many.Mahler
+'Astra.Many.mahler_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 280/779 Many.Certificate
+'Astra.Many.label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 281/779 Many.Local
+Checking 282/779 Many.Residue
+'Astra.Many.residue_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 283/779 Many.GapHeight
+'Astra.Many.Gaps.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 284/779 Many.Example
+'Astra.Many.Three.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Many.Three.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 285/779 Many.Approximation
+'Astra.Many.approximation_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 286/779 Many.Bounds
+'Astra.Many.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 287/779 Renyi.Atoms
+Checking 288/779 Renyi.Product
+Checking 289/779 Renyi.Density
+'Astra.Renyi.sum_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 290/779 Renyi.Rate
+'Astra.Renyi.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 291/779 Renyi.Truncation
+'Astra.Renyi.tail_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 292/779 Renyi.High
+'Astra.Renyi.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 293/779 Renyi.Shannon
+'Astra.Renyi.order_from_Shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 294/779 Renyi.Energy
+'Astra.Renyi.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 295/779 Renyi.SqPairs
+Checking 296/779 Renyi.Moments
+'Astra.Renyi.geometric_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 297/779 Renyi.LocalTail
+'Astra.Renyi.local_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 298/779 Renyi.Cover
+'Astra.Renyi.compare_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 299/779 Renyi.Lists
+'Astra.Renyi.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 300/779 Renyi.Pressure
+'Astra.Renyi.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.h_to_Shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 301/779 Renyi.Transfer
+'Astra.Renyi.weighted_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 302/779 Renyi.Letters
+'Astra.Renyi.letter_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 303/779 Renyi.SqTranslate
+Checking 304/779 Renyi.PlanarPower
+Checking 305/779 Renyi.Stopping
+'Astra.Renyi.stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 306/779 Renyi.Coordinates
+'Astra.Renyi.coord_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 307/779 Renyi.Grid
+Checking 308/779 Renyi.Strict
+'Astra.Renyi.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.strict_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 309/779 Renyi.Binary
+'Astra.Renyi.rough_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 310/779 Renyi.SqCriterion
+'Astra.Square.energy_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 311/779 Renyi.SqDifferentiate
+Checking 312/779 Renyi.TailLaw
+'Astra.Renyi.tail_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 313/779 Renyi.RealDigits
+'Astra.Renyi.real_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 314/779 Renyi.Witness
+'Astra.Renyi.binary_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.overlapping_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 315/779 Renyi.SqBall
+Checking 316/779 Renyi.Openness
+'Astra.Renyi.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.TailLaw.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 317/779 Renyi.Arithmetic
+'Astra.Renyi.real_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.real_log_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.real_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 318/779 Renyi.MPath
+Checking 319/779 Renyi.TransCode
+Checking 320/779 Renyi.Spectrum
+'Astra.Renyi.strict_real_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.some_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.tail_at_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 321/779 Renyi.TransLists
+'Astra.Renyi.transcendental_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.all_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.right_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 322/779 Renyi.SqMain
+'Astra.Square.square_of_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Square.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 323/779 Renyi.SqSpan
+Checking 324/779 Renyi.SqBlockLaw
+Checking 325/779 Renyi.SqCover
+Checking 326/779 Renyi.SqDistinct
+'Astra.Renyi.binary_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Renyi.square_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 327/779 Renyi.SqBands
+Checking 328/779 Renyi.SqIntegral
+'Astra.Square.log_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 329/779 Renyi.SqDelays
+'Astra.Square.Scales.block_delays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 330/779 Renyi.CKernel
+Checking 331/779 Renyi.SqScales
+'Astra.Square.uniform_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 332/779 Renyi.SqLabels
+Checking 333/779 Renyi.SqRelease
+Checking 334/779 Renyi.SqReleaseBound
+Checking 335/779 Renyi.SqSieve
+Checking 336/779 Renyi.SqTrackBlock
+Checking 337/779 Renyi.SqShiftBlock
+Checking 338/779 Renyi.SqRewards
+Checking 339/779 Renyi.SqLedger
+'Astra.Square.Delay.ledger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 340/779 Renyi.SqDelayCount
+Checking 341/779 Renyi.SqDelayedMass
+Checking 342/779 Renyi.SqPressure
+'Astra.Square.pressure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 343/779 Renyi.SqUnrestricted
+'Astra.Square.block_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 344/779 Renyi.SqReal
+'Astra.Square.square_and_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Square.square_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Square.extra_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 345/779 Renyi.SqCorr
+Checking 346/779 Renyi.CInversion
+Checking 347/779 Renyi.SqSign
+'Astra.Square.signed_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 348/779 Renyi.CRapid
+'Astra.Regularity.RapidFourier.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 349/779 Renyi.SqCoarse
+Checking 350/779 Renyi.PlanarSeries
+'Astra.Planar.imaginary_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 351/779 Renyi.CProduct
+'Astra.Regularity.continuous_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 352/779 Renyi.OEnergy
+Checking 353/779 Renyi.SqGeometric
+'Astra.Square.sampled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 354/779 Renyi.PlanarTransfer
+'Astra.Planar.imaginary_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Planar.imaginary_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Planar.imaginary_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 355/779 Renyi.OBlend
+Checking 356/779 Renyi.NMass
+Checking 357/779 Renyi.SqZoom
+Checking 358/779 Renyi.Imaginary
+'Astra.Planar.imaginary_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Planar.binary_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Planar.imaginary_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 359/779 Renyi.ORows
+Checking 360/779 Renyi.NEntropy
+Checking 361/779 Renyi.Dimension
+'Astra.Square.dimension_of_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Square.correlation_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 362/779 Renyi.NZoom
+Checking 363/779 Renyi.OGrid
+Checking 364/779 Renyi.NRate
+Checking 365/779 Renyi.Proximity
+Checking 366/779 Renyi.OBand
+Checking 367/779 Renyi.FProfile
+Checking 368/779 Renyi.PlanarDimension
+'Astra.Planar.imaginary_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 369/779 Renyi.OLocal
+Checking 370/779 Renyi.FTest
+Checking 371/779 Renyi.NMix
+Checking 372/779 Renyi.ORate
+Checking 373/779 Renyi.FSample
+Checking 374/779 Renyi.OLattice
+Checking 375/779 Renyi.FMask
+Checking 376/779 Renyi.OStein
+Checking 377/779 Renyi.FCut
+Checking 378/779 Renyi.OMotion
+Checking 379/779 Renyi.OFlow
+Checking 380/779 Renyi.OBranches
+Checking 381/779 Renyi.OAffinity
+Checking 382/779 Renyi.OSparse
+Checking 383/779 Renyi.OAim
+Checking 384/779 Renyi.OVariance
+Checking 385/779 Renyi.OSkip
+Checking 386/779 Renyi.OOffset
+Checking 387/779 Renyi.OProject
+Checking 388/779 Renyi.OAlign
+Checking 389/779 Renyi.OBatch
+Checking 390/779 Renyi.OSeed
+Checking 391/779 Renyi.ORoute
+Checking 392/779 Renyi.OScatter
+Checking 393/779 Renyi.OSaving
+Checking 394/779 Renyi.OUniform
+'Astra.Orders.Slope.disperse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 395/779 Renyi.OCauchy
+Checking 396/779 Renyi.ORepeat
+Checking 397/779 Renyi.OTilt
+Checking 398/779 Renyi.OInterp
+Checking 399/779 Renyi.OYoung
+'Astra.Orders.Slope.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 400/779 Renyi.OWeighted
+Checking 401/779 Renyi.DBits
+Checking 402/779 Renyi.GAffinity
+Checking 403/779 Renyi.OCloud
+Checking 404/779 Renyi.DBranch
+Checking 405/779 Renyi.GPeak
+Checking 406/779 Renyi.OMark
+Checking 407/779 Renyi.DPhase
+Checking 408/779 Renyi.DUsage
+Checking 409/779 Renyi.GDiscount
+Checking 410/779 Renyi.GColumn
+Checking 411/779 Renyi.ONow
+Checking 412/779 Renyi.DCoef
+Checking 413/779 Renyi.GImprove
+'Astra.Resolution.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 414/779 Renyi.GContract
+Checking 415/779 Renyi.OLater
+Checking 416/779 Renyi.FSmall
+Checking 417/779 Renyi.DMix
+Checking 418/779 Renyi.GSeries
+Checking 419/779 Renyi.GRepeat
+Checking 420/779 Renyi.OOffer
+Checking 421/779 Renyi.OFront
+Checking 422/779 Renyi.FInsert
+Checking 423/779 Renyi.DTree
+Checking 424/779 Renyi.GRelation
+Checking 425/779 Renyi.GGrid
+Checking 426/779 Renyi.OWallet
+Checking 427/779 Renyi.FWindow
+Checking 428/779 Renyi.DOffsets
+Checking 429/779 Renyi.GMonic
+Checking 430/779 Renyi.GConjugate
+Checking 431/779 Renyi.GTile
+Checking 432/779 Renyi.OCenter
+Checking 433/779 Renyi.FAlternative
+Checking 434/779 Renyi.DMany
+Checking 435/779 Renyi.GUniform
+Checking 436/779 Renyi.OTransition
+Checking 437/779 Renyi.DExpect
+Checking 438/779 Renyi.GPowers
+Checking 439/779 Renyi.OLedger
+Checking 440/779 Renyi.DSpread
+Checking 441/779 Renyi.OLoss
+Checking 442/779 Renyi.FPay
+Checking 443/779 Renyi.DAffinity
+Checking 444/779 Renyi.OJoin
+Checking 445/779 Renyi.FLow
+Checking 446/779 Renyi.DYoung
+'Astra.Dyad.Tree.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 447/779 Renyi.OQualify
+Checking 448/779 Renyi.FPulse
+Checking 449/779 Renyi.DPermute
+Checking 450/779 Renyi.DRate
+Checking 451/779 Renyi.OImpossible
+Checking 452/779 Renyi.FMove
+Checking 453/779 Renyi.DWeights
+Checking 454/779 Renyi.DFold
+Checking 455/779 Renyi.OExact
+'Astra.Orders.Slope.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.algebraic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 456/779 Renyi.FOne
+Checking 457/779 Renyi.DCarry
+Checking 458/779 Renyi.OIntegral
+Checking 459/779 Renyi.FMany
+Checking 460/779 Renyi.DEnergy
+Checking 461/779 Renyi.OBalls
+Checking 462/779 Renyi.OProduct
+Checking 463/779 Renyi.FTrack
+Checking 464/779 Renyi.DDrop
+Checking 465/779 Renyi.ODimension
+'Astra.Orders.dimension_of_occasional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.algebraic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 466/779 Renyi.FBonus
+Checking 467/779 Renyi.DMake
+Checking 468/779 Renyi.OChunks
+Checking 469/779 Renyi.FSlot
+Checking 470/779 Renyi.DPeak
+'Astra.Dyad.Family.no_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Dyad.Family.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 471/779 Renyi.OGroupEntropy
+'Astra.Orders.grouped_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.grouped_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 472/779 Renyi.FFibre
+Checking 473/779 Renyi.VPath
+Checking 474/779 Renyi.FHigh
+Checking 475/779 Renyi.VBill
+Checking 476/779 Renyi.FRange
+Checking 477/779 Renyi.VAttach
+Checking 478/779 Renyi.VFamily
+Checking 479/779 Renyi.FCover
+Checking 480/779 Renyi.VPressure
+Checking 481/779 Renyi.FOptions
+Checking 482/779 Renyi.VArc
+Checking 483/779 Renyi.VTriple
+Checking 484/779 Renyi.FCombine
+Checking 485/779 Renyi.VStrict
+Checking 486/779 Renyi.FLimits
+Checking 487/779 Renyi.VKernel
+Checking 488/779 Renyi.FSetup
+Checking 489/779 Renyi.VBound
+'Astra.Dyad.Path.exists_translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 490/779 Renyi.FRate
+'Astra.Free.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Free.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 491/779 Renyi.RUpper
+Checking 492/779 Renyi.XTransfer
+Checking 493/779 Renyi.OSigned
+'Astra.Orders.positive_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.signed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.imaginary_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 494/779 Renyi.GRegrid
+Checking 495/779 Renyi.RAmplify
+Checking 496/779 Renyi.XTrace
+Checking 497/779 Renyi.OHighest
+Checking 498/779 Renyi.OThreshold
+'Astra.Orders.binary_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 499/779 Renyi.GScale
+Checking 500/779 Renyi.REarly
+Checking 501/779 Renyi.XCheck
+Checking 502/779 Renyi.OFrostman
+Checking 503/779 Renyi.OExamples
+'Astra.Orders.every_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.square_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.fair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.fifth_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 504/779 Renyi.GAppend
+Checking 505/779 Renyi.RHalve
+Checking 506/779 Renyi.XConcrete
+Checking 507/779 Renyi.OInfinity
+'Astra.Orders.real_frostman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.imaginary_frostman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Orders.topAtom_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 508/779 Renyi.GUnblock
+Checking 509/779 Renyi.RCutoff
+'Astra.Translate.cutoff_of_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 510/779 Renyi.Normalize
+'Astra.RandomSeries.formula_of_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.max_of_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 511/779 Renyi.RGrid
+Checking 512/779 Renyi.RGap
+Checking 513/779 Renyi.Recode
+Checking 514/779 Renyi.RHot
+Checking 515/779 Renyi.RAlign
+Checking 516/779 Renyi.PointMass
+Checking 517/779 Renyi.RTrim
+Checking 518/779 Renyi.Public
+'Astra.RandomSeries.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.max_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.distinct_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 519/779 Renyi.RStep
+Checking 520/779 Renyi.LVariational
+Checking 521/779 Renyi.RUniform
+Checking 522/779 Renyi.LTilt
+Checking 523/779 Renyi.LDual
+'Astra.Low.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 524/779 Renyi.LShannon
+'Astra.Low.mesh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 525/779 Renyi.LExact
+Checking 526/779 Renyi.LGrouping
+Checking 527/779 Renyi.LUpper
+Checking 528/779 Renyi.MReweight
+Checking 529/779 Renyi.LProducts
+Checking 530/779 Renyi.LProjection
+Checking 531/779 Renyi.LTransfer
+Checking 532/779 Renyi.LRate
+'Astra.Low.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Low.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 533/779 Renyi.LNeighbors
+Checking 534/779 Renyi.LThickness
+Checking 535/779 Renyi.LBalls
+Checking 536/779 Renyi.LZero
+Checking 537/779 Renyi.LDimension
+'Astra.Low.positive_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 538/779 Renyi.LProduct
+Checking 539/779 Renyi.LBlock
+Checking 540/779 Renyi.LSigned
+'Astra.Low.signed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Low.imaginary_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 541/779 Renyi.Harmonic
+Checking 542/779 Renyi.Nearby
+Checking 543/779 Renyi.TransformLow
+Checking 544/779 Renyi.Information
+'Astra.Low.Nearby.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 545/779 Renyi.NearOne
+'Astra.Low.signed_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Low.imaginary_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 546/779 Renyi.Profile
+Checking 547/779 Renyi.Deviations
+'Astra.Low.Nearby.concentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 548/779 Renyi.Typical
+'Astra.Low.exact_of_concentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 549/779 Renyi.AllOrders
+'Astra.Low.signed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 550/779 Renyi.SpectrumCoordinates
+'Astra.RandomSeries.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 551/779 Renyi.FullSpectrum
+'Astra.RandomSeries.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.information_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.zero_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 552/779 Renyi.PlaneSplit
+Checking 553/779 Renyi.SmallBlock
+'Astra.Low.small_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 554/779 Renyi.MFCover
+Checking 555/779 Renyi.MCross
+Checking 556/779 Renyi.CEvenOdd
+'Astra.Regularity.of_even_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 557/779 Renyi.PlaneFull
+'Astra.RandomSeries.axis_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.axis_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.axis_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 558/779 Renyi.DiscreteBounds
+'Astra.Low.discrete_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 559/779 Renyi.MFMass
+Checking 560/779 Renyi.MDecay
+Checking 561/779 Renyi.CBinary
+'Astra.Regularity.binary_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.rational_power_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.fair_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 562/779 Renyi.CJoin
+Checking 563/779 Renyi.SignedBounds
+'Astra.Low.all_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 564/779 Renyi.MFPacking
+Checking 565/779 Renyi.MReference
+Checking 566/779 Renyi.RFee
+Checking 567/779 Renyi.CChunks
+Checking 568/779 Renyi.CJoinWave
+Checking 569/779 Renyi.FiniteSpectrum
+'Astra.RandomSeries.uniform_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 570/779 Renyi.MFRecords
+Checking 571/779 Renyi.MRep
+Checking 572/779 Renyi.MCompare
+Checking 573/779 Renyi.NTransfer
+Checking 574/779 Renyi.RPower
+Checking 575/779 Renyi.CSelect
+'Astra.Regularity.choose_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 576/779 Renyi.MFEnergy
+Checking 577/779 Renyi.MHeavy
+Checking 578/779 Renyi.NProject
+Checking 579/779 Renyi.RMoment
+Checking 580/779 Renyi.CWhole
+'Astra.Regularity.continuous_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 581/779 Renyi.GJoin
+Checking 582/779 Renyi.MFLevel
+Checking 583/779 Renyi.MScales
+Checking 584/779 Renyi.RTwoThirds
+'Astra.Translate.neighbourhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Translate.fair_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 585/779 Renyi.CPadded
+'Astra.Regularity.padded_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 586/779 Renyi.GSurplus
+'Astra.Resolution.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 587/779 Renyi.MFDual
+Checking 588/779 Renyi.MAmbient
+Checking 589/779 Renyi.MWindow
+Checking 590/779 Renyi.XInterval
+'Astra.Translate.two_thirds_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Translate.bias_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 591/779 Renyi.CPeriodic
+'Astra.Regularity.select_subseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 592/779 Renyi.GFine
+Checking 593/779 Renyi.MFTilt
+Checking 594/779 Renyi.MLower
+Checking 595/779 Renyi.CSpread
+Checking 596/779 Renyi.GTimes
+Checking 597/779 Renyi.GAc
+'Astra.Resolution.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 598/779 Renyi.MFCompact
+Checking 599/779 Renyi.MPositive
+'Astra.Stationary.Path.local_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 600/779 Renyi.CWeights
+'Astra.Regularity.fourier_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 601/779 Renyi.GLengths
+Checking 602/779 Renyi.MFBlocks
+Checking 603/779 Renyi.MScaleMap
+Checking 604/779 Renyi.NBall
+Checking 605/779 Renyi.CTest
+Checking 606/779 Renyi.CYoung
+Checking 607/779 Renyi.GBands
+Checking 608/779 Renyi.MFCrowd
+Checking 609/779 Renyi.MPositiveReal
+Checking 610/779 Renyi.NAmbient
+Checking 611/779 Renyi.NLower
+Checking 612/779 Renyi.CWeak
+'Astra.Regularity.weak_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 613/779 Renyi.GAll
+Checking 614/779 Renyi.MFFinitePack
+Checking 615/779 Renyi.MSigned
+'Astra.Stationary.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 616/779 Renyi.MLists
+Checking 617/779 Renyi.CHigher
+'Astra.Regularity.higher_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 618/779 Renyi.WSize
+Checking 619/779 Renyi.MFExtract
+Checking 620/779 Renyi.MErgodic
+'Astra.Stationary.ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 621/779 Renyi.MEstimates
+'Astra.Stationary.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 622/779 Renyi.NPath
+Checking 623/779 Renyi.CExamples
+'Astra.Regularity.binary_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.fair_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.sixth_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Regularity.third_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 624/779 Renyi.WFuture
+Checking 625/779 Renyi.MFJoin
+Checking 626/779 Renyi.NPositive
+Checking 627/779 Renyi.WCross
+Checking 628/779 Renyi.MFSeparated
+Checking 629/779 Renyi.NSigned
+'Astra.Stationary.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 630/779 Renyi.WPeak
+Checking 631/779 Renyi.MFFamilies
+Checking 632/779 Renyi.NPeak
+'Astra.Stationary.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 633/779 Renyi.WCount
+Checking 634/779 Renyi.WScore
+Checking 635/779 Renyi.MFSchedule
+Checking 636/779 Renyi.WNear
+Checking 637/779 Renyi.WPay
+Checking 638/779 Renyi.WAnalytic
+Checking 639/779 Renyi.WLower
+Checking 640/779 Renyi.MFSlow
+Checking 641/779 Renyi.WUpper
+Checking 642/779 Renyi.MFPoint
+Checking 643/779 Renyi.WLimit
+Checking 644/779 Renyi.WLocal
+Checking 645/779 Renyi.MFAtom
+Checking 646/779 Renyi.WCompact
+Checking 647/779 Renyi.MFUnique
+Checking 648/779 Renyi.WDrop
+'Astra.Spacing.entropy_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 649/779 Renyi.MFProduct
+Checking 650/779 Renyi.WOffset
+Checking 651/779 Renyi.MFScales
+Checking 652/779 Renyi.WShift
+Checking 653/779 Renyi.WGauge
+Checking 654/779 Renyi.MFBuild
+Checking 655/779 Renyi.WConj
+Checking 656/779 Renyi.WUltra
+Checking 657/779 Renyi.MFAffine
+Checking 658/779 Renyi.WPlace
+Checking 659/779 Renyi.MFSigned
+Checking 660/779 Renyi.WNever
+Checking 661/779 Renyi.MFPublic
+Checking 662/779 Renyi.WMeet
+Checking 663/779 Renyi.MFConvex
+Checking 664/779 Renyi.WStrict
+'Astra.Spacing.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Spacing.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 665/779 Renyi.MFShape
+Checking 666/779 Renyi.WOrders
+'Astra.Spacing.strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Spacing.some_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Spacing.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Spacing.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 667/779 Renyi.MFComparison
+Checking 668/779 Renyi.YDif
+Checking 669/779 Renyi.MFTypical
+Checking 670/779 Renyi.YGap
+Checking 671/779 Renyi.MFSlope
+Checking 672/779 Renyi.YPair
+Checking 673/779 Renyi.MFCorner
+Checking 674/779 Renyi.YStrict
+'Astra.Oriented.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Oriented.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 675/779 Renyi.MFObserved
+Checking 676/779 Renyi.YNear
+Checking 677/779 Renyi.YDecay
+Checking 678/779 Renyi.Multifractal
+Checking 679/779 Renyi.YSurplus
+Checking 680/779 Renyi.MFUniqueOrder
+Checking 681/779 Renyi.YBlock
+Checking 682/779 Renyi.MFSharp
+Checking 683/779 Renyi.YClassification
+'Astra.Oriented.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Oriented.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 684/779 Renyi.MFContact
+Checking 685/779 Renyi.YAffine
+Checking 686/779 Renyi.MFBoundary
+Checking 687/779 Renyi.YOrder
+Checking 688/779 Renyi.MFEndBounds
+Checking 689/779 Renyi.YTests
+'Astra.RandomSeries.density_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 690/779 Renyi.MFEndProfile
+Checking 691/779 Renyi.YPublic
+'Astra.RandomSeries.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.absolute_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.singularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.square_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.moment_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.beyond_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 692/779 Renyi.MFRange
+Checking 693/779 Renyi.MFLimits
+Checking 694/779 Renyi.MFInterior
+Checking 695/779 Renyi.MFEndpoints
+'Astra.RandomSeries.subcritical_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.spectrum_or_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.minimum_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.RandomSeries.support_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 696/779 Renyi.RVPower
+Checking 697/779 Renyi.RVRecover
+Checking 698/779 Renyi.RVLists
+Checking 699/779 Renyi.RVSlack
+Checking 700/779 Renyi.RVChoose
+Checking 701/779 Renyi.RVGeometry
+Checking 702/779 Renyi.FiTilt
+Checking 703/779 Renyi.RVInterval
+Checking 704/779 Renyi.RVSpread
+Checking 705/779 Renyi.RVStrong
+Checking 706/779 Renyi.RVGroup
+Checking 707/779 Renyi.FiSplit
+Checking 708/779 Renyi.RVAffine
+Checking 709/779 Renyi.FiList
+Checking 710/779 Renyi.FiTail
+Checking 711/779 Renyi.FiTypical
+Checking 712/779 Renyi.RVPoint
+Checking 713/779 Renyi.FiShort
+Checking 714/779 Renyi.RVWitness
+Checking 715/779 Renyi.FiRank
+Checking 716/779 Renyi.RVTypical
+Checking 717/779 Renyi.FiBranches
+Checking 718/779 Renyi.RVLower
+Checking 719/779 Renyi.FiMany
+'Astra.Fibres.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 720/779 Renyi.RVLength
+'Astra.RandomSeries.length_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 721/779 Renyi.FiSelect
+Checking 722/779 Renyi.RVGap
+Checking 723/779 Renyi.FiMap
+Checking 724/779 Renyi.FiTrim
+Checking 725/779 Renyi.RVSupport
+Checking 726/779 Renyi.RVStrict
+Checking 727/779 Renyi.FiBlock
+Checking 728/779 Renyi.RVSupportLevel
+'Astra.RandomSeries.full_size_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 729/779 Renyi.FiAll
+'Astra.Fibres.heavy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 730/779 Renyi.RVVariational
+Checking 731/779 Renyi.FiPartition
+Checking 732/779 Renyi.RVBinaryCost
+Checking 733/779 Renyi.FiDual
+Checking 734/779 Renyi.FiMean
+Checking 735/779 Renyi.RVBinary
+Checking 736/779 Renyi.FiExtreme
+Checking 737/779 Renyi.FiUpper
+Checking 738/779 Renyi.RVBinaryLength
+'Astra.Scenery.biased_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Scenery.central_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 739/779 Renyi.RVExactExample
+Checking 740/779 Renyi.FiOptimum
+Checking 741/779 Renyi.RVWindow
+'Astra.Scenery.strict_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Scenery.five_sixths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 742/779 Renyi.FiBounds
+Checking 743/779 Renyi.FiSimultaneous
+'Astra.Fibres.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.count_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 744/779 Renyi.FiOne
+Checking 745/779 Renyi.FiNormalized
+Checking 746/779 Renyi.FiWords
+Checking 747/779 Renyi.FiWordLimit
+Checking 748/779 Renyi.FiWordSlope
+Checking 749/779 Renyi.FiWordPressure
+'Astra.Fibres.word_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 750/779 Renyi.FiFront
+Checking 751/779 Renyi.FiKraft
+Checking 752/779 Renyi.FiPieces
+Checking 753/779 Renyi.FiFill
+Checking 754/779 Renyi.FiExtend
+Checking 755/779 Renyi.FiSurplus
+Checking 756/779 Renyi.FiMeet
+'Astra.Fibres.interval_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 757/779 Renyi.FiSigned
+'Astra.Fibres.signed_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 758/779 Renyi.FiGap
+Checking 759/779 Renyi.FiVolume
+Checking 760/779 Renyi.FiBounded
+Checking 761/779 Renyi.FiBorder
+'Astra.Fibres.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.count_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 762/779 Renyi.FiNames
+Checking 763/779 Renyi.FiRates
+'Astra.Fibres.pressures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.interval_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 764/779 Renyi.FiDigits
+Checking 765/779 Renyi.FiBeta
+'Astra.Fibres.beta_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.beta_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 766/779 Renyi.FiUniform
+Checking 767/779 Renyi.FiGain
+Checking 768/779 Renyi.FiCollision
+'Astra.Fibres.beta_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 769/779 Renyi.FiGolden
+Checking 770/779 Renyi.FiRoot
+Checking 771/779 Renyi.FiLambda
+Checking 772/779 Renyi.FiTailBits
+Checking 773/779 Renyi.FiRecover
+Checking 774/779 Renyi.FiFour
+Checking 775/779 Renyi.FiParity
+Checking 776/779 Renyi.FiSpacing
+Checking 777/779 Renyi.FiGoldenCount
+'Astra.Fibres.TestCase.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 778/779 Renyi.FiExamples
+'Astra.Fibres.signed_pressures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Fibres.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 779/779 Audit
+Audited Astra.Plancherel 4
+Audited Astra.Signal 19
+Audited Astra.Information 11
+Audited Astra.Posterior 8
+Audited Astra.Pairing 4
+Audited Astra.Mixture 11
+Audited Astra.Tensor 21
+Audited Astra.ShiftVariance 15
+Audited Astra.Deletion 13
+Audited Astra.IntegerGrid 6
+Audited Astra.Overlap 10
+Audited Astra.Variance 21
+Audited Astra.RealWindows 5
+Audited Astra.PairMass 22
+Audited Astra.WindowChoice 5
+Audited Astra.BlockEntropy 6
+Audited Astra.PairDistance 6
+Audited Astra.Density.Defs 3
+Audited Astra.Density.Necessity 37
+Audited Astra.Density.Fourier 21
+Audited Astra.Density.Decay 16
+Audited Astra.Density.Separation 23
+Audited Astra.Density.Reduction 10
+Audited Astra.BinaryBlock 13
+Audited Astra.BlockScales 9
+Audited Astra.Placement 6
+Audited Astra.Packing 9
+Audited Astra.Extend 10
+Audited Astra.ManyBits 4
+Audited Astra.IndependentPairs 3
+Audited Astra.Band 9
+Audited Astra.Envelope 12
+Audited Astra.MixtureBand 5
+Audited Astra.PrefixMeasure 5
+Audited Astra.BandPrefix 3
+Audited Astra.Absolute 3
+Audited Astra.Smoothing 8
+Audited Astra.Density.PowerCore 18
+Audited Astra.Density.PowerSeq 18
+Audited Astra.Density.PowerBlock 26
+Audited Astra.Density.PowerAsymp 67
+Audited Astra.Density.Main 2
+Audited Astra.Transfer 3
+Audited Astra.Cutoff 19
+Audited Astra.CutoffTail 4
+Audited Astra.MixFourier 12
+Audited Astra.FilterTail 11
+Audited Astra.Bell 11
+Audited Astra.BellLower 10
+Audited Astra.Atomic 11
+Audited Astra.LocalEnergy 6
+Audited Astra.TailCap 9
+Audited Astra.BellAverage 9
+Audited Astra.ScaleSum 22
+Audited Astra.Maximum 5
+Audited Astra.Clip 8
+Audited Astra.PrefixClip 2
+Audited Astra.LocalSum 4
+Audited Astra.BandSupport 9
+Audited Astra.FilteredPrefix 1
+Audited Astra.PrefixTail 4
+Audited Astra.ScaleChoice 7
+Audited Astra.SmallTail 2
+Audited Astra.DensityResult 10
+Audited Overlap.Entropy 9
+Audited Overlap.Rate 11
+Audited Overlap.Converse 11
+Audited Overlap.Pair 6
+Audited Overlap.Analytic 11
+Audited Astra.Fourier.Places 16
+Audited Astra.Fourier.PolyNorm 32
+Audited Astra.Fourier.Siegel 15
+Audited Astra.ShortRelation 7
+Audited Astra.CurveRelation 14
+Audited Astra.Euler 17
+Audited Astra.Implicit 20
+Audited Astra.SparseODE 9
+Audited Astra.Indicial 7
+Audited Astra.Stretch 12
+Audited Astra.Fourier.Setup 22
+Audited Astra.Fourier.Eval 13
+Audited Astra.Fourier.Core 42
+Audited Astra.Fourier.Vanish 43
+Audited Astra.Fourier.Height 19
+Audited Astra.Fourier.Gelfond 13
+Audited Astra.Fourier.Linear 18
+Audited Astra.Fourier.LinearCore 14
+Audited Astra.Fourier.CoreM2 23
+Audited Astra.Fourier.CoreMain 17
+Audited Astra.Fourier.Recur 29
+Audited Astra.Fourier.Product 19
+Audited Astra.Fourier.Defs 5
+Audited Astra.Fourier.RecurBounds 13
+Audited Astra.Fourier.RecurCore 25
+Audited Astra.Fourier.RecurBuild 78
+Audited Astra.Fourier.Window 2
+Audited Astra.Fourier.Section3 17
+Audited Astra.Fourier.Window3 16
+Audited Astra.Fourier.Section8 43
+Audited Astra.Fourier.Bridge 31
+Audited Astra.Fourier.Reduction 21
+Audited Astra.Fourier.Main 5
+Audited Astra.Fourier.FiniteHeight 40
+Audited Astra.SparseGoal 0
+Audited Astra.SparseCurve 12
+Audited Astra.FactorGoal 0
+Audited Astra.CombineAuxA 9
+Audited Astra.ElimA 5
+Audited Astra.ElimB 10
+Audited Astra.BivarHeight 29
+Audited Astra.CommonFactor 3
+Audited Astra.LiftingCore 5
+Audited Astra.Lifting 16
+Audited Astra.CountDevA 23
+Audited Astra.CountDevB 5
+Audited Astra.CountDev 22
+Audited Astra.Classification 4
+Audited Astra.Product 7
+Audited Astra.Pisot 10
+Audited Astra.Dyadic 18
+Audited Astra.Law 16
+Audited Astra.Question 7
+Audited Astra.Roots 5
+Audited Astra.Bridge 5
+Audited Astra.ManyToFast 1
+Audited Astra.RootTests 5
+Audited Astra.Sahlsten 3
+Audited Distinct 19
+Audited Overlap.Algebraic 14
+Audited Overlap.Disk 7
+Audited Overlap.Gain 12
+Audited Overlap.Variational 7
+Audited Overlap.Full 7
+Audited Overlap.Branch 6
+Audited Overlap.Truncate 9
+Audited Overlap.Offsets 13
+Audited Overlap.Descent 6
+Audited Overlap.Conjugate 5
+Audited Algebraic 10
+Audited BinaryLaw 1
+Audited Nonintegral 7
+Audited Nonunits 8
+Audited Overlap.Persistent 4
+Audited Overlap.Endpoint 14
+Audited Overlap.Binary 5
+Audited Overlap.Pure 12
+Audited Overlap.Stress 5
+Audited Overlap.Statements 2
+Audited Renyi.RegularStatement 1
+Audited Many.Projection 16
+Audited Many.Basic 15
+Audited Many.Rate 10
+Audited Many.Gain 10
+Audited Many.Pair 10
+Audited Many.Pack 17
+Audited Many.Law 14
+Audited Many.Product 10
+Audited Many.Tail 4
+Audited Many.Variational 5
+Audited Many.Full 7
+Audited Many.Branch 6
+Audited Many.Truncate 9
+Audited Many.Endpoint 11
+Audited Many.Analytic 9
+Audited Many.Factors 4
+Audited Many.Decay 11
+Audited Many.Height 8
+Audited Many.Classification 13
+Audited Many.Pure 11
+Audited Many.Affine 17
+Audited Many.Statements 6
+Audited Many.Mahler 2
+Audited Many.Certificate 8
+Audited Many.Local 8
+Audited Many.GapHeight 5
+Audited Many.Approximation 6
+Audited Many.Bounds 2
+Audited Renyi.Atoms 12
+Audited Renyi.Density 13
+Audited Renyi.High 9
+Audited Renyi.Moments 6
+Audited Renyi.LocalTail 11
+Audited Renyi.Stopping 12
+Audited Renyi.SqDifferentiate 10
+Audited Renyi.SqLaw 50
+Audited Renyi.SqSteinReal 20
+Audited Renyi.SqTree 21
+Audited Renyi.SqInfo 35
+Audited Renyi.SqPredict 8
+Audited Renyi.SqJoint 9
+Audited Renyi.SqCopies 14
+Audited Renyi.SqArray 7
+Audited Renyi.SqStein 4
+Audited Renyi.SqTiles 16
+Audited Renyi.SqMeans 22
+Audited Renyi.SqProcess 6
+Audited Renyi.SqPack 36
+Audited Renyi.SqToll 29
+Audited Renyi.SqDiscard 8
+Audited Renyi.SqCharge 16
+Audited Renyi.SqRare 13
+Audited Renyi.SqRound 22
+Audited Renyi.SqCode 28
+Audited Renyi.SqTrack 8
+Audited Renyi.SqDecode 10
+Audited Renyi.SqLoss 12
+Audited Renyi.SqLossSum 11
+Audited Renyi.SqAdd 5
+Audited Renyi.SqSumCost 11
+Audited Renyi.SqMix 20
+Audited Renyi.SqRoll 18
+Audited Renyi.SqInflate 4
+Audited Renyi.SqGibbs 7
+Audited Renyi.SqFrame 21
+Audited Renyi.SqUpper 6
+Audited Renyi.SqHalve 13
+Audited Renyi.SqBarrier 6
+Audited Renyi.SqShell 17
+Audited Renyi.SqGrowth 5
+Audited Renyi.SqCoupon 13
+Audited Renyi.SqPredictMass 5
+Audited Renyi.SqSample 9
+Audited Renyi.SqPoor 10
+Audited Renyi.SqMartingale 18
+Audited Renyi.SqTotals 5
+Audited Renyi.SqAtom 21
+Audited Renyi.SqFejer 13
+Audited Renyi.SqLattice 14
+Audited Renyi.SqPotential 7
+Audited Renyi.SqCompare 9
+Audited Renyi.SqRealize 21
+Audited Renyi.SqJensen 15
+Audited Renyi.SqPower 8
+Audited Renyi.SqFlatten 8
+Audited Renyi.SqPrefix 10
+Audited Renyi.SqGain 4
+Audited Renyi.SqZero 5
+Audited Renyi.SqCosine 8
+Audited Renyi.SqSmooth 5
+Audited Renyi.SqDigit 34
+Audited Renyi.SqIID 8
+Audited Renyi.SqWindowInput 2
+Audited Renyi.SqShift 10
+Audited Renyi.SqArithmetic 9
+Audited Renyi.SqInput 11
+Audited Renyi.SqSummable 19
+Audited Renyi.SqAmplify 6
+Audited Renyi.SqDelete 4
+Audited Renyi.Product 14
+Audited Renyi.Rate 6
+Audited Renyi.SqPairs 16
+Audited Renyi.SqTranslate 5
+Audited Renyi.SqCriterion 8
+Audited Renyi.SqBall 7
+Audited Renyi.Shannon 6
+Audited Renyi.Lists 7
+Audited Renyi.Coordinates 12
+Audited Renyi.Grid 1
+Audited Renyi.RealDigits 2
+Audited Renyi.Energy 13
+Audited Renyi.Truncation 8
+Audited Renyi.Transfer 3
+Audited Renyi.Strict 3
+Audited Renyi.Arithmetic 8
+Audited Renyi.Pressure 14
+Audited Renyi.Cover 1
+Audited Renyi.TailLaw 5
+Audited Renyi.Openness 7
+Audited Renyi.Spectrum 5
+Audited Renyi.SqMain 8
+Audited Renyi.SqCover 5
+Audited Renyi.SqIntegral 9
+Audited Renyi.CKernel 6
+Audited Renyi.SqSpan 16
+Audited Renyi.SqBands 8
+Audited Renyi.SqDelays 7
+Audited Renyi.SqScales 8
+Audited Renyi.SqLabels 13
+Audited Renyi.SqRelease 11
+Audited Renyi.SqReleaseBound 5
+Audited Renyi.SqSieve 12
+Audited Renyi.SqTrackBlock 10
+Audited Renyi.SqShiftBlock 10
+Audited Renyi.SqRewards 20
+Audited Renyi.SqLedger 12
+Audited Renyi.SqDelayCount 7
+Audited Renyi.SqBlockLaw 4
+Audited Renyi.SqDelayedMass 6
+Audited Renyi.SqPressure 12
+Audited Renyi.SqUnrestricted 14
+Audited Renyi.SqReal 5
+Audited Renyi.CInversion 10
+Audited Renyi.CRapid 9
+Audited Renyi.CProduct 6
+Audited Renyi.Statement 0
+Audited Renyi.SpectrumStatement 0
+Audited Renyi.PlaneStatement 1
+Audited Renyi.TransCode 8
+Audited Renyi.TransLists 14
+Audited Renyi.SqCorr 8
+Audited Renyi.SqSign 9
+Audited Renyi.SqCoarse 4
+Audited Renyi.OEnergy 17
+Audited Renyi.OBlend 5
+Audited Renyi.ORows 6
+Audited Renyi.OGrid 23
+Audited Renyi.OBand 8
+Audited Renyi.OLocal 7
+Audited Renyi.ORate 7
+Audited Renyi.OLattice 7
+Audited Renyi.OStein 7
+Audited Renyi.OMotion 14
+Audited Renyi.OFlow 8
+Audited Renyi.OBranches 10
+Audited Renyi.OAffinity 6
+Audited Renyi.OSparse 9
+Audited Renyi.OAim 9
+Audited Renyi.OVariance 14
+Audited Renyi.OSkip 10
+Audited Renyi.OOffset 4
+Audited Renyi.OProject 7
+Audited Renyi.OAlign 14
+Audited Renyi.OBatch 4
+Audited Renyi.OSeed 9
+Audited Renyi.ORoute 6
+Audited Renyi.OScatter 2
+Audited Renyi.OSaving 5
+Audited Renyi.OUniform 1
+Audited Renyi.OCauchy 11
+Audited Renyi.ORepeat 8
+Audited Renyi.OTilt 14
+Audited Renyi.OInterp 6
+Audited Renyi.OYoung 7
+Audited Renyi.OWeighted 10
+Audited Renyi.OCloud 4
+Audited Renyi.OMark 4
+Audited Renyi.ONow 6
+Audited Renyi.OLater 11
+Audited Renyi.OOffer 22
+Audited Renyi.OFront 24
+Audited Renyi.OWallet 15
+Audited Renyi.OCenter 4
+Audited Renyi.OTransition 12
+Audited Renyi.OLedger 5
+Audited Renyi.OLoss 1
+Audited Renyi.OJoin 5
+Audited Renyi.OQualify 7
+Audited Renyi.OImpossible 6
+Audited Renyi.OExact 4
+Audited Renyi.SqGeometric 3
+Audited Renyi.SqZoom 13
+Audited Renyi.Dimension 3
+Audited Renyi.PlanarSeries 10
+Audited Renyi.PlanarPower 12
+Audited Renyi.PlanarTransfer 12
+Audited Renyi.Proximity 12
+Audited Renyi.Letters 5
+Audited Renyi.Binary 12
+Audited Renyi.SqDistinct 10
+Audited Renyi.Imaginary 3
+Audited Renyi.PlanarDimension 15
+Audited Renyi.OIntegral 13
+Audited Renyi.OBalls 14
+Audited Renyi.ODimension 5
+Audited Renyi.OChunks 12
+Audited Renyi.OGroupEntropy 12
+Audited Renyi.OProduct 16
+Audited Renyi.FBasic 9
+Audited Renyi.FCharge 12
+Audited Renyi.FDecode 10
+Audited Renyi.FStep 4
+Audited Renyi.FHistory 13
+Audited Renyi.FPayment 17
+Audited Renyi.FTotal 10
+Audited Renyi.FGrid 15
+Audited Renyi.FActive 14
+Audited Renyi.FTally 7
+Audited Renyi.FAdvice 7
+Audited Renyi.FParameters 22
+Audited Renyi.FControl 2
+Audited Renyi.FProfile 8
+Audited Renyi.FTest 10
+Audited Renyi.FSample 9
+Audited Renyi.FMask 5
+Audited Renyi.FCut 10
+Audited Renyi.FSmall 5
+Audited Renyi.FInsert 5
+Audited Renyi.FSelect 11
+Audited Renyi.FWindow 25
+Audited Renyi.FAlternative 10
+Audited Renyi.FPay 12
+Audited Renyi.FLow 5
+Audited Renyi.FPulse 14
+Audited Renyi.FMove 6
+Audited Renyi.FOne 7
+Audited Renyi.FMany 12
+Audited Renyi.FTrack 12
+Audited Renyi.FBonus 2
+Audited Renyi.FSlot 13
+Audited Renyi.FFibre 6
+Audited Renyi.FHigh 8
+Audited Renyi.FRange 16
+Audited Renyi.FCover 4
+Audited Renyi.FOptions 9
+Audited Renyi.FCombine 6
+Audited Renyi.FLimits 5
+Audited Renyi.FSetup 7
+Audited Renyi.FRate 2
+Audited Renyi.OSigned 4
+Audited Renyi.OHighest 9
+Audited Renyi.OFrostman 7
+Audited Renyi.OInfinity 12
+Audited Renyi.Normalize 16
+Audited Renyi.Recode 9
+Audited Renyi.PointMass 10
+Audited Renyi.Public 7
+Audited Renyi.LVariational 10
+Audited Renyi.LTilt 13
+Audited Renyi.LDual 9
+Audited Renyi.LShannon 4
+Audited Renyi.LExact 10
+Audited Renyi.LUpper 6
+Audited Renyi.LProducts 4
+Audited Renyi.LGrouping 9
+Audited Renyi.LProjection 17
+Audited Renyi.LTransfer 5
+Audited Renyi.LRate 5
+Audited Renyi.LNeighbors 8
+Audited Renyi.LThickness 8
+Audited Renyi.LBalls 5
+Audited Renyi.LZero 6
+Audited Renyi.LDimension 12
+Audited Renyi.LProduct 11
+Audited Renyi.LBlock 28
+Audited Renyi.LSigned 4
+Audited Renyi.Harmonic 12
+Audited Renyi.TransformLow 5
+Audited Renyi.Profile 15
+Audited Renyi.Nearby 7
+Audited Renyi.Information 4
+Audited Renyi.Deviations 4
+Audited Renyi.Typical 8
+Audited Renyi.NearOne 3
+Audited Renyi.AllOrders 11
+Audited Renyi.SpectrumCoordinates 15
+Audited Renyi.FullSpectrum 7
+Audited Renyi.PlaneSplit 12
+Audited Renyi.CEvenOdd 4
+Audited Renyi.CJoin 18
+Audited Renyi.CPowers 2
+Audited Renyi.CChunks 4
+Audited Renyi.CSelect 7
+Audited Renyi.CJoinWave 3
+Audited Renyi.CWhole 8
+Audited Renyi.CPadded 4
+Audited Renyi.CPeriodic 1
+Audited Renyi.CSpread 5
+Audited Renyi.CWeights 4
+Audited Renyi.CTest 4
+Audited Renyi.CYoung 2
+Audited Renyi.CWeak 3
+Audited Renyi.CHigher 3
+Audited Renyi.CBinary 7
+Audited Renyi.CExamples 6
+Audited Renyi.GAffinity 7
+Audited Renyi.GPeak 4
+Audited Renyi.GDiscount 3
+Audited Renyi.GImprove 3
+Audited Renyi.GRegrid 4
+Audited Renyi.GScale 3
+Audited Renyi.GAppend 2
+Audited Renyi.GUnblock 1
+Audited Renyi.GColumn 4
+Audited Renyi.GContract 12
+Audited Renyi.GSeries 7
+Audited Renyi.GRepeat 1
+Audited Renyi.GGrid 6
+Audited Renyi.GTile 1
+Audited Renyi.GUniform 15
+Audited Renyi.GRelation 8
+Audited Renyi.GMonic 5
+Audited Renyi.GConjugate 2
+Audited Renyi.GPowers 2
+Audited Renyi.GJoin 3
+Audited Renyi.GSurplus 5
+Audited Renyi.GFine 3
+Audited Renyi.GTimes 3
+Audited Renyi.GLengths 1
+Audited Renyi.GBands 2
+Audited Renyi.GAc 2
+Audited Renyi.GAll 6
+Audited Renyi.WSize 9
+Audited Renyi.WFuture 5
+Audited Renyi.WCross 5
+Audited Renyi.WPeak 3
+Audited Renyi.WCount 3
+Audited Renyi.WNear 2
+Audited Renyi.WScore 7
+Audited Renyi.WUpper 8
+Audited Renyi.WLimit 4
+Audited Renyi.WPay 11
+Audited Renyi.WAnalytic 3
+Audited Renyi.WLocal 9
+Audited Renyi.WCompact 2
+Audited Renyi.WLower 1
+Audited Renyi.WDrop 2
+Audited Renyi.WOffset 10
+Audited Renyi.WShift 4
+Audited Renyi.WGauge 19
+Audited Renyi.WConj 3
+Audited Renyi.WUltra 1
+Audited Renyi.WPlace 6
+Audited Renyi.WNever 4
+Audited Renyi.WMeet 3
+Audited Renyi.WStrict 4
+Audited Renyi.WOrders 4
+Audited Renyi.YDif 7
+Audited Renyi.YGap 4
+Audited Renyi.YPair 3
+Audited Renyi.YStrict 3
+Audited Renyi.YNear 3
+Audited Renyi.YSurplus 6
+Audited Renyi.YBlock 9
+Audited Renyi.RCode 9
+Audited Renyi.RRare 6
+Audited Renyi.RLoss 2
+Audited Renyi.RRetain 5
+Audited Renyi.DBits 20
+Audited Renyi.DBranch 11
+Audited Renyi.DPhase 15
+Audited Renyi.DCoef 7
+Audited Renyi.DUsage 12
+Audited Renyi.DMix 6
+Audited Renyi.DTree 14
+Audited Renyi.DOffsets 17
+Audited Renyi.DMany 6
+Audited Renyi.DExpect 4
+Audited Renyi.DSpread 4
+Audited Renyi.DAffinity 9
+Audited Renyi.DYoung 4
+Audited Renyi.DPermute 5
+Audited Renyi.DWeights 28
+Audited Renyi.DFold 3
+Audited Renyi.DCarry 12
+Audited Renyi.DEnergy 11
+Audited Renyi.DRate 6
+Audited Renyi.DDrop 5
+Audited Renyi.DMake 4
+Audited Renyi.DPeak 3
+Audited Renyi.VPath 22
+Audited Renyi.VBill 19
+Audited Renyi.VAttach 5
+Audited Renyi.VFamily 11
+Audited Renyi.VPressure 5
+Audited Renyi.VArc 10
+Audited Renyi.VTriple 7
+Audited Renyi.VStrict 7
+Audited Renyi.VKernel 13
+Audited Renyi.VBound 4
+Audited Renyi.RUpper 5
+Audited Renyi.RAmplify 5
+Audited Renyi.REarly 12
+Audited Renyi.RHalve 7
+Audited Renyi.RCutoff 4
+Audited Renyi.RGrid 9
+Audited Renyi.RGap 7
+Audited Renyi.RHot 8
+Audited Renyi.RAlign 5
+Audited Renyi.RTrim 4
+Audited Renyi.RStep 2
+Audited Renyi.RUniform 15
+Audited Renyi.RFee 8
+Audited Renyi.RPower 7
+Audited Renyi.YDecay 2
+Audited Renyi.YClassification 3
+Audited Renyi.YAffine 3
+Audited Renyi.YOrder 2
+Audited Renyi.YTests 9
+Audited Renyi.YPublic 7
+Audited Renyi.MFCover 7
+Audited Renyi.MFMass 4
+Audited Renyi.MFPacking 4
+Audited Renyi.MFRecords 11
+Audited Renyi.MFEnergy 7
+Audited Renyi.MFLevel 3
+Audited Renyi.MFDual 5
+Audited Renyi.MFTilt 4
+Audited Renyi.MFCompact 2
+Audited Renyi.MFBlocks 5
+Audited Renyi.MFCrowd 5
+Audited Renyi.MFFinitePack 2
+Audited Renyi.MFExtract 3
+Audited Renyi.MFJoin 5
+Audited Renyi.MFSeparated 5
+Audited Renyi.MFFamilies 1
+Audited Renyi.MFSchedule 13
+Audited Renyi.MFSlow 4
+Audited Renyi.MFPoint 6
+Audited Renyi.MFAtom 6
+Audited Renyi.MFUnique 5
+Audited Renyi.MFProduct 10
+Audited Renyi.MFScales 8
+Audited Renyi.MFBuild 3
+Audited Renyi.SmallBlock 7
+Audited Renyi.DiscreteBounds 10
+Audited Renyi.SignedBounds 15
+Audited Renyi.MFAffine 3
+Audited Renyi.MFSigned 3
+Audited Renyi.MFPublic 5
+Audited Renyi.EnvelopeStatement 0
+Audited Renyi.FiniteSpectrum 7
+Audited Renyi.MFConvex 6
+Audited Renyi.MFShape 8
+Audited Renyi.MFComparison 9
+Audited Renyi.MFTypical 4
+Audited Renyi.MFSlope 4
+Audited Renyi.MFCorner 4
+Audited Renyi.MFObserved 5
+Audited Renyi.Multifractal 6
+Audited Renyi.MFUniqueOrder 2
+Audited Renyi.MFSharp 9
+Audited Renyi.MFContact 4
+Audited Renyi.MFBoundary 4
+Audited Renyi.MFEndBounds 12
+Audited Renyi.MFEndProfile 9
+Audited Renyi.MFRange 7
+Audited Renyi.MFLimits 7
+Audited Renyi.MFInterior 3
+Audited Renyi.MFEndpoints 8
+Audited Renyi.RVPower 9
+Audited Renyi.MReweight 6
+Audited Renyi.RVRecover 4
+Audited Renyi.RVLists 7
+Audited Renyi.RVSlack 4
+Audited Renyi.RVChoose 1
+Audited Renyi.RVGeometry 6
+Audited Renyi.RVInterval 4
+Audited Renyi.FiSplit 8
+Audited Renyi.FiList 5
+Audited Renyi.FiShort 1
+Audited Renyi.MMaximal 13
+Audited Renyi.MCode 21
+Audited Renyi.MCover 6
+Audited Renyi.MCount 9
+Audited Renyi.MBorel 5
+Audited Renyi.FiTail 1
+Audited Renyi.FiTypical 3
+Audited Renyi.FiRank 2
+Audited Renyi.FiBranches 6
+Audited Renyi.RVSpread 2
+Audited Renyi.RVAffine 5
+Audited Renyi.FiMany 3
+Audited Renyi.FiTilt 1
+Audited Renyi.RVStrong 4
+Audited Renyi.FiSelect 3
+Audited Renyi.RVGroup 3
+Audited Renyi.FiMap 6
+Audited Renyi.FiBlock 1
+Audited Renyi.FiTrim 2
+Audited Renyi.FiAll 4
+Audited Renyi.FiPartition 7
+Audited Renyi.FiDual 3
+Audited Renyi.FiExtreme 2
+Audited Renyi.FiOptimum 8
+Audited Renyi.FiMean 5
+Audited Renyi.FiUpper 2
+Audited Renyi.FiBounds 4
+Audited Renyi.FiSimultaneous 3
+Audited Renyi.RVPoint 6
+Audited Renyi.RVWitness 5
+Audited Renyi.RVTypical 5
+Audited Renyi.RVLower 1
+Audited Renyi.RVLength 3
+Audited Renyi.RVGap 3
+Audited Renyi.RVSupport 5
+Audited Renyi.RVSupportLevel 5
+Audited Renyi.RVVariational 2
+Audited Renyi.FiOne 1
+Audited Renyi.FiNormalized 8
+Audited Renyi.FiWords 10
+Audited Renyi.FiWordLimit 3
+Audited Renyi.FiWordSlope 2
+Audited Renyi.FiWordPressure 4
+Audited Renyi.FiFront 6
+Audited Renyi.FiKraft 4
+Audited Renyi.FiPieces 8
+Audited Renyi.FiFill 2
+Audited Renyi.FiExtend 8
+Audited Renyi.FiSurplus 2
+Audited Renyi.FiMeet 3
+Audited Renyi.FiSigned 6
+Audited Renyi.FiGap 3
+Audited Renyi.FiVolume 4
+Audited Renyi.FiBounded 2
+Audited Renyi.FiBorder 4
+Audited Renyi.FiNames 4
+Audited Renyi.FiRates 2
+Audited Renyi.FiDigits 8
+Audited Renyi.FiBeta 8
+Audited Renyi.FiUniform 3
+Audited Renyi.FiGain 2
+Audited Renyi.FiCollision 5
+Audited Renyi.FiGolden 8
+Audited Renyi.FiRoot 4
+Audited Renyi.FiLambda 10
+Audited Renyi.FiTailBits 7
+Audited Renyi.FiRecover 4
+Audited Renyi.FiFour 6
+Audited Renyi.FiParity 6
+Audited Renyi.FiSpacing 10
+Audited Renyi.FiGoldenCount 4
+Audited Renyi.FiExamples 2
+Audited Renyi.StationaryStatement 0
+Audited Renyi.MShift 14
+Audited Renyi.MRemove 3
+Audited Renyi.MShannon 2
+Audited Renyi.MObservation 11
+Audited Renyi.MTail 6
+Audited Renyi.MMean 6
+Audited Renyi.MCross 5
+Audited Renyi.MDecay 11
+Audited Renyi.MReference 16
+Audited Renyi.MPath 21
+Audited Renyi.MFrequencies 4
+Audited Renyi.MFlat 3
+Audited Renyi.MRep 9
+Audited Renyi.MCompare 3
+Audited Renyi.MHeavy 2
+Audited Renyi.MScales 9
+Audited Renyi.MWindow 3
+Audited Renyi.MLower 2
+Audited Renyi.MAmbient 3
+Audited Renyi.MPositive 3
+Audited Renyi.MScaleMap 10
+Audited Renyi.MPositiveReal 2
+Audited Renyi.MSigned 8
+Audited Renyi.MErgodic 4
+Audited Renyi.MTable 12
+Audited Renyi.MJoint 9
+Audited Renyi.NMass 8
+Audited Renyi.MCut 12
+Audited Renyi.MCertificate 5
+Audited Renyi.NEntropy 6
+Audited Renyi.NRate 5
+Audited Renyi.NMix 11
+Audited Renyi.NTransfer 4
+Audited Renyi.NProject 8
+Audited Renyi.NBall 3
+Audited Renyi.NZoom 3
+Audited Renyi.NLower 2
+Audited Renyi.NAmbient 4
+Audited Renyi.CutStatement 0
+Audited Renyi.MLists 4
+Audited Renyi.NPath 4
+Audited Renyi.NPositive 7
+Audited Renyi.MEstimates 11
+Audited Renyi.NSigned 8
+Audited Renyi.PeakStatement 0
+Audited Renyi.NPeak 5
+Audited Many.Residue 10
+Audited Many.Example 17
+Audited Renyi.Witness 8
+Audited Renyi.OThreshold 3
+Audited Renyi.OExamples 9
+Audited Renyi.PlaneFull 5
+Audited Renyi.RVStrict 2
+Audited Renyi.RVBinaryCost 5
+Audited Renyi.RVBinary 15
+Audited Renyi.RVExactExample 4
+Audited Renyi.RVBinaryLength 4
+Audited Renyi.RVWindow 5
+Audited Renyi.XTransfer 9
+Audited Renyi.XTrace 12
+Audited Renyi.XCheck 69
+Audited Renyi.XConcrete 9
+Audited Renyi.RMoment 3
+Audited Renyi.RTwoThirds 6
+Audited Renyi.XInterval 4
+Axiom audit passed for 6791 theorem declarations in 778 modules.
+2026-12-18T04:03:47+00:00 Replaying project and transitive imports in a fresh kernel environment
+replaying Audit with --fresh
+2026-12-18T04:59:24+00:00 Verification passed for proof manifest d4ccd1c9393e2e7746c90bb053285d92eaec951f8a00041f077f5ef767f95b5b

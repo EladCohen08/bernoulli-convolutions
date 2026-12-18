@@ -1,0 +1,44 @@
+\ProvidesPackage{reader}[2026/12/18 Reader guide]
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype}
+\RequirePackage[a4paper,textwidth=154mm,top=30mm,bottom=30mm,headheight=16pt,headsep=15pt]{geometry}
+\RequirePackage{array,graphicx,booktabs,xcolor,fancyhdr}
+% Use an outline monospaced font for searchable Lean names.
+\renewcommand{\ttdefault}{lmtt}
+% Map the CMEX delimiter variants to their glyphs when text is copied.
+\ifdefined\pdfglyphtounicode
+  \def\astradelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \astradelimiter{parenleft}{0028}\astradelimiter{parenright}{0029}
+  \astradelimiter{bracketleft}{005B}\astradelimiter{bracketright}{005D}
+  \astradelimiter{braceleft}{007B}\astradelimiter{braceright}{007D}
+  \astradelimiter{floorleft}{230A}\astradelimiter{floorright}{230B}
+  \astradelimiter{ceilingleft}{2308}\astradelimiter{ceilingright}{2309}
+  \astradelimiter{angbracketleft}{27E8}\astradelimiter{angbracketright}{27E9}
+  \astradelimiter{slash}{002F}\astradelimiter{backslash}{005C}
+  \astradelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}\pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenleftex}{239C}\pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenleftbt}{239D}\pdfglyphtounicode{parenrightbt}{23A0}
+\fi
+\definecolor{accent}{HTML}{174865}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{rust}{HTML}{943C27}
+\definecolor{soft}{HTML}{B3C9D3}
+\definecolor{wash}{HTML}{EDF4F6}
+\RequirePackage[colorlinks,allcolors=accent,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\RequirePackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{accent}\running}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.06}
+\setlength{\emergencystretch}{1.9em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\raggedbottom

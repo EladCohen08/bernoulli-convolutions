@@ -1,0 +1,6 @@
+lambda = 2/3: strict Shannon tests and failures at q = 2, 101/100 verified.
+lambda = 5/6: 81/65 > 6/5 > 4913/4225 verified.
+p = 33/500: h < 0.23818 < chi < 0.24061 < H(p)
+p = 1/10: 1596 atoms, 4.17829 < H_14 < 4.17830
+h >= H_14/17 > 0.24578 > chi, and lambda < 0.82
+All finite inequalities verified with rational bounds.

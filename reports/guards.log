@@ -1,0 +1,3 @@
+Inventory accepted a clean copy and rejected changed manifest, order, source and extra module.
+Catalogue rejected an omitted axiom report and an unapproved dependency.
+Lean audit accepted an ordinary proof and rejected a missing module, a direct axiom and an indirect axiom.

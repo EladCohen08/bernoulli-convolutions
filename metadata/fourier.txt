@@ -1,0 +1,20 @@
+Title
+Fourier decay of algebraic Bernoulli convolutions
+
+Abstract
+We give a proof by sparse polynomial approximation of a Fourier decay criterion covered by a stronger theorem of Hokanson. Let $\nu_a$ be the law of $\sum_{j\ge0}\varepsilon_j a^{-j}$ for independent fair signs $\varepsilon_j$. For algebraic $a>1$ outside the Salem class, $\widehat{\nu_a}(t)=o((\log |t|)^{-A})$ for every $A>0$ if and only if $a$ is not Pisot or $a=2$. When the Mahler measure exceeds $a$, we show that the number of powers $\xi a^j$, $1\le j\le N$, at distance at least $c(a)>0$ from the integers grows faster than $\log N$, uniformly for $1\le\xi\le a$. The key estimate bounds the order of contact of a sparse polynomial with an algebraic branch.
+
+MSC 2020
+42A38, 11J71; 11K16, 28A80
+
+Keywords
+Bernoulli convolutions, Fourier decay, Mahler measure, sparse polynomials
+
+Comments
+17 pages. The final section on formalization identifies the corresponding Lean declarations.
+
+Suggested primary category
+math.CA
+
+Possible cross-lists for author review
+math.NT
