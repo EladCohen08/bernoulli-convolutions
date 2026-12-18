@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-**Exact sums and random series · Preprint edition · 18 December 2026**
+**Exact sums and random series · Elad Cohen · Second review edition · 18 December 2026**
 
 The [manuscript index](INDEX.md) points to the declarations to read. Use this guide to repeat the checks on those declarations and their dependencies. Commands start in the repository root, with paths relative to the folder containing this file. Build in a fresh clone to preserve the downloaded edition.
 
@@ -119,4 +119,4 @@ The package preserves the formal sources and transcripts from the December 18 ve
 
 ## 7. Scope of the freeze
 
-The signed density tests and the prefix-count formulas are central results. The [review brief](REVIEW.md) identifies further hypotheses and outstanding cases in the other articles. During preparation, the abstract cell datum in paper 02 was corrected to require the lower bound on the discrepancy unconditionally. The window construction already provided it and the [Lean statement](lean/Astra/SparseGoal.lean) already required it. The factorial constant in the prose was also aligned with the formal estimate. These changes affect the exposition only. The archive is for independent review, with publication and attribution decisions still open.
+The signed density tests and the prefix-count formulas are central results. The [review brief](REVIEW.md) identifies further hypotheses and outstanding cases in the other articles. During preparation, the abstract cell datum in paper 02 was corrected to require the lower bound on the discrepancy unconditionally. The window construction already provided it and the [Lean statement](lean/Astra/SparseGoal.lean) already required it. The factorial constant in the prose was also aligned with the formal estimate. These changes affect the exposition only. This edition adds Elad Cohen’s byline, author metadata and project-specific AI disclosures. The formal proofs are unchanged.

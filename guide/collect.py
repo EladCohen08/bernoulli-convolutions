@@ -114,7 +114,7 @@ def assemble(folder):
     require(added>=13, "Missing companion links")
     print(f"Added {added} links from the bibliographies to companion papers.")
     volume.set_toc(outline, collapse=1)
-    volume.set_metadata(dict(title="Exact sums and random series",
+    volume.set_metadata(dict(title="Exact sums and random series", author="Elad Cohen",
                              subject="Entropy, Fourier decay and the geometry of expansions. Seven preprints."))
     output = OUT / "collection.pdf"
     volume.save(output, deflate=True, garbage=4, no_new_id=True)

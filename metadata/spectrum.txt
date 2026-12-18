@@ -1,6 +1,9 @@
 Title
 Exact sums and R\'enyi dimensions of homogeneous self-similar measures
 
+Author
+Elad Cohen
+
 Abstract
 For a self-similar measure on the line with a common real contraction ratio $\lambda$, we determine all its R\'enyi dimensions from the entropy rates of its exact finite sums. At order zero and at every order $q\ge1$, including infinity, the dimension is the smaller of one and the entropy rate at that order divided by $\log(1/|\lambda|)$. For $0<q<1$ an infimum over orders between $q$ and one is needed. No separation condition is imposed, and $\lambda$ may have either sign. We also prove a finite approximation bound uniform in the order and a power bound for deviations of the local dimension.
 

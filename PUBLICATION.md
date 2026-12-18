@@ -2,11 +2,13 @@
 
 [Collection](pdf/collection.pdf) · [Formal statements](INDEX.md) · [Proof verification](VERIFICATION.md) · [Related work](REVIEW.md)
 
-The review edition of 18 December 2026 groups seven manuscripts with a common Lean supplement. The publication status of each is **unpublished draft**. The files below are organized by article so that readers can examine one result without extracting the entire collection.
+**Elad Cohen** · *Exact sums and random series* · Second review edition, 18 December 2026.
+
+The seven manuscripts share a Lean supplement. All seven are unpublished drafts.
 
 ## Individual manuscripts
 
-Each source archive contains an AMS article in <code>main.tex</code> and an author block in <code>byline.tex</code>. References are embedded. Each metadata file gives the title, abstract, subject classifications, keywords, length and suggested arXiv categories. The last column lists the principal inputs to the written proofs.
+Each source archive contains an AMS article in <code>main.tex</code> and an author block in <code>byline.tex</code>. References are embedded. Each metadata file gives the title, author, abstract, subject classifications, keywords, length and suggested arXiv categories. The last column lists the principal inputs to the written proofs.
 
 | Paper | Volume pages | LaTeX archive | Metadata | Inputs |
 | --- | --- | --- | --- | --- |
@@ -20,14 +22,16 @@ Each source archive contains an AMS article in <code>main.tex</code> and an auth
 
 ## Citing the review edition
 
-Identify an individual manuscript by its full title, theorem number and edition. To cite a formal result, include the fully qualified declaration name from the [theorem index](INDEX.md). The repository tag for this edition is <code>review-2026-12-18</code>.
+For an individual manuscript, cite Elad Cohen, the full title, the theorem number and the edition. To cite a formal result, include the fully qualified declaration name from the [theorem index](INDEX.md). The repository tag for this edition is <code>review-2026-12-18-v2</code>.
 
-> *Entropy criteria for densities of random series with algebraic contraction*, Theorem A, in *Exact sums and random series*, review edition, 18 December 2026. Lean supplement, <code>Astra.RandomSeries.square_integrability</code>.
+> Elad Cohen, *Entropy criteria for densities of random series with algebraic contraction*, Theorem A, in *Exact sums and random series*, second review edition, 18 December 2026. Lean supplement, <code>Astra.RandomSeries.square_integrability</code>.
 
-[Download bibliography records for all seven drafts](references.bib). These are title-based records for this review edition. The repository tag identifies a snapshot. No journal acceptance, DOI or arXiv identifier is claimed for the collection.
+[BibTeX for individual papers](references.bib) · [Citation for the complete collection](CITATION.cff)
 
-## Authorship and verification
+## Authorship and AI assistance
 
-The review copies omit bylines. OpenAI and Anthropic systems contributed to mathematical arguments, formal proofs, drafting and editing. Each article identifies the specific arguments in its AI use declaration. The [review notes](REVIEW.md) flag differences between the exposition and the checked formal statements. The human authors of a submission must confirm their contributions, take responsibility for the work and approve the disclosures, author order, contact information and distribution terms. This edition assigns no reuse licence.
+Elad Cohen is the sole author of the seven papers. He used OpenAI’s GPT-6.3 Astra and Anthropic’s Claude to generate mathematical arguments, Lean proofs and manuscript drafts, to edit the exposition and to check references. Each article’s AI use declaration identifies the arguments and sections where these tools contributed. The [review notes](REVIEW.md) explain differences between the written and formal proofs.
 
-For a signed edition, update the author blocks, PDF metadata, bibliography records, release links and disclosures together. Rebuild the individual archives and inspect each compiled copy using the [verification instructions](VERIFICATION.md). Treat the combined volume as a reading copy. For individual submissions, use the corresponding signed article sources and check the resulting PDF on the destination service. See [arXiv’s TeX guidance](https://info.arxiv.org/help/submit_tex.html) and the [metadata guide](https://info.arxiv.org/help/prep.html).
+## Status
+
+The [verification records](VERIFICATION.md) concern the formal statements and the reproducibility of this edition. Independent mathematical review and the choice of distribution terms remain open. The combined volume is a reading copy. The individual archives contain the source files for each article. See [arXiv’s TeX guidance](https://info.arxiv.org/help/submit_tex.html) and the [metadata guide](https://info.arxiv.org/help/prep.html).

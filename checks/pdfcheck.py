@@ -9,7 +9,7 @@ import pymupdf as pdf
 
 sys.dont_write_bytecode = True
 from catalogue import TITLES, require
-from publication import EDITION
+from publication import AUTHOR, EDITION
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT/"pdf"
@@ -39,6 +39,9 @@ def links(page, offset=0):
 
 
 def page_checks(doc):
+    require(doc.metadata["author"] == AUTHOR, f"Wrong PDF author in {doc.name}")
+    require(AUTHOR.upper() in doc[0].get_text().upper().splitlines(),
+            f"Missing visible byline in {doc.name}")
     for p in doc:
         text = p.get_text()
         require(len(text.strip()) > 500, f"Unexpected short page {p.number+1}")
@@ -109,6 +112,7 @@ def main():
         links(volume[p])
     internal = sum(a["kind"] == pdf.LINK_GOTO for p in volume for a in p.get_links())
     urls = [a["uri"] for p in volume for a in p.get_links() if a["kind"]==pdf.LINK_URI]
+    print(f"Verified the visible byline and PDF author on the cover and all {len(starts)} articles.")
     print(f"All {len(starts)} articles match the volume in text, page rendering at 72 dpi and link destinations.")
     print(f"{len(volume)} pages, {len(toc)} bookmarks, {internal} internal links, {len(urls)} web links to {len(set(urls))} distinct URLs.")
     print(f"All {fontcount} fonts in the collection are embedded outline subsets with Unicode maps.")

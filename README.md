@@ -1,10 +1,12 @@
 # Exact sums and random series
 
+**Elad Cohen** · 18 December 2026 · Second review edition
+
 [**Read the collection**](pdf/collection.pdf) · [Theorem index](INDEX.md) · [Verification](VERIFICATION.md) · [Related work](REVIEW.md) · [Source archives](PUBLICATION.md)
 
 How much information survives when different digit strings give exactly the same sum? These seven manuscripts study how the answer controls the existence and regularity of densities, the dimension of a measure and the number of expansions of a point.
 
-**Review edition · 18 December 2026.** Each paper includes a guide to its formal statements and a disclosure of AI assistance. The mathematical arguments and their correspondence to the formal definitions are open for independent review.
+Each paper links to its formal statements and describes how OpenAI’s GPT-6.3 Astra and Anthropic’s Claude contributed to the mathematics, Lean proofs and writing. See the [authorship statement and citations](PUBLICATION.md) for details.
 
 ## Two tests for a density
 
