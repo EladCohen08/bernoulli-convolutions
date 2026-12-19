@@ -72,16 +72,22 @@
 \newcommand{\law}{\operatorname{law}}
 \newcommand{\bH}{\operatorname H_{\rm b}}
 
-\title[Entropy criteria for densities]{Entropy criteria for densities\\ of random series with algebraic contraction}
+\title[Entropy criteria for Bernoulli convolutions]{Entropy criteria for biased Bernoulli convolutions\\ and random series with algebraic contraction}
 \date{18 December 2026}
 \subjclass[2020]{Primary 28A80, 42A38; Secondary 60G50, 11K16}
 \keywords{Bernoulli convolutions, absolute continuity, collision entropy, exact overlaps}
-\hypersetup{pdftitle={Entropy criteria for densities of random series with algebraic contraction}}
+\hypersetup{pdftitle={Entropy criteria for biased Bernoulli convolutions and random series with algebraic contraction}}
 \input{byline.tex}
 
 \begin{document}
 \begin{abstract}
-Let $X=\sum_{j\ge0}\lambda^j D_j$, where the $D_j$ are independent
+Consider the biased Bernoulli convolution with contraction $2/3$,
+the law of $\sum_{j\ge0}(2/3)^jD_j$ with independent digits
+$D_j\in\{0,1\}$ and $\mathbb P(D_j=1)=p$. Write
+$H(p)=-p\log p-(1-p)\log(1-p)$. We prove that the law has a density
+if and only if $H(p)>\log(3/2)$, and a density in $L^2$ if and only if
+$|p-1/2|<1/(2\sqrt3)$. This is a special case of the following
+result. Let $X=\sum_{j\ge0}\lambda^j D_j$, where the $D_j$ are independent
 copies of a finitely supported real random variable. Suppose that
 $\beta=1/|\lambda|>1$ is algebraic and is neither Pisot nor Salem.
 We prove that the law of $X$ is absolutely continuous if and only if
@@ -96,6 +102,24 @@ in $L^q$ for finite $q\ge1$ belongs to $L^r$ for some $r>q$.
 \maketitle
 
 \section{Two entropy thresholds}\label{sec:intro}
+We begin with the simplest new case. Fix $p\in(0,1)$ and let $D_j$ be
+independent with $\Prob(D_j=1)=p$ and $\Prob(D_j=0)=1-p$. The biased
+Bernoulli convolution $\nu_p$ with contraction $2/3$ is the law of
+$\sum_{j\ge0}(2/3)^jD_j$. Distinct digit strings of equal length give
+distinct sums here, so the entropy of the partial sums is the entropy of
+the digits. Theorem~\ref{thm:main} below therefore gives
+\[
+ \nu_p\ll\Leb^1\iff -p\log p-(1-p)\log(1-p)>\log\tfrac32,
+ \qquad
+ \nu_p\in L^2\iff \Bigl|p-\tfrac12\Bigr|<\frac1{2\sqrt3},
+\]
+and $\nu_p$ is singular otherwise. Numerically the first condition is
+$0.14028<p<0.85972$, to five places. For $0.14028<p<0.21133$ the measure
+has a density that is not square-integrable. The fair case $p=1/2$ is
+already covered by the arithmetic criterion of OpenAI~\cite{OAc}. The same reduction
+applies whenever $1<\beta<2$ and some positive power of $\beta$ is
+rational (see the discussion after Theorem~\ref{thm:main}).
+
 Two digit strings can give the same partial sum. Combining their
 probabilities changes the entropy, sometimes enough to change the
 prediction of absolute continuity. We give two exact tests based on

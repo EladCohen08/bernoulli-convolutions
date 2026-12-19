@@ -12,19 +12,19 @@ Each source archive contains an AMS article in <code>main.tex</code> and an auth
 
 | Paper | Volume pages | LaTeX archive | Metadata | Inputs |
 | --- | --- | --- | --- | --- |
-| [01 · Density criteria](pdf/criteria.pdf) | 4–24 | [Source](tex/criteria.tar.gz) | [Record](metadata/criteria.txt) | 02, 03 |
-| [02 · Fourier decay](pdf/fourier.pdf) | 25–41 | [Source](tex/fourier.tar.gz) | [Record](metadata/fourier.txt) | — |
-| [03 · Rényi dimensions](pdf/spectrum.pdf) | 42–55 | [Source](tex/spectrum.tar.gz) | [Record](metadata/spectrum.txt) | — |
-| [04 · Two thirds](pdf/thirds.pdf) | 56–63 | [Source](tex/thirds.tar.gz) | [Record](metadata/thirds.txt) | 01, 02 |
-| [05 · Expansion counts](pdf/prefixes.pdf) | 64–73 | [Source](tex/prefixes.tar.gz) | [Record](metadata/prefixes.txt) | 01, 03 |
-| [06 · Level sets](pdf/geometry.pdf) | 74–80 | [Source](tex/geometry.tar.gz) | [Record](metadata/geometry.txt) | 03 |
-| [07 · Dependent digits](pdf/process.pdf) | 81–88 | [Source](tex/process.tar.gz) | [Record](metadata/process.txt) | 03 |
+| [01 · Density criteria](pdf/criteria.pdf) | 4–25 | [Source](tex/criteria.tar.gz) | [Record](metadata/criteria.txt) | 02, 03 |
+| [02 · Fourier decay](pdf/fourier.pdf) | 26–42 | [Source](tex/fourier.tar.gz) | [Record](metadata/fourier.txt) | — |
+| [03 · Rényi dimensions](pdf/spectrum.pdf) | 43–56 | [Source](tex/spectrum.tar.gz) | [Record](metadata/spectrum.txt) | — |
+| [04 · Two thirds](pdf/thirds.pdf) | 57–64 | [Source](tex/thirds.tar.gz) | [Record](metadata/thirds.txt) | 01, 02 |
+| [05 · Expansion counts](pdf/prefixes.pdf) | 65–74 | [Source](tex/prefixes.tar.gz) | [Record](metadata/prefixes.txt) | 01, 03 |
+| [06 · Level sets](pdf/geometry.pdf) | 75–81 | [Source](tex/geometry.tar.gz) | [Record](metadata/geometry.txt) | 03 |
+| [07 · Dependent digits](pdf/process.pdf) | 82–89 | [Source](tex/process.tar.gz) | [Record](metadata/process.txt) | 03 |
 
 ## Citing the review edition
 
 For an individual manuscript, cite Elad Cohen, the full title, the theorem number and the edition. To cite a formal result, include the fully qualified declaration name from the [theorem index](INDEX.md). The repository tag for this edition is <code>review-2026-12-18-v2</code>.
 
-> Elad Cohen, *Entropy criteria for densities of random series with algebraic contraction*, Theorem A, in *Exact sums and random series*, second review edition, 18 December 2026. Lean supplement, <code>Astra.RandomSeries.square_integrability</code>.
+> Elad Cohen, *Entropy criteria for biased Bernoulli convolutions and random series with algebraic contraction*, Theorem A, in *Exact sums and random series*, second review edition, 18 December 2026. Lean supplement, <code>Astra.RandomSeries.square_integrability</code>.
 
 [BibTeX for individual papers](references.bib) · [Citation for the complete collection](CITATION.cff)
 

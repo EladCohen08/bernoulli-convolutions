@@ -6,7 +6,7 @@ The [Lean transcript](reports/signatures.log) prints signatures with implicit hy
 
 <a id="criteria"></a>
 
-## [Entropy criteria for densities of random series with algebraic contraction](pdf/criteria.pdf)
+## [Entropy criteria for biased Bernoulli convolutions and random series with algebraic contraction](pdf/criteria.pdf)
 
 [Article source](sources/criteria/main.tex) · [All papers](README.md) · [Verification](VERIFICATION.md)
 

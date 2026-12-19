@@ -16,7 +16,7 @@ QUERY_TITLES = {
     "process": "Exact sums and local dimension for dependent random series on the line",
 }
 TITLES = {
-    "criteria": "Entropy criteria for densities of random series with algebraic contraction",
+    "criteria": "Entropy criteria for biased Bernoulli convolutions and random series with algebraic contraction",
     "fourier": "Fourier decay of algebraic Bernoulli convolutions",
     "spectrum": "Exact sums and Rényi dimensions of homogeneous self-similar measures",
     "thirds": "Continuous densities for Bernoulli convolutions at two thirds",
