@@ -2,6 +2,8 @@
 
 **Elad Cohen** · 18 December 2026 · Second review edition
 
+[![Lean build](https://github.com/EladCohen08/bernoulli-convolutions/actions/workflows/lean.yml/badge.svg)](https://github.com/EladCohen08/bernoulli-convolutions/actions/workflows/lean.yml)
+
 [**Read the collection**](pdf/collection.pdf) · [Theorem index](INDEX.md) · [Verification](VERIFICATION.md) · [Related work](REVIEW.md) · [Source archives](PUBLICATION.md)
 
 How much information survives when different digit strings give exactly the same sum? These seven manuscripts study how the answer controls the existence and regularity of densities, the dimension of a measure and the number of expansions of a point.
