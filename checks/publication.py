@@ -5,7 +5,7 @@ import tarfile
 
 from catalogue import BASE, TITLES, require
 
-REPO = "https://github.com/EladCohen08/exact-sums"
+REPO = "https://github.com/EladCohen08/bernoulli-convolutions"
 EDITION = REPO + "/blob/review-2026-12-18-v2/"
 AUTHOR = "Elad Cohen"
 

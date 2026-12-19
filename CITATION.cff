@@ -4,7 +4,7 @@ title: "Exact sums and random series"
 authors:
   - family-names: Cohen
     given-names: Elad
-repository-code: "https://github.com/EladCohen08/exact-sums"
+repository-code: "https://github.com/EladCohen08/bernoulli-convolutions"
 version: "review-2026-12-18-v2"
 preferred-citation:
   type: unpublished
@@ -14,4 +14,4 @@ preferred-citation:
   title: "Exact sums and random series"
   year: 2026
   notes: "Seven manuscripts and their Lean proofs. Second review edition, 18 December 2026."
-  url: "https://github.com/EladCohen08/exact-sums/blob/review-2026-12-18-v2/pdf/collection.pdf"
+  url: "https://github.com/EladCohen08/bernoulli-convolutions/blob/review-2026-12-18-v2/pdf/collection.pdf"
